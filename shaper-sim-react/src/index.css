@@ -831,6 +831,11 @@ input[type="number"]:focus, select:focus {
     margin-top: 5px;
 }
 
+.shaper-detail-error {
+    color: #ff6b6b;
+    background: rgba(255, 51, 102, 0.12);
+}
+
 .shaper-detail-card {
     min-width: 180px;
     padding: 6px 8px;

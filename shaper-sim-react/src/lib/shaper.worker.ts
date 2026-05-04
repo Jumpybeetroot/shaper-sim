@@ -115,6 +115,9 @@ function computeSimulation(state: AppState): SimulationData {
         damping_ratio: state.dampingRatio,
         axis: 'x' as const,
         gantry_racking: 0,
+        // When nozzleMountedADXL is true, the ADXL is physically at the nozzle,
+        // so adxl_offset aliases nozzle_offset. calculateToolheadModeFactors detects
+        // this via sameOffset() and sets localFlexParticipation = 1.0.
         adxl_offset: state.nozzleMountedADXL
             ? [state.nozzleOffsetX, state.nozzleOffsetY, state.nozzleOffsetZ] as [number, number, number]
             : [state.adxlOffsetX, state.adxlOffsetY, state.adxlOffsetZ] as [number, number, number],

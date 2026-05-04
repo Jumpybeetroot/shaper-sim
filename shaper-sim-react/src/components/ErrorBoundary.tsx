@@ -1,4 +1,5 @@
 import { Component, type ReactNode, type ErrorInfo } from 'react';
+import { safeStorageRemove } from '../lib/browserStorage';
 
 interface Props {
   children: ReactNode;
@@ -57,7 +58,7 @@ export class ErrorBoundary extends Component<Props, State> {
           </pre>
           <button
             onClick={() => {
-              localStorage.removeItem('shaperSim_state');
+              safeStorageRemove('shaperSim_state');
               window.location.reload();
             }}
             style={{

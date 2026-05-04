@@ -116,17 +116,21 @@ Toolhead offset PSD uses two effects:
 
 CSV overlays are normalized to the simulated PSD peak at render time (`simMax / csvMax`) because the units differ (simulated: arbitrary `1e5 × Q²`; real ADXL: `(mm/s²)²/Hz`). This makes frequency shapes visually comparable without converting units.
 
-## 7. Save Protocol
+## 7. Checkpoint Protocol
 
-After every file change:
+After meaningful file changes, create a WIP checkpoint:
 
-```bash
-git add .
-git commit -m "wip: AI auto-save - [description]"
-git push origin wip-local-testing
-```
+1. Run `git status --short` to see what changed.
+2. Stage **only** task-relevant files. Never stage:
+   - Secrets, `.env`, credentials, tokens
+   - Generated junk, `node_modules`, build artifacts
+   - Unrelated user edits or files outside your task scope
+3. Run narrow validation when practical (`npm run lint`, `npm run test`).
+4. Commit as `wip: checkpoint - <description>`.
+5. Push only to `wip-local-testing`.
+6. **Never push `main`** unless the user explicitly requests it.
 
-Do not wait for user confirmation. Push immediately after every change.
+Do not wait for user confirmation for checkpoint commits on `wip-local-testing`.
 
 ## 8. Reference Files
 

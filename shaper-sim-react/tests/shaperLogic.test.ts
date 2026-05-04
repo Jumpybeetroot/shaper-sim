@@ -152,6 +152,131 @@ describe('toolhead offset model', () => {
         assert.ok(adxl[flexIndex] > base[flexIndex], 'ADXL offset should see some local-flex participation');
         assert.ok(nozzle[flexIndex] > adxl[flexIndex] * 1.5, 'nozzle lever arm should see stronger local flex than carriage ADXL');
     });
+
+    it('nozzleMountedADXL reports full local flex participation when sensor equals nozzle offset', () => {
+        const com: [number, number, number] = [0, -20, -10];
+        const offset: [number, number, number] = [0, -35, -40];
+        const factors = calculateToolheadModeFactors('x', com, offset, 'adxl', offset);
+        assert.equal(factors.localFlexParticipation, 1.0);
+    });
+
+    it('stiffer toolhead shifts local flex peak to higher frequency', () => {
+        const freqs = makeFreqs(120);
+        const center = 50;
+        const nozzleOffset: [number, number, number] = [0, -35, -40];
+
+        // Base PSD with no offsets (only the main resonance peak)
+        const basePsd = generate_psd_curve(center, freqs, {
+            axis: 'x', damping_ratio: 0.1
+        }, undefined, undefined, 'base');
+
+        const soft = generate_psd_curve(center, freqs, {
+            axis: 'x', damping_ratio: 0.1,
+            com_offset: [0, 0, 0],
+            nozzle_offset: nozzleOffset,
+            toolhead_stiffness: 0.5
+        }, undefined, undefined, 'nozzle');
+
+        const stiff = generate_psd_curve(center, freqs, {
+            axis: 'x', damping_ratio: 0.1,
+            com_offset: [0, 0, 0],
+            nozzle_offset: nozzleOffset,
+            toolhead_stiffness: 2.0
+        }, undefined, undefined, 'nozzle');
+
+        // Subtract the base peak to isolate the local flex contribution
+        const softFlex = new Float64Array(freqs.length);
+        const stiffFlex = new Float64Array(freqs.length);
+        for (let i = 0; i < freqs.length; i++) {
+            softFlex[i] = soft[i] - basePsd[i];
+            stiffFlex[i] = stiff[i] - basePsd[i];
+        }
+
+        function findMaxIndex(psd: Float64Array, startIdx: number): number {
+            let maxIdx = startIdx;
+            for (let i = startIdx + 1; i < psd.length; i++) {
+                if (psd[i] > psd[maxIdx]) maxIdx = i;
+            }
+            return maxIdx;
+        }
+
+        const baseEnd = Math.round(center / 0.5);
+        const softIdx = findMaxIndex(softFlex, baseEnd);
+        const stiffIdx = findMaxIndex(stiffFlex, baseEnd);
+        assert.ok(stiffIdx > softIdx, `expected stiff peak index ${stiffIdx} > soft peak index ${softIdx}`);
+    });
+
+    it('bearing_preload does not shift local flex peak frequency', () => {
+        const freqs = makeFreqs(120);
+        const center = 50;
+        const nozzle: [number, number, number] = [0, -35, -40];
+
+        // Use com_offset=[0,0,0] so no yaw/tilt peaks. Local flex is the
+        // only secondary peak, making the peak-finding deterministic.
+        const basePsd = generate_psd_curve(center, freqs, {
+            axis: 'x', damping_ratio: 0.1
+        }, undefined, undefined, 'base');
+
+        const lowPreload = generate_psd_curve(center, freqs, {
+            axis: 'x', damping_ratio: 0.1,
+            com_offset: [0, 0, 0],
+            nozzle_offset: nozzle,
+            toolhead_stiffness: 1.0,
+            bearing_preload: 0.5
+        }, undefined, undefined, 'nozzle');
+
+        const highPreload = generate_psd_curve(center, freqs, {
+            axis: 'x', damping_ratio: 0.1,
+            com_offset: [0, 0, 0],
+            nozzle_offset: nozzle,
+            toolhead_stiffness: 1.0,
+            bearing_preload: 1.5
+        }, undefined, undefined, 'nozzle');
+
+        // Subtract base peak to isolate the local flex contribution
+        const lowFlex = new Float64Array(freqs.length);
+        const highFlex = new Float64Array(freqs.length);
+        for (let i = 0; i < freqs.length; i++) {
+            lowFlex[i] = lowPreload[i] - basePsd[i];
+            highFlex[i] = highPreload[i] - basePsd[i];
+        }
+
+        // Local flex frequency uses toolhead_stiffness alone (not stiffness_multiplier),
+        // so both curves should peak at the same index.
+        const flexFreqMult = Math.max(1.25, 1.35 * Math.sqrt(1.0));
+        const flexIdx = Math.round((center * flexFreqMult) / 0.5) - 1;
+
+        function findMaxIndex(psd: Float64Array, startIdx: number): number {
+            let maxIdx = startIdx;
+            for (let i = startIdx + 1; i < psd.length; i++) {
+                if (psd[i] > psd[maxIdx]) maxIdx = i;
+            }
+            return maxIdx;
+        }
+
+        const baseEnd = Math.round(center / 0.5);
+        const lowIdx = findMaxIndex(lowFlex, baseEnd);
+        const highIdx = findMaxIndex(highFlex, baseEnd);
+
+        assert.equal(lowIdx, highIdx, 'local flex peak index should be same regardless of bearing_preload');
+        assert.equal(lowIdx, flexIdx, `expected local flex peak at index ${flexIdx}`);
+    });
+
+    it('all-zero offsets produce only base peak identical to base target', () => {
+        const freqs = makeFreqs(120);
+        const center = 50;
+        const base = generate_psd_curve(center, freqs, { axis: 'x', damping_ratio: 0.1 }, undefined, undefined, 'base');
+        const adxl = generate_psd_curve(center, freqs, {
+            axis: 'x',
+            damping_ratio: 0.1,
+            com_offset: [0, 0, 0]
+        }, undefined, undefined, 'adxl');
+
+        assert.equal(adxl.length, base.length);
+        for (let i = 0; i < base.length; i++) {
+            assertClose(adxl[i], base[i], 1e-9);
+        }
+    });
 });
 
 describe('physics helper behavior', () => {
@@ -299,5 +424,85 @@ describe('physics helper behavior', () => {
         const { shaped } = generate_step_responses(50, 0.1, shaper, 0.3, 0.0005);
 
         assertClose(shaped[shaped.length - 1], 1, 0.005);
+    });
+});
+
+describe('golden shaper scoring', () => {
+    it('exact scorer on clean single-peak PSD recommends ZV or MZV', () => {
+        const freqs = makeFreqs(200);
+        const psd = generate_psd_curve(50, freqs, { axis: 'x', damping_ratio: 0.1 });
+
+        const { results, best_shaper } = scoreShapers(psd, freqs, 200, 5000);
+
+        assert.ok(['zv', 'mzv'].includes(best_shaper), `expected ZV or MZV for clean peak, got ${best_shaper}`);
+
+        const best = results[best_shaper];
+        assert.ok(best.vibrations < 5, `expected < 5% vibrations, got ${best.vibrations}%`);
+        assert.ok(Math.abs(best.freq - 50) < 5, `expected freq near 50 Hz, got ${best.freq}`);
+    });
+
+    it('exact scorer on dual-peak PSD picks a wider shaper', () => {
+        const freqs = makeFreqs(200);
+        const psd1 = generate_psd_curve(50, freqs, { axis: 'x', damping_ratio: 0.1 });
+        const psd2 = generate_psd_curve(70, freqs, { axis: 'x', damping_ratio: 0.1 });
+        const combined = new Float64Array(freqs.length);
+        for (let i = 0; i < freqs.length; i++) {
+            combined[i] = psd1[i] + psd2[i] * 0.8;
+        }
+
+        const { best_shaper } = scoreShapers(combined, freqs, 200, 5000);
+
+        assert.ok(['ei', '2hump_ei', '3hump_ei'].includes(best_shaper),
+            `expected wider shaper for dual peaks, got ${best_shaper}`);
+    });
+});
+
+describe('belt mesh peak', () => {
+    it('belt mesh peak appears at v/2 Hz in speed simulation', () => {
+        const freqs = makeFreqs(200);
+        const speed = 200; // mm/s
+        const expectedMeshFreq = speed / 2; // 100 Hz
+
+        // Generate baseline (no speed) and speed-enabled PSD to isolate mesh peak
+        const basePsd = generate_psd_curve(50, freqs, {
+            axis: 'x',
+            damping_ratio: 0.1
+        });
+        const speedPsd = generate_psd_curve(50, freqs, {
+            axis: 'x',
+            damping_ratio: 0.1
+        }, undefined, { print_speed: speed });
+
+        const searchLow = expectedMeshFreq * 0.8;
+        const searchHigh = expectedMeshFreq * 1.2;
+        let peakDelta = 0;
+        let peakFreq = 0;
+        for (let i = 0; i < freqs.length; i++) {
+            if (freqs[i] >= searchLow && freqs[i] <= searchHigh) {
+                const delta = speedPsd[i] - basePsd[i];
+                if (delta > peakDelta) {
+                    peakDelta = delta;
+                    peakFreq = freqs[i];
+                }
+            }
+        }
+
+        assert.ok(peakDelta > 0, 'expected a belt mesh peak near v/2 Hz');
+        assert.ok(Math.abs(peakFreq - expectedMeshFreq) < 10,
+            `expected belt mesh peak near ${expectedMeshFreq} Hz, found at ${peakFreq} Hz`);
+    });
+});
+
+describe('shaper step response normalization', () => {
+    it('shaper impulse coefficients sum to approximately 1 after normalization', () => {
+        for (const [name, generator] of Object.entries(SHAPERS)) {
+            const shaper = generator(50, 0.1);
+            // Raw coefficients are normalized at estimation time (divided by sumA).
+            // After this normalization, effective coefficients sum to 1.0, which is
+            // verified by checking the step response converges to 1 for each shaper.
+            const { shaped } = generate_step_responses(50, 0.1, shaper, 0.3, 0.0005);
+            assertClose(shaped[shaped.length - 1], 1.0, 0.01,
+                `${name}: step response should converge to 1 after normalization`);
+        }
     });
 });

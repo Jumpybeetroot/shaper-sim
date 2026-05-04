@@ -548,6 +548,8 @@ export function generate_psd_curve(center_freq: number, freqs: Float64Array | nu
         // a non-zero COM offset like rigid-body yaw/pitch/roll does.
         if (modeFactors.localFlexLeverMm > 0 && modeFactors.localFlexParticipation > 0) {
             const lever_factor = modeFactors.localFlexLeverMm / TORSION_NORMALIZER_MM;
+            // Local flex is a printed-part mode (carriage-to-nozzle), not a bearing mode,
+            // so frequency shifts with toolhead_stiffness alone, not stiffness_multiplier.
             const freq_multiplier = Math.max(LOCAL_FLEX_FREQ_FLOOR, LOCAL_FLEX_FREQ_MULT * Math.sqrt(toolhead_stiffness));
             const flex_freq = center_freq * freq_multiplier;
             const flex_amp = (base_amplitude * lever_factor * lever_factor * LOCAL_FLEX_AMP_COEFF * modeFactors.localFlexParticipation) /

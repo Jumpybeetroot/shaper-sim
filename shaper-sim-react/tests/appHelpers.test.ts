@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import { defaultState } from '../src/types.ts';
 import { parseKlipperCsv } from '../src/lib/csvOverlay.ts';
 import { sanitizeAppState, sanitizeProfiles } from '../src/lib/stateSanitizer.ts';
+import { safeStorageGet, safeStorageSet, safeStorageRemove } from '../src/lib/browserStorage.ts';
+
+// Minimal localStorage mock for node:test environment
+if (typeof (globalThis as { localStorage?: Storage }).localStorage === 'undefined') {
+    const store = new Map<string, string>();
+    (globalThis as { localStorage: Storage }).localStorage = {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => { store.set(key, value); },
+        removeItem: (key: string) => { store.delete(key); },
+        clear: () => store.clear(),
+        get length() { return store.size; },
+        key: (index: number) => [...store.keys()][index] ?? null,
+    };
+}
 
 describe('sanitizeAppState', () => {
     it('uses MGN12 Z0 as the default X-rail bearing preload', () => {
@@ -153,5 +167,44 @@ describe('parseKlipperCsv', () => {
         assert.equal(parseKlipperCsv('freq,accel\n10,20\n', 'bad.csv'), null);
         assert.equal(parseKlipperCsv('freq,psd_x\nbad,nope\n', 'bad.csv'), null);
         assert.equal(parseKlipperCsv('', 'empty.csv'), null);
+    });
+});
+
+describe('browserStorage safe wrappers', () => {
+    it('safeStorageGet returns null when localStorage.getItem throws', () => {
+        const original = localStorage.getItem;
+        localStorage.getItem = () => { throw new Error('blocked'); };
+        try {
+            assert.equal(safeStorageGet('key'), null);
+        } finally {
+            localStorage.getItem = original;
+        }
+    });
+
+    it('safeStorageSet returns false when localStorage.setItem throws', () => {
+        const original = localStorage.setItem;
+        localStorage.setItem = () => { throw new Error('blocked'); };
+        try {
+            assert.equal(safeStorageSet('key', 'value'), false);
+        } finally {
+            localStorage.setItem = original;
+        }
+    });
+
+    it('safeStorageRemove returns false when localStorage.removeItem throws', () => {
+        const original = localStorage.removeItem;
+        localStorage.removeItem = () => { throw new Error('blocked'); };
+        try {
+            assert.equal(safeStorageRemove('key'), false);
+        } finally {
+            localStorage.removeItem = original;
+        }
+    });
+
+    it('safeStorageGet/set/remove work normally when localStorage is available', () => {
+        assert.equal(safeStorageSet('test_key', 'test_value'), true);
+        assert.equal(safeStorageGet('test_key'), 'test_value');
+        assert.equal(safeStorageRemove('test_key'), true);
+        assert.equal(safeStorageGet('test_key'), null);
     });
 });

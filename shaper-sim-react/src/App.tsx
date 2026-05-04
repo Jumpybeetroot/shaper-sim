@@ -10,6 +10,7 @@ import type { CsvOverlay } from './lib/csvOverlay';
 import { SHAPERS, DEFAULT_DAMPING_RATIO, estimate_shaper, generate_step_responses } from './lib/shaperLogic';
 import type { ShaperScore, ShaperScoringMode } from './lib/shaperLogic';
 import { sanitizeAppState, sanitizeProfiles } from './lib/stateSanitizer';
+import { safeStorageGet, safeStorageSet } from './lib/browserStorage';
 import { Info, WarningCircle, Camera, XCircle, XCircleIcon, FileArrowUpIcon } from '@phosphor-icons/react';
 import type { ChartData, ChartOptions, Plugin, TooltipItem } from 'chart.js';
 
@@ -193,7 +194,7 @@ function secondaryDeltaInfo(
 }
 
 function loadSavedState(): AppState {
-  const saved = localStorage.getItem('shaperSim_state');
+  const saved = safeStorageGet('shaperSim_state');
   if (!saved) return sanitizeAppState(defaultState);
   try {
     return sanitizeAppState(JSON.parse(saved));
@@ -203,7 +204,7 @@ function loadSavedState(): AppState {
 }
 
 function loadSavedProfiles(): Record<string, AppState> {
-  const saved = localStorage.getItem('shaperSim_profiles');
+  const saved = safeStorageGet('shaperSim_profiles');
   if (!saved) return {};
   try {
     return sanitizeProfiles(JSON.parse(saved));
@@ -220,6 +221,7 @@ function App() {
   const [recommendationSource, setRecommendationSource] = useState<ShaperScoreTarget>('adxl');
   const [exactPending, setExactPending] = useState(false);
   const [nozzlePending, setNozzlePending] = useState(false);
+  const [simulationError, setSimulationError] = useState<string | null>(null);
   
   const [snapshotData, setSnapshotData] = useState<{psdX: Float64Array, psdY: Float64Array, freqs: Float64Array} | null>(null);
   const [csvOverlays, setCsvOverlays] = useState<CsvOverlay[]>([]);
@@ -248,7 +250,7 @@ function App() {
 
   useEffect(() => {
     const handler = setTimeout(() => {
-      localStorage.setItem('shaperSim_state', JSON.stringify(state));
+      safeStorageSet('shaperSim_state', JSON.stringify(state));
     }, 300);
     return () => clearTimeout(handler);
   }, [state]);
@@ -258,7 +260,7 @@ function App() {
   const saveProfile = useCallback((name: string) => {
     setProfiles(prev => {
         const newProfiles = sanitizeProfiles({ ...prev, [name]: state });
-        localStorage.setItem('shaperSim_profiles', JSON.stringify(newProfiles));
+        safeStorageSet('shaperSim_profiles', JSON.stringify(newProfiles));
         return newProfiles;
     });
   }, [state]);
@@ -267,7 +269,7 @@ function App() {
     setProfiles(prev => {
         const newProfiles = { ...prev };
         delete newProfiles[name];
-        localStorage.setItem('shaperSim_profiles', JSON.stringify(newProfiles));
+        safeStorageSet('shaperSim_profiles', JSON.stringify(newProfiles));
         return newProfiles;
     });
   }, []);
@@ -298,6 +300,18 @@ function App() {
 
   useEffect(() => {
     workerRef.current = new Worker(new URL('./lib/shaper.worker.ts', import.meta.url), { type: 'module' });
+    workerRef.current.onerror = (event) => {
+      setExactPending(false);
+      setNozzlePending(false);
+      pendingShaperMessageRef.current = null;
+      setSimulationError(event.message || 'Worker failed while calculating the simulation.');
+    };
+    workerRef.current.onmessageerror = () => {
+      setExactPending(false);
+      setNozzlePending(false);
+      pendingShaperMessageRef.current = null;
+      setSimulationError('Worker returned an unreadable simulation message.');
+    };
     workerRef.current.onmessage = (e: MessageEvent<WorkerMessage>) => {
       const data = e.data;
       const applyShaperMessage = (message: ShaperWorkerMessage) => {
@@ -325,6 +339,7 @@ function App() {
 
       if (data.type === 'PSD') {
         if (data.requestId !== psdRequestIdRef.current) return;
+        setSimulationError(null);
         latestPsdResultIdRef.current = data.requestId;
         setWorkerResult(prev => ({
           ...prev,
@@ -391,6 +406,7 @@ function App() {
         nozzleScoreY: undefined,
         nozzleScoringMode: undefined
       } : prev);
+      setSimulationError(null);
       workerRef.current.postMessage({ type: 'PSD', requestId, state: getSafeState() });
     }
   }, [getSafeState]);
@@ -761,6 +777,7 @@ function App() {
   }, [workerResult, freqs, predX, predY, psdX, psdY, psdX_nozzle, psdY_nozzle]);
 
   const klipperConsoleOutput = useMemo(() => {
+    if (simulationError) return `Simulation error: ${simulationError}`;
     if (!workerResult || !hasActiveScores) return 'Calculating shaper recommendations...';
     const displayAccel = (a: number) => Math.round(a / 100.0) * 100.0;
     const modeLabel = activeScoringMode === 'exact'
@@ -809,7 +826,7 @@ function App() {
     }
     
     return out;
-  }, [workerResult, hasActiveScores, predX, predY, staticPredX, staticPredY, scoreX, scoreY, activeScoreX, activeScoreY, activeScoringMode, recommendationSource, state.enableDynamicSpeed, state.printSpeed]);
+  }, [simulationError, workerResult, hasActiveScores, predX, predY, staticPredX, staticPredY, scoreX, scoreY, activeScoreX, activeScoreY, activeScoringMode, recommendationSource, state.enableDynamicSpeed, state.printSpeed]);
 
   return (
     <div className="app-container">
@@ -957,7 +974,7 @@ function App() {
                       </div>
                     </div>
                   )}
-                  {hasActiveScores ? renderShaperDetail(activeScoreX) : <div className="shaper-detail">Calculating...</div>}
+                  {simulationError ? <div className="shaper-detail shaper-detail-error">Simulation error</div> : hasActiveScores ? renderShaperDetail(activeScoreX) : <div className="shaper-detail">Calculating...</div>}
                 </div>
                 <div className="prediction-item">
                   <span className="axis-label">Y Axis</span>
@@ -976,7 +993,7 @@ function App() {
                       </div>
                     </div>
                   )}
-                  {hasActiveScores ? renderShaperDetail(activeScoreY) : <div className="shaper-detail">Calculating...</div>}
+                  {simulationError ? <div className="shaper-detail shaper-detail-error">Simulation error</div> : hasActiveScores ? renderShaperDetail(activeScoreY) : <div className="shaper-detail">Calculating...</div>}
                 </div>
               </div>
             </div>

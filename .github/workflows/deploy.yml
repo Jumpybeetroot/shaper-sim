@@ -24,12 +24,28 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: shaper-sim-react/package-lock.json
 
       - name: Install dependencies
         run: npm ci
+        working-directory: shaper-sim-react
+
+      - name: Lint
+        run: npm run lint
+        working-directory: shaper-sim-react
+
+      - name: Test
+        run: npm run test
+        working-directory: shaper-sim-react
+
+      - name: Install Playwright browsers
+        run: npx playwright install chromium --with-deps
+        working-directory: shaper-sim-react
+
+      - name: Browser smoke tests
+        run: npm run test:e2e
         working-directory: shaper-sim-react
 
       - name: Build

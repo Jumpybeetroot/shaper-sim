@@ -1,5 +1,25 @@
 # Decisions
 
+## [2026-05-04] CI Uses Node 24
+
+**Decision:** Run the GitHub Pages CI/build workflow on Node 24.
+
+**Rationale:** The unit test command uses Node's native TypeScript stripping (`node --experimental-strip-types`), and local validation runs on Node 24. Aligning CI with the local/runtime expectation avoids deploying with an older Node version that may not support the test path reliably.
+
+**Implementation:** `.github/workflows/deploy.yml` sets `actions/setup-node` to `node-version: 24`.
+
+---
+
+## [2026-05-04] OpenCode GPT-5.5 Orchestrator + MiMo Worker
+
+**Decision:** Add project-local OpenCode agent roles instead of reintroducing broad global delegation rules.
+
+**Rationale:** The user wants this behavior as OpenCode roles. Keeping it under `.opencode/agents/` makes the orchestration explicit and selectable without changing the repo-wide agent contract for every tool.
+
+**Implementation:** Created `orchestrator-gpt55` as a primary agent using `openai/gpt-5.5`, and `mimo` as a subagent using `openrouter/xiaomi/mimo-v2.5`. The orchestrator can invoke `mimo`, `explore`, and `general` through task permissions.
+
+---
+
 ## [2026-05-04] Memory Stack Bootstrap
 
 **Decision:** Initialize Memory Bank + Graphify + llm-wiki style memory stack per global bootstrap guide.

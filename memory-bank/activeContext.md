@@ -4,7 +4,7 @@ Last updated: 2026-05-04
 
 ## Current Focus
 
-Memory stack is initialized. Recent cleanup removed stale references to the old external memory tool from repo/global agent state.
+Maintenance hardening is in progress after a recommendation pass: CI runtime alignment, Playwright artifact ignores, and worker failure surfacing were added.
 
 ## Project State
 
@@ -16,10 +16,11 @@ Memory stack is initialized. Recent cleanup removed stale references to the old 
 
 ## Important Blockers
 
-- None known
+- OpenCode CLI commands such as `opencode --version` and `opencode models` currently fail on this machine with `EEXIST: file already exists, mkdir 'C:\Users\Beetroot\.config\opencode'`. Project-local agent markdown was created directly instead of using `opencode agent create`.
 
 ## Next Steps
 
 1. Keep Memory Bank files updated as simulator behavior, docs, validation, or workflow state changes.
 2. Use the global bootstrap guide for future memory-stack repairs or installs.
-3. Run targeted simulator verification when code behavior changes.
+3. In OpenCode, switch to `orchestrator-gpt55` for GPT-5.5-led orchestration; use `@mimo` for broad read-heavy or draft-synthesis subagent work once the OpenRouter model provider is configured.
+4. Continue prioritizing real Klipper CSV/output parity fixtures before retuning secondary resonance constants.
