@@ -33,12 +33,14 @@ Track known physics model limitations and plan for reference-data-driven validat
 - Shaper impulse coefficients normalize to ~1.0
 - All-zero offsets produce base peak identical to base target
 
-### Tier 2: CSV Parity Tests (partially implemented)
+### Tier 2: CSV Parity Tests (implemented for bundled references)
 
 - `parseKlipperCsv` handles Klipper `calibration_data_*.csv` format
 - Axis detection from filename (`_x_`/`_y_`)
 - Column preference: `psd_xyz` → `psd_x` → first `psd_*`
-- **Needed:** Import real `resonances_x.csv` / `resonances_y.csv` and verify stable peak frequencies
+- Bundled real CSV references are covered by unit tests:
+  - `resonances_x.csv` peak frequency: 48.5 Hz
+  - `resonances_y.csv` peak frequency: 38.2 Hz
 
 ### Tier 3: Klipper Output Parity (planned)
 
@@ -55,8 +57,8 @@ Track known physics model limitations and plan for reference-data-driven validat
 
 | Data | Source | Use |
 |------|--------|-----|
-| `resonances_x.csv` | Real ADXL run | CSV import + peak frequency validation |
-| `resonances_y.csv` | Real ADXL run | CSV import + peak frequency validation |
+| `resonances_x.csv` | Bundled real ADXL run | CSV import + peak frequency validation at 48.5 Hz |
+| `resonances_y.csv` | Bundled real ADXL run | CSV import + peak frequency validation at 38.2 Hz |
 | Klipper golden output | `shaper_calibrate.py` on same CSV | Scorer parity test |
 | Secondary peak measurements | Printers with known twist/sway/hose modes | Re-tune secondary peak constants |
 

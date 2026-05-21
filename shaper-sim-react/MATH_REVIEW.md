@@ -35,11 +35,11 @@
 
 ## Issues Found
 
-### Issue 1 — [CRITICAL] `scoreShapers` selection iteration direction differs from Klipper
+### Issue 1 — [RESOLVED] `scoreShapers` selection iteration direction differs from Klipper
 
-**File:** `shaperLogic.ts` lines 586–594
+**File:** `shaperLogic.ts`
 
-**Code:**
+**Original code:**
 ```typescript
 // TypeScript: forward iteration (ascending frequency)
 test_results.sort((a, b) => a.freq - b.freq);
@@ -58,11 +58,11 @@ for res in results[::-1]:  # REVERSE iteration (descending frequency)
         selected = res
 ```
 
-**Problem:** Klipper iterates from **highest to lowest** frequency, which biases the selection toward higher frequencies when scores are similar. Higher shaper frequencies produce less smoothing (less delay), so Klipper's approach is the desired behavior. The TS iterates from **lowest to highest**, biasing downward.
+**Problem:** Klipper iterates from **highest to lowest** frequency, which biases the selection toward higher frequencies when scores are similar. Higher shaper frequencies produce less smoothing (less delay), so Klipper's approach is the desired behavior. The original TS code iterated from **lowest to highest**, biasing downward.
 
 **Impact:** When two frequencies give nearly identical vibration/smoothing scores, the TS may select a lower frequency than Klipper would, resulting in a more conservative (lower max accel) recommendation — or in edge cases, a different shaper type entirely.
 
-**Fix:** Change the loop to iterate in reverse:
+**Fix applied:** The loop now iterates in reverse and `tests/shaperLogic.test.ts` covers the tie behavior with `keeps the highest tested frequency when vibration scores are tied`:
 ```typescript
 for (let i = test_results.length - 1; i >= 0; i--) {
 ```
@@ -95,7 +95,7 @@ for (let i = test_results.length - 1; i >= 0; i--) {
 
 ---
 
-### Issue 3 — [MINOR] Dead NaN check in `_bisect`
+### Issue 3 — [RESOLVED 2026-05-20] Dead NaN check in `_bisect`
 
 **File:** `shaperLogic.ts` line 184
 
@@ -114,9 +114,9 @@ if not func(1e-9):
 
 No NaN check at all. The TS port likely intended `isNaN(func(1e-9))` but wrote `isNaN(left)` by mistake.
 
-**Impact:** None — the dead check is harmless but indicates a copy-paste error.
+**Impact:** None — the dead check was harmless but indicated a copy-paste error.
 
-**Fix:** Remove `|| isNaN(left)` from the condition, or correct to `isNaN(func(1e-9))`:
+**Fix applied:** Removed `|| isNaN(left)` from the condition:
 ```typescript
 if (!func(1e-9)) return 0.0;
 ```
@@ -178,7 +178,7 @@ const inertial_coupling_factor = (drive_type === 4) ? 0.10 : 0.15;
 
 The math is in excellent shape overall — the Klipper port is faithful across all five shaper generators, the scoring pipeline, the time-domain simulation, and the mechanical model.
 
-**Highest priority fix:** Issue 1 (iteration direction in `scoreShapers` selection) — a one-line change that would make the simulator match Klipper's frequency selection behavior.
+**Highest priority remaining work:** Klipper output parity fixture coverage — run the bundled CSVs through `shaper_calibrate_klipper.py`, record the expected recommendations, and assert the simulator's exact scorer matches them.
 
 **Acknowledged technical debt:** Issue 2 (secondary peak widths) — requires empirical re-tuning of ~10 constants.
 

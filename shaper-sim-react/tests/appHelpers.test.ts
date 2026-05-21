@@ -1,5 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defaultState } from '../src/types.ts';
 import { parseKlipperCsv } from '../src/lib/csvOverlay.ts';
 import { sanitizeAppState, sanitizeProfiles } from '../src/lib/stateSanitizer.ts';
@@ -140,6 +142,14 @@ describe('sanitizeProfiles', () => {
 });
 
 describe('parseKlipperCsv', () => {
+    function peakFrequency(overlay: NonNullable<ReturnType<typeof parseKlipperCsv>>): number {
+        let maxIndex = 0;
+        for (let i = 1; i < overlay.psd.length; i++) {
+            if (overlay.psd[i] > overlay.psd[maxIndex]) maxIndex = i;
+        }
+        return overlay.freqs[maxIndex];
+    }
+
     it('prefers psd_xyz over axis-specific PSD columns', () => {
         const overlay = parseKlipperCsv(
             '# Klipper resonance data\nfreq,psd_x,psd_y,psd_xyz\n10,1,2,9\n20,3,4,8\n',
@@ -167,6 +177,21 @@ describe('parseKlipperCsv', () => {
         assert.equal(parseKlipperCsv('freq,accel\n10,20\n', 'bad.csv'), null);
         assert.equal(parseKlipperCsv('freq,psd_x\nbad,nope\n', 'bad.csv'), null);
         assert.equal(parseKlipperCsv('', 'empty.csv'), null);
+    });
+
+    it('parses bundled resonance CSVs with stable peak frequencies', () => {
+        const xText = readFileSync(resolve('..', 'resonances_x.csv'), 'utf8');
+        const yText = readFileSync(resolve('..', 'resonances_y.csv'), 'utf8');
+
+        const xOverlay = parseKlipperCsv(xText, 'resonances_x.csv');
+        const yOverlay = parseKlipperCsv(yText, 'resonances_y.csv');
+
+        assert.ok(xOverlay);
+        assert.ok(yOverlay);
+        assert.equal(xOverlay.axis, 'x');
+        assert.equal(yOverlay.axis, 'y');
+        assert.equal(peakFrequency(xOverlay), 48.5);
+        assert.equal(peakFrequency(yOverlay), 38.2);
     });
 });
 

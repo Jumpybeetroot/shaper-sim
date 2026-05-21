@@ -506,3 +506,123 @@ describe('shaper step response normalization', () => {
         }
     });
 });
+
+describe('tension bifurcation', () => {
+    it('splits the main resonance peak into two distinct peaks when belt_tension_delta > 0', () => {
+        const freqs = makeFreqs(120);
+        const center = 60;
+        const base = generate_psd_curve(center, freqs, { damping_ratio: 0.1 });
+        const split = generate_psd_curve(center, freqs, { damping_ratio: 0.1, belt_tension_delta: 30 });
+
+        // Base should have its maximum value at center_freq (60 Hz)
+        const baseMaxIdx = base.indexOf(Math.max(...base));
+        assertClose(freqs[baseMaxIdx], 60, 0.5);
+
+        // Split should have two distinct local maxima around the center frequency:
+        // f_low ~ 60 * sqrt(1.0 - 0.55 * 0.3) = 54.8 Hz -> search 50-57 Hz
+        // f_high ~ 60 * sqrt(1.0 + 0.55 * 0.3) = 64.7 Hz -> search 61-68 Hz
+        let maxValLow = 0;
+        let freqLow = 0;
+        let maxValHigh = 0;
+        let freqHigh = 0;
+
+        for (let i = 0; i < freqs.length; i++) {
+            const f = freqs[i];
+            if (f >= 50 && f <= 58) {
+                if (split[i] > maxValLow) {
+                    maxValLow = split[i];
+                    freqLow = f;
+                }
+            }
+            if (f >= 61 && f <= 69) {
+                if (split[i] > maxValHigh) {
+                    maxValHigh = split[i];
+                    freqHigh = f;
+                }
+            }
+        }
+
+        // Verify that the split PSD has peaks around 55 Hz and 65 Hz
+        assert.ok(Math.abs(freqLow - 55) <= 1.0, `expected low peak near 55 Hz, got ${freqLow}`);
+        assert.ok(Math.abs(freqHigh - 65) <= 1.0, `expected high peak near 65 Hz, got ${freqHigh}`);
+
+        // Also verify the amplitude at center (60 Hz) is lower than the peaks (dip in the middle)
+        const centerIdx = freqs.indexOf(60);
+        assert.ok(split[centerIdx] < maxValLow, 'expected a dip at center frequency between the two peaks');
+    });
+});
+
+describe('multi-harmonic stepper forcing', () => {
+    it('generates RPS, electric, and VFA step frequency peaks in speed simulation', () => {
+        const freqs = makeFreqs(500); // go up to 500 Hz
+        const center = 60;
+        const speed = 80; // mm/s
+        const pulley_teeth = 20;
+        const motor_rotor_teeth = 50;
+
+        // Calculations:
+        // rps = 80 / 40 = 2 Hz
+        // elec_freq = 2 * 50 = 100 Hz
+        // vfa_freq = 100 * 4 = 400 Hz
+        // mesh_freq = 80 / 2 = 40 Hz
+
+        const speedPsd = generate_psd_curve(center, freqs, { damping_ratio: 0.1 }, undefined, {
+            print_speed: speed,
+            pulley_teeth,
+            motor_rotor_teeth
+        });
+
+        // Let's check that there is an added peak around each expected frequency.
+        // We will compare against a zero-speed baseline to isolate speed-induced peaks.
+        const basePsd = generate_psd_curve(center, freqs, { damping_ratio: 0.1 }, undefined, { print_speed: 0 });
+
+        const checkPeakNear = (targetFreq: number, searchRange: number) => {
+            let maxDelta = -1;
+            let peakFreq = 0;
+            const low = targetFreq - searchRange;
+            const high = targetFreq + searchRange;
+            for (let i = 0; i < freqs.length; i++) {
+                if (freqs[i] >= low && freqs[i] <= high) {
+                    const delta = speedPsd[i] - basePsd[i];
+                    if (delta > maxDelta) {
+                        maxDelta = delta;
+                        peakFreq = freqs[i];
+                    }
+                }
+            }
+            assert.ok(maxDelta > 0, `no peak found near ${targetFreq} Hz`);
+            assert.ok(Math.abs(peakFreq - targetFreq) <= 1.0, `expected peak at ${targetFreq} Hz, found at ${peakFreq} Hz`);
+        };
+
+        checkPeakNear(2, 1);    // RPS
+        checkPeakNear(40, 3);   // Mesh
+        checkPeakNear(100, 3);  // Elec
+        checkPeakNear(400, 5);  // VFA/Step
+    });
+
+    it('ramps motor forcing amplitude with speed instead of jumping on at full strength', () => {
+        const freqs = makeFreqs(500);
+        const center = 60;
+        const basePsd = generate_psd_curve(center, freqs, { damping_ratio: 0.1 });
+        const crawlPsd = generate_psd_curve(center, freqs, { damping_ratio: 0.1 }, undefined, {
+            print_speed: 0.1,
+            pulley_teeth: 20,
+            motor_rotor_teeth: 50
+        });
+        const fastPsd = generate_psd_curve(center, freqs, { damping_ratio: 0.1 }, undefined, {
+            print_speed: 100,
+            pulley_teeth: 20,
+            motor_rotor_teeth: 50
+        });
+
+        const maxDelta = (psd: Float64Array) => {
+            let max = 0;
+            for (let i = 0; i < psd.length; i++) {
+                max = Math.max(max, psd[i] - basePsd[i]);
+            }
+            return max;
+        };
+
+        assert.ok(maxDelta(crawlPsd) < maxDelta(fastPsd) * 0.01, 'crawl-speed forcing should stay near zero');
+    });
+});

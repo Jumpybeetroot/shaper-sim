@@ -54,7 +54,7 @@
 
 - **Main branch:** `main` (auto-deploys)
 - **WIP branch:** `wip-local-testing`
-- **Auto-commit:** After every change, commit and push to wip-local-testing
+- **Commits/pushes:** Only when explicitly requested; do not auto-commit or auto-push
 
 ## Platform Constraints
 

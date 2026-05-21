@@ -14,16 +14,16 @@ For a new agent session, read in this order:
 
 ## Current Safety/Operational Posture
 
-- **Git workflow:** Auto-commit after every change, push to `wip-local-testing`
+- **Git workflow:** Do not auto-commit or auto-push; commit/push only when explicitly requested
 - **Deployment:** Auto-deploy on push to `main` via GitHub Actions
 - **State management:** All state mutations through `sanitizeAppState`
 - **Worker isolation:** Heavy computation off main thread
 
 ## Immediate Next Action
 
-Memory stack scaffold is present. Continue normal simulator work; update Memory Bank when behavior, docs, validation, or workflow state changes.
-
-Stale references to the old external memory tool were removed from repo/global agent state. Do not reintroduce that tool name in docs or agent rules; use the repo-local Memory Bank plus the global bootstrap guide instead.
+1. The refactoring and modularization of the UI components (`ChartDisplay`, `BreakdownPanel`, and `CSVOverlayLoader`) is fully complete, tested, and passing.
+2. Bundled real CSV parser coverage now verifies stable peak frequencies: X at 48.5 Hz and Y at 38.2 Hz.
+3. Next action is to create a Klipper output parity golden fixture from `shaper_calibrate_klipper.py`, then re-tune secondary peaks only with reference data from printers with known sway/twist/hose/racking modes.
 
 ## Critical Gotchas (from AGENT.md)
 

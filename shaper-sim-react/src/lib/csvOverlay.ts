@@ -4,6 +4,8 @@ export interface CsvOverlay {
     axis: 'x' | 'y' | 'both';
     freqs: Float64Array;
     psd: Float64Array;
+    visible?: boolean;
+    opacity?: number;
 }
 
 function splitCsvLine(line: string): string[] {
@@ -49,6 +51,8 @@ export function parseKlipperCsv(text: string, filename: string): CsvOverlay | nu
         label: filename.replace(/\.csv$/i, ''),
         axis,
         freqs: new Float64Array(freqs),
-        psd: new Float64Array(psd)
+        psd: new Float64Array(psd),
+        visible: true,
+        opacity: 0.8
     };
 }

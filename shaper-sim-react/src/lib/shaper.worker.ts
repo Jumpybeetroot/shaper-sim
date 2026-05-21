@@ -21,6 +21,24 @@ interface SimulationData {
     staticPredY: number;
     compX: { belt: number; frame: number; motor: number };
     compY: { belt: number; frame: number; motor: number };
+    breakdownX: {
+        movingMass: number;
+        beltStiffness: number;
+        motorStiffness: number;
+        frameStiffness: number;
+        totalStiffness: number;
+        resonanceFreq: number;
+        motorTorqueScale: number;
+    };
+    breakdownY: {
+        movingMass: number;
+        beltStiffness: number;
+        motorStiffness: number;
+        frameStiffness: number;
+        totalStiffness: number;
+        resonanceFreq: number;
+        motorTorqueScale: number;
+    };
     freqs: Float64Array;
     psdX_adxl: Float64Array;
     psdY_adxl: Float64Array;
@@ -89,10 +107,30 @@ function computeSimulation(state: AppState): SimulationData {
     const staticPrediction = printSpeed > 0
         ? predictAxes(state, beltDensity, tensionN, 0)
         : operatingPrediction;
-    const { f: predX, compliance: compX } = operatingPrediction.x;
-    const { f: predY, compliance: compY } = operatingPrediction.y;
+    const { f: predX, compliance: compX, mass: massX, stiffness: stiffX, motorTorqueScale: scaleX } = operatingPrediction.x;
+    const { f: predY, compliance: compY, mass: massY, stiffness: stiffY, motorTorqueScale: scaleY } = operatingPrediction.y;
     const { f: staticPredX } = staticPrediction.x;
     const { f: staticPredY } = staticPrediction.y;
+
+    const breakdownX = {
+        movingMass: massX,
+        beltStiffness: stiffX.belt,
+        motorStiffness: stiffX.motor,
+        frameStiffness: stiffX.frame,
+        totalStiffness: stiffX.total,
+        resonanceFreq: predX,
+        motorTorqueScale: scaleX
+    };
+
+    const breakdownY = {
+        movingMass: massY,
+        beltStiffness: stiffY.belt,
+        motorStiffness: stiffY.motor,
+        frameStiffness: stiffY.frame,
+        totalStiffness: stiffY.total,
+        resonanceFreq: predY,
+        motorTorqueScale: scaleY
+    };
 
     const safeMaxX = Math.min(1000, Math.max(10, state.maxX || 0));
     const numFreqs = Math.floor(safeMaxX / 0.5);
@@ -130,7 +168,11 @@ function computeSimulation(state: AppState): SimulationData {
         gantry_racking: state.gantryRacking
     };
 
-    const speedParams = state.enableDynamicSpeed ? { print_speed: state.printSpeed } : undefined;
+    const speedParams = state.enableDynamicSpeed ? {
+        print_speed: state.printSpeed,
+        pulley_teeth: state.pulleyTeeth,
+        motor_rotor_teeth: state.motorRotorTeeth
+    } : undefined;
     const psdX_adxl = generate_psd_curve(predX, freqs, imperfectionsX, undefined, speedParams, 'adxl');
     const psdY_adxl = generate_psd_curve(predY, freqs, imperfectionsY, undefined, speedParams, 'adxl');
     const psdX_nozzle = generate_psd_curve(predX, freqs, imperfectionsX, undefined, speedParams, 'nozzle');
@@ -162,6 +204,8 @@ function computeSimulation(state: AppState): SimulationData {
         staticPredY,
         compX,
         compY,
+        breakdownX,
+        breakdownY,
         freqs,
         psdX_adxl,
         psdY_adxl,
@@ -205,6 +249,8 @@ self.onmessage = (e: MessageEvent<WorkerRequest>) => {
             staticPredY: simulation.staticPredY,
             compX: simulation.compX,
             compY: simulation.compY,
+            breakdownX: simulation.breakdownX,
+            breakdownY: simulation.breakdownY,
             freqs: simulation.freqs,
             psdX: simulation.psdX_adxl,
             psdY: simulation.psdY_adxl,

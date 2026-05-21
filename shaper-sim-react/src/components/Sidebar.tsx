@@ -352,7 +352,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
               step="10"
               disabled={!state.enableDynamicSpeed}
               onChange={handleChange}
-              help={<span className="help-text"><b>Tip:</b> Simulates torque drop-off (shifts resonance peaks lower) and GT2 belt tooth meshing at <b>{(state.printSpeed / 2).toFixed(0)} Hz</b>.</span>}
+              help={
+                <span className="help-text">
+                  <b>Tip:</b> Simulates torque drop-off and speed-induced forcing harmonics:
+                  <br />
+                  • Belt mesh: <b>{(state.printSpeed / 2).toFixed(0)} Hz</b>
+                  <br />
+                  • Motor unbalance (RPS): <b>{(state.printSpeed / (2 * state.pulleyTeeth)).toFixed(1)} Hz</b>
+                  <br />
+                  • VFA electrical (rotor): <b>{((state.printSpeed / (2 * state.pulleyTeeth)) * state.motorRotorTeeth).toFixed(0)} Hz</b>
+                  <br />
+                  • VFA stepping: <b>{((state.printSpeed / (2 * state.pulleyTeeth)) * state.motorRotorTeeth * 4).toFixed(0)} Hz</b>
+                </span>
+              }
             />
             <div className="control-group">
               <div className="help-panel">
@@ -440,7 +452,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <details className="sub-category">
           <summary>Drive System & Frame</summary>
           <div className="sub-category-content">
-            <RangeControl id="beltTensionDiff" label="Unequal Belt Tension (Split Peak)" value={state.beltTensionDiff} display={`${state.beltTensionDiff}%`} min={STATE_RANGES.beltTensionDiff.min} max={STATE_RANGES.beltTensionDiff.max} step="5" onChange={handleChange} />
+            <RangeControl
+              id="beltTensionDiff"
+              label="Unequal Belt Tension (Split Peak)"
+              value={state.beltTensionDiff}
+              display={`${state.beltTensionDiff}%`}
+              min={STATE_RANGES.beltTensionDiff.min}
+              max={STATE_RANGES.beltTensionDiff.max}
+              step="5"
+              onChange={handleChange}
+              help={<span className="help-text"><b>Tip:</b> CoreXY tension asymmetry splits the primary translation peak into low and high frequency peaks (f_low, f_high) rather than a single peak.</span>}
+            />
             <RangeControl id="gantryRacking" label="Gantry Racking (Y only)" value={state.gantryRacking} display={`${state.gantryRacking}%`} min={STATE_RANGES.gantryRacking.min} max={STATE_RANGES.gantryRacking.max} step="5" onChange={handleChange} />
           </div>
         </details>

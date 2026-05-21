@@ -9,7 +9,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L1",
       "id": "shaper_calibrate_klipper_py",
-      "community": 0,
+      "community": 1,
       "norm_label": "shaper_calibrate_klipper.py"
     },
     {
@@ -18,7 +18,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L22",
       "id": "shaper_sim_shaper_calibrate_klipper_calibrationdata",
-      "community": 0,
+      "community": 1,
       "norm_label": "calibrationdata"
     },
     {
@@ -27,7 +27,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L23",
       "id": "shaper_sim_shaper_calibrate_klipper_calibrationdata_init",
-      "community": 0,
+      "community": 1,
       "norm_label": ".__init__()"
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L35",
       "id": "shaper_sim_shaper_calibrate_klipper_calibrationdata_add_data",
-      "community": 0,
+      "community": 1,
       "norm_label": ".add_data()"
     },
     {
@@ -45,7 +45,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L37",
       "id": "shaper_sim_shaper_calibrate_klipper_calibrationdata_set_numpy",
-      "community": 0,
+      "community": 1,
       "norm_label": ".set_numpy()"
     },
     {
@@ -54,7 +54,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L39",
       "id": "shaper_sim_shaper_calibrate_klipper_calibrationdata_normalize_to_frequencies",
-      "community": 0,
+      "community": 1,
       "norm_label": ".normalize_to_frequencies()"
     },
     {
@@ -63,7 +63,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L54",
       "id": "shaper_sim_shaper_calibrate_klipper_calibrationdata_get_psd",
-      "community": 0,
+      "community": 1,
       "norm_label": ".get_psd()"
     },
     {
@@ -72,7 +72,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L56",
       "id": "shaper_sim_shaper_calibrate_klipper_calibrationdata_get_datasets",
-      "community": 0,
+      "community": 1,
       "norm_label": ".get_datasets()"
     },
     {
@@ -81,7 +81,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L65",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate",
-      "community": 0,
+      "community": 1,
       "norm_label": "shapercalibrate"
     },
     {
@@ -90,7 +90,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L66",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_init",
-      "community": 0,
+      "community": 1,
       "norm_label": ".__init__()"
     },
     {
@@ -99,7 +99,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L77",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_background_process_exec",
-      "community": 0,
+      "community": 1,
       "norm_label": ".background_process_exec()"
     },
     {
@@ -108,7 +108,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L128",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_split_into_windows",
-      "community": 0,
+      "community": 1,
       "norm_label": "._split_into_windows()"
     },
     {
@@ -117,7 +117,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L138",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_psd",
-      "community": 0,
+      "community": 1,
       "norm_label": "._psd()"
     },
     {
@@ -126,7 +126,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L168",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_calc_freq_response",
-      "community": 0,
+      "community": 1,
       "norm_label": ".calc_freq_response()"
     },
     {
@@ -135,7 +135,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L195",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_process_accelerometer_data",
-      "community": 0,
+      "community": 1,
       "norm_label": ".process_accelerometer_data()"
     },
     {
@@ -144,7 +144,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L204",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_estimate_shaper",
-      "community": 0,
+      "community": 1,
       "norm_label": "._estimate_shaper()"
     },
     {
@@ -153,7 +153,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L218",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_estimate_remaining_vibrations",
-      "community": 0,
+      "community": 1,
       "norm_label": "._estimate_remaining_vibrations()"
     },
     {
@@ -162,7 +162,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L230",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_get_shaper_smoothing",
-      "community": 0,
+      "community": 1,
       "norm_label": "._get_shaper_smoothing()"
     },
     {
@@ -171,7 +171,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L250",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_fit_shaper",
-      "community": 0,
+      "community": 1,
       "norm_label": ".fit_shaper()"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L329",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_bisect",
-      "community": 0,
+      "community": 1,
       "norm_label": "._bisect()"
     },
     {
@@ -189,7 +189,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L347",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_find_shaper_max_accel",
-      "community": 0,
+      "community": 1,
       "norm_label": ".find_shaper_max_accel()"
     },
     {
@@ -198,7 +198,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L355",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_find_best_shaper",
-      "community": 0,
+      "community": 1,
       "norm_label": ".find_best_shaper()"
     },
     {
@@ -207,7 +207,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L397",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_save_params",
-      "community": 0,
+      "community": 1,
       "norm_label": ".save_params()"
     },
     {
@@ -216,7 +216,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L406",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_apply_params",
-      "community": 0,
+      "community": 1,
       "norm_label": ".apply_params()"
     },
     {
@@ -225,7 +225,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L418",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_escape_for_csv",
-      "community": 0,
+      "community": 1,
       "norm_label": "._escape_for_csv()"
     },
     {
@@ -234,7 +234,7 @@
       "source_file": "shaper_calibrate_klipper.py",
       "source_location": "L424",
       "id": "shaper_sim_shaper_calibrate_klipper_shapercalibrate_save_calibration_data",
-      "community": 0,
+      "community": 1,
       "norm_label": ".save_calibration_data()"
     },
     {
@@ -243,7 +243,7 @@
       "source_file": "shaper-sim-react\\eslint.config.js",
       "source_location": "L1",
       "id": "shaper_sim_react_eslint_config_js",
-      "community": 11,
+      "community": 12,
       "norm_label": "eslint.config.js"
     },
     {
@@ -252,7 +252,7 @@
       "source_file": "shaper-sim-react\\playwright.config.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_playwright_config_ts",
-      "community": 12,
+      "community": 13,
       "norm_label": "playwright.config.ts"
     },
     {
@@ -261,7 +261,7 @@
       "source_file": "shaper-sim-react\\vite.config.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_vite_config_ts",
-      "community": 13,
+      "community": 14,
       "norm_label": "vite.config.ts"
     },
     {
@@ -270,7 +270,7 @@
       "source_file": "shaper-sim-react\\e2e\\smoke.spec.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_e2e_smoke_spec_ts",
-      "community": 14,
+      "community": 15,
       "norm_label": "smoke.spec.ts"
     },
     {
@@ -279,97 +279,88 @@
       "source_file": "shaper-sim-react\\src\\App.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_app_tsx",
-      "community": 2,
+      "community": 3,
       "norm_label": "app.tsx"
     },
     {
       "label": "emptyScoreSet()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L82",
+      "source_location": "L86",
       "id": "src_app_emptyscoreset",
-      "community": 2,
+      "community": 3,
       "norm_label": "emptyscoreset()"
     },
     {
       "label": "formatAccelLimit()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L102",
+      "source_location": "L96",
       "id": "src_app_formataccellimit",
-      "community": 2,
+      "community": 3,
       "norm_label": "formataccellimit()"
     },
     {
       "label": "renderShaperDetail()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L106",
+      "source_location": "L100",
       "id": "src_app_rendershaperdetail",
-      "community": 2,
+      "community": 3,
       "norm_label": "rendershaperdetail()"
-    },
-    {
-      "label": "toChartPoints()",
-      "file_type": "code",
-      "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L129",
-      "id": "src_app_tochartpoints",
-      "community": 2,
-      "norm_label": "tochartpoints()"
     },
     {
       "label": "peakInfo()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L156",
+      "source_location": "L125",
       "id": "src_app_peakinfo",
-      "community": 2,
+      "community": 3,
       "norm_label": "peakinfo()"
     },
     {
       "label": "secondaryDeltaInfo()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L168",
+      "source_location": "L137",
       "id": "src_app_secondarydeltainfo",
-      "community": 2,
+      "community": 3,
       "norm_label": "secondarydeltainfo()"
     },
     {
       "label": "loadSavedState()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L196",
+      "source_location": "L165",
       "id": "src_app_loadsavedstate",
-      "community": 2,
+      "community": 3,
       "norm_label": "loadsavedstate()"
     },
     {
       "label": "loadSavedProfiles()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L206",
+      "source_location": "L175",
       "id": "src_app_loadsavedprofiles",
-      "community": 2,
+      "community": 3,
       "norm_label": "loadsavedprofiles()"
     },
     {
       "label": "applyShaperMessage()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L317",
+      "source_location": "L285",
       "id": "src_app_applyshapermessage",
-      "community": 2,
+      "community": 3,
       "norm_label": "applyshapermessage()"
     },
     {
       "label": "' '()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L1020",
+      "source_location": "L707",
       "id": "src_app",
-      "community": 2,
+      "community": 3,
       "norm_label": "' '()"
     },
     {
@@ -378,7 +369,7 @@
       "source_file": "shaper-sim-react\\src\\main.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_main_tsx",
-      "community": 2,
+      "community": 3,
       "norm_label": "main.tsx"
     },
     {
@@ -391,22 +382,112 @@
       "norm_label": "types.ts"
     },
     {
+      "label": "BreakdownPanel.tsx",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\BreakdownPanel.tsx",
+      "source_location": "L1",
+      "id": "shaper_sim_react_src_components_breakdownpanel_tsx",
+      "community": 10,
+      "norm_label": "breakdownpanel.tsx"
+    },
+    {
+      "label": "fmt()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\BreakdownPanel.tsx",
+      "source_location": "L35",
+      "id": "components_breakdownpanel_fmt",
+      "community": 10,
+      "norm_label": "fmt()"
+    },
+    {
       "label": "ChartDisplay.tsx",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_components_chartdisplay_tsx",
-      "community": 9,
+      "community": 8,
       "norm_label": "chartdisplay.tsx"
+    },
+    {
+      "label": "hexToRgba()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
+      "source_location": "L92",
+      "id": "components_chartdisplay_hextorgba",
+      "community": 8,
+      "norm_label": "hextorgba()"
+    },
+    {
+      "label": "toChartPoints()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
+      "source_location": "L100",
+      "id": "components_chartdisplay_tochartpoints",
+      "community": 8,
+      "norm_label": "tochartpoints()"
     },
     {
       "label": "ChartDisplay()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
-      "source_location": "L35",
+      "source_location": "L127",
       "id": "components_chartdisplay_chartdisplay",
-      "community": 9,
+      "community": 8,
       "norm_label": "chartdisplay()"
+    },
+    {
+      "label": "CSVOverlayLoader.tsx",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L1",
+      "id": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "community": 7,
+      "norm_label": "csvoverlayloader.tsx"
+    },
+    {
+      "label": "processFile()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L25",
+      "id": "components_csvoverlayloader_processfile",
+      "community": 7,
+      "norm_label": "processfile()"
+    },
+    {
+      "label": "handleFileChange()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L51",
+      "id": "components_csvoverlayloader_handlefilechange",
+      "community": 7,
+      "norm_label": "handlefilechange()"
+    },
+    {
+      "label": "handleDragOver()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L58",
+      "id": "components_csvoverlayloader_handledragover",
+      "community": 7,
+      "norm_label": "handledragover()"
+    },
+    {
+      "label": "handleDragLeave()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L63",
+      "id": "components_csvoverlayloader_handledragleave",
+      "community": 7,
+      "norm_label": "handledragleave()"
+    },
+    {
+      "label": "handleDrop()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L67",
+      "id": "components_csvoverlayloader_handledrop",
+      "community": 7,
+      "norm_label": "handledrop()"
     },
     {
       "label": "DraggableOverlay.tsx",
@@ -414,7 +495,7 @@
       "source_file": "shaper-sim-react\\src\\components\\DraggableOverlay.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_components_draggableoverlay_tsx",
-      "community": 10,
+      "community": 11,
       "norm_label": "draggableoverlay.tsx"
     },
     {
@@ -423,7 +504,7 @@
       "source_file": "shaper-sim-react\\src\\components\\DraggableOverlay.tsx",
       "source_location": "L8",
       "id": "components_draggableoverlay_draggableoverlay",
-      "community": 10,
+      "community": 11,
       "norm_label": "draggableoverlay()"
     },
     {
@@ -432,7 +513,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ErrorBoundary.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_components_errorboundary_tsx",
-      "community": 8,
+      "community": 9,
       "norm_label": "errorboundary.tsx"
     },
     {
@@ -441,7 +522,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ErrorBoundary.tsx",
       "source_location": "L14",
       "id": "components_errorboundary_constructor",
-      "community": 8,
+      "community": 9,
       "norm_label": "constructor()"
     },
     {
@@ -450,7 +531,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ErrorBoundary.tsx",
       "source_location": "L19",
       "id": "components_errorboundary_getderivedstatefromerror",
-      "community": 8,
+      "community": 9,
       "norm_label": "getderivedstatefromerror()"
     },
     {
@@ -459,7 +540,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ErrorBoundary.tsx",
       "source_location": "L23",
       "id": "components_errorboundary_componentdidcatch",
-      "community": 8,
+      "community": 9,
       "norm_label": "componentdidcatch()"
     },
     {
@@ -522,7 +603,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\beltUtils.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_beltutils_ts",
-      "community": 1,
+      "community": 2,
       "norm_label": "beltutils.ts"
     },
     {
@@ -531,7 +612,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\beltUtils.ts",
       "source_location": "L5",
       "id": "lib_beltutils_getbeltdensity",
-      "community": 1,
+      "community": 2,
       "norm_label": "getbeltdensity()"
     },
     {
@@ -540,7 +621,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\beltUtils.ts",
       "source_location": "L12",
       "id": "lib_beltutils_getbelttensionn",
-      "community": 1,
+      "community": 2,
       "norm_label": "getbelttensionn()"
     },
     {
@@ -549,7 +630,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\browserStorage.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_browserstorage_ts",
-      "community": 2,
+      "community": 4,
       "norm_label": "browserstorage.ts"
     },
     {
@@ -558,7 +639,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\browserStorage.ts",
       "source_location": "L7",
       "id": "lib_browserstorage_safestorageget",
-      "community": 2,
+      "community": 3,
       "norm_label": "safestorageget()"
     },
     {
@@ -567,7 +648,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\browserStorage.ts",
       "source_location": "L15",
       "id": "lib_browserstorage_safestorageset",
-      "community": 2,
+      "community": 4,
       "norm_label": "safestorageset()"
     },
     {
@@ -576,7 +657,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\browserStorage.ts",
       "source_location": "L24",
       "id": "lib_browserstorage_safestorageremove",
-      "community": 2,
+      "community": 4,
       "norm_label": "safestorageremove()"
     },
     {
@@ -592,7 +673,7 @@
       "label": "splitCsvLine()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\csvOverlay.ts",
-      "source_location": "L9",
+      "source_location": "L11",
       "id": "lib_csvoverlay_splitcsvline",
       "community": 4,
       "norm_label": "splitcsvline()"
@@ -601,7 +682,7 @@
       "label": "parseKlipperCsv()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\csvOverlay.ts",
-      "source_location": "L13",
+      "source_location": "L15",
       "id": "lib_csvoverlay_parseklippercsv",
       "community": 4,
       "norm_label": "parseklippercsv()"
@@ -630,34 +711,34 @@
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_shaper_worker_ts",
-      "community": 1,
+      "community": 2,
       "norm_label": "shaper.worker.ts"
     },
     {
       "label": "predictAxes()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L40",
+      "source_location": "L58",
       "id": "lib_shaper_worker_predictaxes",
-      "community": 1,
+      "community": 2,
       "norm_label": "predictaxes()"
     },
     {
       "label": "computeSimulation()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L84",
+      "source_location": "L102",
       "id": "lib_shaper_worker_computesimulation",
-      "community": 1,
+      "community": 2,
       "norm_label": "computesimulation()"
     },
     {
       "label": "getSimulation()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L180",
+      "source_location": "L224",
       "id": "lib_shaper_worker_getsimulation",
-      "community": 1,
+      "community": 2,
       "norm_label": "getsimulation()"
     },
     {
@@ -666,331 +747,331 @@
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_shaperlogic_ts",
-      "community": 3,
+      "community": 0,
       "norm_label": "shaperlogic.ts"
     },
     {
       "label": "get_zv_shaper()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L108",
+      "source_location": "L110",
       "id": "lib_shaperlogic_get_zv_shaper",
-      "community": 3,
+      "community": 0,
       "norm_label": "get_zv_shaper()"
     },
     {
       "label": "get_mzv_shaper()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L117",
+      "source_location": "L119",
       "id": "lib_shaperlogic_get_mzv_shaper",
-      "community": 3,
+      "community": 0,
       "norm_label": "get_mzv_shaper()"
     },
     {
       "label": "get_ei_shaper()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L131",
+      "source_location": "L133",
       "id": "lib_shaperlogic_get_ei_shaper",
-      "community": 3,
+      "community": 0,
       "norm_label": "get_ei_shaper()"
     },
     {
       "label": "_get_shaper_from_expansion_coeffs()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L148",
+      "source_location": "L150",
       "id": "lib_shaperlogic_get_shaper_from_expansion_coeffs",
-      "community": 3,
+      "community": 0,
       "norm_label": "_get_shaper_from_expansion_coeffs()"
     },
     {
       "label": "get_2hump_ei_shaper()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L167",
+      "source_location": "L169",
       "id": "lib_shaperlogic_get_2hump_ei_shaper",
-      "community": 3,
+      "community": 0,
       "norm_label": "get_2hump_ei_shaper()"
     },
     {
       "label": "get_3hump_ei_shaper()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L183",
+      "source_location": "L185",
       "id": "lib_shaperlogic_get_3hump_ei_shaper",
-      "community": 3,
+      "community": 0,
       "norm_label": "get_3hump_ei_shaper()"
     },
     {
       "label": "get_shaper_smoothing()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L203",
+      "source_location": "L205",
       "id": "lib_shaperlogic_get_shaper_smoothing",
-      "community": 3,
+      "community": 0,
       "norm_label": "get_shaper_smoothing()"
     },
     {
       "label": "_bisect()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L230",
+      "source_location": "L232",
       "id": "lib_shaperlogic_bisect",
-      "community": 3,
+      "community": 0,
       "norm_label": "_bisect()"
     },
     {
       "label": "find_shaper_max_accel()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L261",
+      "source_location": "L263",
       "id": "lib_shaperlogic_find_shaper_max_accel",
-      "community": 3,
+      "community": 0,
       "norm_label": "find_shaper_max_accel()"
     },
     {
       "label": "computeStepperSpeedTorque()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L269",
+      "source_location": "L271",
       "id": "lib_shaperlogic_computestepperspeedtorque",
-      "community": 1,
+      "community": 2,
       "norm_label": "computestepperspeedtorque()"
     },
     {
       "label": "predict_resonance()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L309",
+      "source_location": "L328",
       "id": "lib_shaperlogic_predict_resonance",
-      "community": 1,
+      "community": 2,
       "norm_label": "predict_resonance()"
     },
     {
       "label": "cross()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L396",
+      "source_location": "L423",
       "id": "lib_shaperlogic_cross",
-      "community": 7,
+      "community": 0,
       "norm_label": "cross()"
     },
     {
       "label": "dot()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L404",
+      "source_location": "L431",
       "id": "lib_shaperlogic_dot",
-      "community": 7,
+      "community": 0,
       "norm_label": "dot()"
     },
     {
       "label": "axisVector()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L408",
+      "source_location": "L435",
       "id": "lib_shaperlogic_axisvector",
-      "community": 7,
+      "community": 0,
       "norm_label": "axisvector()"
     },
     {
       "label": "rotationVector()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L412",
+      "source_location": "L439",
       "id": "lib_shaperlogic_rotationvector",
-      "community": 7,
+      "community": 0,
       "norm_label": "rotationvector()"
     },
     {
       "label": "rotationalMeasurementMm()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L416",
+      "source_location": "L443",
       "id": "lib_shaperlogic_rotationalmeasurementmm",
-      "community": 7,
+      "community": 0,
       "norm_label": "rotationalmeasurementmm()"
     },
     {
       "label": "distanceFromActiveAxis()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L420",
+      "source_location": "L447",
       "id": "lib_shaperlogic_distancefromactiveaxis",
-      "community": 7,
+      "community": 0,
       "norm_label": "distancefromactiveaxis()"
     },
     {
       "label": "sameOffset()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L426",
+      "source_location": "L453",
       "id": "lib_shaperlogic_sameoffset",
-      "community": 7,
+      "community": 0,
       "norm_label": "sameoffset()"
     },
     {
       "label": "calculateToolheadModeFactors()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L430",
+      "source_location": "L457",
       "id": "lib_shaperlogic_calculatetoolheadmodefactors",
-      "community": 7,
+      "community": 0,
       "norm_label": "calculatetoolheadmodefactors()"
     },
     {
       "label": "lorentzianAt()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L465",
+      "source_location": "L492",
       "id": "lib_shaperlogic_lorentzianat",
-      "community": 1,
+      "community": 0,
       "norm_label": "lorentzianat()"
     },
     {
       "label": "generate_psd_curve()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L469",
+      "source_location": "L496",
       "id": "lib_shaperlogic_generate_psd_curve",
-      "community": 1,
+      "community": 0,
       "norm_label": "generate_psd_curve()"
     },
     {
       "label": "_evaluate_step()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L607",
+      "source_location": "L666",
       "id": "lib_shaperlogic_evaluate_step",
-      "community": 3,
+      "community": 0,
       "norm_label": "_evaluate_step()"
     },
     {
       "label": "generate_step_responses()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L614",
+      "source_location": "L673",
       "id": "lib_shaperlogic_generate_step_responses",
-      "community": 3,
+      "community": 0,
       "norm_label": "generate_step_responses()"
     },
     {
       "label": "estimate_shaper()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L649",
+      "source_location": "L708",
       "id": "lib_shaperlogic_estimate_shaper",
-      "community": 3,
+      "community": 0,
       "norm_label": "estimate_shaper()"
     },
     {
       "label": "estimate_remaining_vibrations()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L678",
+      "source_location": "L737",
       "id": "lib_shaperlogic_estimate_remaining_vibrations",
-      "community": 3,
+      "community": 0,
       "norm_label": "estimate_remaining_vibrations()"
     },
     {
       "label": "buildMathMemo()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L719",
+      "source_location": "L778",
       "id": "lib_shaperlogic_buildmathmemo",
-      "community": 3,
+      "community": 0,
       "norm_label": "buildmathmemo()"
     },
     {
       "label": "isScoreBetter()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L735",
+      "source_location": "L794",
       "id": "lib_shaperlogic_isscorebetter",
-      "community": 5,
+      "community": 0,
       "norm_label": "isscorebetter()"
     },
     {
       "label": "isVibrationBetter()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L741",
+      "source_location": "L800",
       "id": "lib_shaperlogic_isvibrationbetter",
-      "community": 3,
+      "community": 0,
       "norm_label": "isvibrationbetter()"
     },
     {
       "label": "toInternalScore()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L747",
+      "source_location": "L806",
       "id": "lib_shaperlogic_tointernalscore",
-      "community": 5,
+      "community": 0,
       "norm_label": "tointernalscore()"
     },
     {
       "label": "addFrequencyCandidate()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L759",
+      "source_location": "L818",
       "id": "lib_shaperlogic_addfrequencycandidate",
-      "community": 5,
+      "community": 0,
       "norm_label": "addfrequencycandidate()"
     },
     {
       "label": "buildInteractiveShaperFreqs()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L768",
+      "source_location": "L827",
       "id": "lib_shaperlogic_buildinteractiveshaperfreqs",
-      "community": 5,
+      "community": 0,
       "norm_label": "buildinteractiveshaperfreqs()"
     },
     {
       "label": "addFineShaperFreqs()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L781",
+      "source_location": "L840",
       "id": "lib_shaperlogic_addfineshaperfreqs",
-      "community": 5,
+      "community": 0,
       "norm_label": "addfineshaperfreqs()"
     },
     {
       "label": "buildExactShaperFreqs()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L790",
+      "source_location": "L849",
       "id": "lib_shaperlogic_buildexactshaperfreqs",
-      "community": 5,
+      "community": 0,
       "norm_label": "buildexactshaperfreqs()"
     },
     {
       "label": "scoreShapersWithMode()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L801",
+      "source_location": "L860",
       "id": "lib_shaperlogic_scoreshaperswithmode",
-      "community": 5,
+      "community": 0,
       "norm_label": "scoreshaperswithmode()"
     },
     {
       "label": "scoreShapers()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L917",
+      "source_location": "L976",
       "id": "lib_shaperlogic_scoreshapers",
-      "community": 5,
+      "community": 0,
       "norm_label": "scoreshapers()"
     },
     {
       "label": "scoreShapersExact()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L921",
+      "source_location": "L980",
       "id": "lib_shaperlogic_scoreshapersexact",
-      "community": 5,
+      "community": 0,
       "norm_label": "scoreshapersexact()"
     },
     {
@@ -999,7 +1080,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_statesanitizer_ts",
-      "community": 4,
+      "community": 5,
       "norm_label": "statesanitizer.ts"
     },
     {
@@ -1008,7 +1089,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L68",
       "id": "lib_statesanitizer_isrecord",
-      "community": 4,
+      "community": 5,
       "norm_label": "isrecord()"
     },
     {
@@ -1017,7 +1098,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L72",
       "id": "lib_statesanitizer_coercefinitenumber",
-      "community": 4,
+      "community": 5,
       "norm_label": "coercefinitenumber()"
     },
     {
@@ -1026,7 +1107,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L81",
       "id": "lib_statesanitizer_clamp",
-      "community": 4,
+      "community": 5,
       "norm_label": "clamp()"
     },
     {
@@ -1035,7 +1116,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L85",
       "id": "lib_statesanitizer_nearestallowed",
-      "community": 4,
+      "community": 5,
       "norm_label": "nearestallowed()"
     },
     {
@@ -1044,7 +1125,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L92",
       "id": "lib_statesanitizer_allowedstring",
-      "community": 4,
+      "community": 5,
       "norm_label": "allowedstring()"
     },
     {
@@ -1053,7 +1134,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L96",
       "id": "lib_statesanitizer_hasmotoroverride",
-      "community": 4,
+      "community": 5,
       "norm_label": "hasmotoroverride()"
     },
     {
@@ -1062,7 +1143,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L112",
       "id": "lib_statesanitizer_sanitizenumerickey",
-      "community": 4,
+      "community": 5,
       "norm_label": "sanitizenumerickey()"
     },
     {
@@ -1071,7 +1152,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L132",
       "id": "lib_statesanitizer_sanitizeappstate",
-      "community": 4,
+      "community": 5,
       "norm_label": "sanitizeappstate()"
     },
     {
@@ -1080,7 +1161,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L153",
       "id": "lib_statesanitizer_sanitizeprofiles",
-      "community": 4,
+      "community": 5,
       "norm_label": "sanitizeprofiles()"
     },
     {
@@ -1096,10 +1177,19 @@
       "label": "length()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
-      "source_location": "L16",
+      "source_location": "L18",
       "id": "tests_apphelpers_test_length",
       "community": 4,
       "norm_label": "length()"
+    },
+    {
+      "label": "peakFrequency()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
+      "source_location": "L145",
+      "id": "tests_apphelpers_test_peakfrequency",
+      "community": 4,
+      "norm_label": "peakfrequency()"
     },
     {
       "label": "shaperLogic.test.ts",
@@ -1107,7 +1197,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_tests_shaperlogic_test_ts",
-      "community": 1,
+      "community": 2,
       "norm_label": "shaperlogic.test.ts"
     },
     {
@@ -1116,7 +1206,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L20",
       "id": "tests_shaperlogic_test_assertclose",
-      "community": 1,
+      "community": 2,
       "norm_label": "assertclose()"
     },
     {
@@ -1125,7 +1215,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L27",
       "id": "tests_shaperlogic_test_makefreqs",
-      "community": 1,
+      "community": 2,
       "norm_label": "makefreqs()"
     },
     {
@@ -1134,7 +1224,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L34",
       "id": "tests_shaperlogic_test_lorentzian",
-      "community": 1,
+      "community": 2,
       "norm_label": "lorentzian()"
     },
     {
@@ -1143,7 +1233,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L195",
       "id": "tests_shaperlogic_test_findmaxindex",
-      "community": 1,
+      "community": 2,
       "norm_label": "findmaxindex()"
     },
     {
@@ -1152,8 +1242,26 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L297",
       "id": "tests_shaperlogic_test_factoratpulley",
-      "community": 1,
+      "community": 2,
       "norm_label": "factoratpulley()"
+    },
+    {
+      "label": "checkPeakNear()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
+      "source_location": "L579",
+      "id": "tests_shaperlogic_test_checkpeaknear",
+      "community": 2,
+      "norm_label": "checkpeaknear()"
+    },
+    {
+      "label": "maxDelta()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
+      "source_location": "L618",
+      "id": "tests_shaperlogic_test_maxdelta",
+      "community": 2,
+      "norm_label": "maxdelta()"
     }
   ],
   "links": [
@@ -1653,7 +1761,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L82",
+      "source_location": "L86",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_emptyscoreset",
@@ -1665,7 +1773,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L102",
+      "source_location": "L96",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_formataccellimit",
@@ -1677,7 +1785,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L106",
+      "source_location": "L100",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_rendershaperdetail",
@@ -1689,19 +1797,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L129",
-      "weight": 1.0,
-      "_src": "shaper_sim_react_src_app_tsx",
-      "_tgt": "src_app_tochartpoints",
-      "source": "shaper_sim_react_src_app_tsx",
-      "target": "src_app_tochartpoints",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L156",
+      "source_location": "L125",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_peakinfo",
@@ -1713,7 +1809,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L168",
+      "source_location": "L137",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_secondarydeltainfo",
@@ -1725,7 +1821,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L196",
+      "source_location": "L165",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_loadsavedstate",
@@ -1737,7 +1833,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L206",
+      "source_location": "L175",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_loadsavedprofiles",
@@ -1749,7 +1845,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L317",
+      "source_location": "L285",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_applyshapermessage",
@@ -1761,7 +1857,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L1020",
+      "source_location": "L707",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app",
@@ -1845,7 +1941,7 @@
       "relation": "imports_from",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_src": "shaper_sim_react_tests_apphelpers_test_ts",
       "_tgt": "shaper_sim_react_src_types_ts",
@@ -1856,13 +1952,133 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
+      "source_file": "shaper-sim-react\\src\\components\\BreakdownPanel.tsx",
       "source_location": "L35",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_breakdownpanel_tsx",
+      "_tgt": "components_breakdownpanel_fmt",
+      "source": "shaper_sim_react_src_components_breakdownpanel_tsx",
+      "target": "components_breakdownpanel_fmt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_chartdisplay_tsx",
+      "_tgt": "components_chartdisplay_hextorgba",
+      "source": "shaper_sim_react_src_components_chartdisplay_tsx",
+      "target": "components_chartdisplay_hextorgba",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_chartdisplay_tsx",
+      "_tgt": "components_chartdisplay_tochartpoints",
+      "source": "shaper_sim_react_src_components_chartdisplay_tsx",
+      "target": "components_chartdisplay_tochartpoints",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
+      "source_location": "L127",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_components_chartdisplay_tsx",
       "_tgt": "components_chartdisplay_chartdisplay",
       "source": "shaper_sim_react_src_components_chartdisplay_tsx",
       "target": "components_chartdisplay_chartdisplay",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "_tgt": "components_csvoverlayloader_processfile",
+      "source": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "target": "components_csvoverlayloader_processfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "_tgt": "components_csvoverlayloader_handlefilechange",
+      "source": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "target": "components_csvoverlayloader_handlefilechange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "_tgt": "components_csvoverlayloader_handledragover",
+      "source": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "target": "components_csvoverlayloader_handledragover",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "_tgt": "components_csvoverlayloader_handledragleave",
+      "source": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "target": "components_csvoverlayloader_handledragleave",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "_tgt": "components_csvoverlayloader_handledrop",
+      "source": "shaper_sim_react_src_components_csvoverlayloader_tsx",
+      "target": "components_csvoverlayloader_handledrop",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_src": "components_csvoverlayloader_handlefilechange",
+      "_tgt": "components_csvoverlayloader_processfile",
+      "source": "components_csvoverlayloader_processfile",
+      "target": "components_csvoverlayloader_handlefilechange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_src": "components_csvoverlayloader_handledrop",
+      "_tgt": "components_csvoverlayloader_processfile",
+      "source": "components_csvoverlayloader_processfile",
+      "target": "components_csvoverlayloader_handledrop",
       "confidence_score": 1.0
     },
     {
@@ -2097,7 +2313,7 @@
       "relation": "imports_from",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_src": "shaper_sim_react_tests_apphelpers_test_ts",
       "_tgt": "shaper_sim_react_src_lib_browserstorage_ts",
@@ -2109,7 +2325,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\csvOverlay.ts",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_csvoverlay_ts",
       "_tgt": "lib_csvoverlay_splitcsvline",
@@ -2121,7 +2337,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\csvOverlay.ts",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_csvoverlay_ts",
       "_tgt": "lib_csvoverlay_parseklippercsv",
@@ -2133,7 +2349,7 @@
       "relation": "imports_from",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "_src": "shaper_sim_react_tests_apphelpers_test_ts",
       "_tgt": "shaper_sim_react_src_lib_csvoverlay_ts",
@@ -2145,7 +2361,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\csvOverlay.ts",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0,
       "_src": "lib_csvoverlay_parseklippercsv",
       "_tgt": "lib_csvoverlay_splitcsvline",
@@ -2181,7 +2397,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L40",
+      "source_location": "L58",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaper_worker_ts",
       "_tgt": "lib_shaper_worker_predictaxes",
@@ -2193,7 +2409,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L84",
+      "source_location": "L102",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaper_worker_ts",
       "_tgt": "lib_shaper_worker_computesimulation",
@@ -2205,7 +2421,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L180",
+      "source_location": "L224",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaper_worker_ts",
       "_tgt": "lib_shaper_worker_getsimulation",
@@ -2217,7 +2433,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L88",
+      "source_location": "L106",
       "weight": 1.0,
       "_src": "lib_shaper_worker_computesimulation",
       "_tgt": "lib_shaper_worker_predictaxes",
@@ -2241,7 +2457,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L186",
+      "source_location": "L230",
       "weight": 1.0,
       "_src": "lib_shaper_worker_getsimulation",
       "_tgt": "lib_shaper_worker_computesimulation",
@@ -2265,7 +2481,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L108",
+      "source_location": "L110",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_get_zv_shaper",
@@ -2277,7 +2493,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L117",
+      "source_location": "L119",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_get_mzv_shaper",
@@ -2289,7 +2505,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L131",
+      "source_location": "L133",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_get_ei_shaper",
@@ -2301,7 +2517,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L148",
+      "source_location": "L150",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_get_shaper_from_expansion_coeffs",
@@ -2313,7 +2529,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L167",
+      "source_location": "L169",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_get_2hump_ei_shaper",
@@ -2325,7 +2541,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L183",
+      "source_location": "L185",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_get_3hump_ei_shaper",
@@ -2337,7 +2553,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L203",
+      "source_location": "L205",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_get_shaper_smoothing",
@@ -2349,7 +2565,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L230",
+      "source_location": "L232",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_bisect",
@@ -2361,7 +2577,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L261",
+      "source_location": "L263",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_find_shaper_max_accel",
@@ -2373,7 +2589,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L269",
+      "source_location": "L271",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_computestepperspeedtorque",
@@ -2385,7 +2601,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L309",
+      "source_location": "L328",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_predict_resonance",
@@ -2397,7 +2613,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L396",
+      "source_location": "L423",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_cross",
@@ -2409,7 +2625,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L404",
+      "source_location": "L431",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_dot",
@@ -2421,7 +2637,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L408",
+      "source_location": "L435",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_axisvector",
@@ -2433,7 +2649,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L412",
+      "source_location": "L439",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_rotationvector",
@@ -2445,7 +2661,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L416",
+      "source_location": "L443",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_rotationalmeasurementmm",
@@ -2457,7 +2673,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L420",
+      "source_location": "L447",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_distancefromactiveaxis",
@@ -2469,7 +2685,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L426",
+      "source_location": "L453",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_sameoffset",
@@ -2481,7 +2697,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L430",
+      "source_location": "L457",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_calculatetoolheadmodefactors",
@@ -2493,7 +2709,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L465",
+      "source_location": "L492",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_lorentzianat",
@@ -2505,7 +2721,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L469",
+      "source_location": "L496",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_generate_psd_curve",
@@ -2517,7 +2733,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L607",
+      "source_location": "L666",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_evaluate_step",
@@ -2529,7 +2745,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L614",
+      "source_location": "L673",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_generate_step_responses",
@@ -2541,7 +2757,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L649",
+      "source_location": "L708",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_estimate_shaper",
@@ -2553,7 +2769,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L678",
+      "source_location": "L737",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_estimate_remaining_vibrations",
@@ -2565,7 +2781,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L719",
+      "source_location": "L778",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_buildmathmemo",
@@ -2577,7 +2793,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L735",
+      "source_location": "L794",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_isscorebetter",
@@ -2589,7 +2805,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L741",
+      "source_location": "L800",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_isvibrationbetter",
@@ -2601,7 +2817,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L747",
+      "source_location": "L806",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_tointernalscore",
@@ -2613,7 +2829,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L759",
+      "source_location": "L818",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_addfrequencycandidate",
@@ -2625,7 +2841,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L768",
+      "source_location": "L827",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_buildinteractiveshaperfreqs",
@@ -2637,7 +2853,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L781",
+      "source_location": "L840",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_addfineshaperfreqs",
@@ -2649,7 +2865,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L790",
+      "source_location": "L849",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_buildexactshaperfreqs",
@@ -2661,7 +2877,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L801",
+      "source_location": "L860",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_scoreshaperswithmode",
@@ -2673,7 +2889,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L917",
+      "source_location": "L976",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_scoreshapers",
@@ -2685,7 +2901,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L921",
+      "source_location": "L980",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaperlogic_ts",
       "_tgt": "lib_shaperlogic_scoreshapersexact",
@@ -2709,7 +2925,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L180",
+      "source_location": "L182",
       "weight": 1.0,
       "_src": "lib_shaperlogic_get_2hump_ei_shaper",
       "_tgt": "lib_shaperlogic_get_shaper_from_expansion_coeffs",
@@ -2721,7 +2937,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L198",
+      "source_location": "L200",
       "weight": 1.0,
       "_src": "lib_shaperlogic_get_3hump_ei_shaper",
       "_tgt": "lib_shaperlogic_get_shaper_from_expansion_coeffs",
@@ -2733,7 +2949,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L262",
+      "source_location": "L264",
       "weight": 1.0,
       "_src": "lib_shaperlogic_find_shaper_max_accel",
       "_tgt": "lib_shaperlogic_bisect",
@@ -2745,7 +2961,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L331",
+      "source_location": "L350",
       "weight": 1.0,
       "_src": "lib_shaperlogic_predict_resonance",
       "_tgt": "lib_shaperlogic_computestepperspeedtorque",
@@ -2769,7 +2985,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L417",
+      "source_location": "L444",
       "weight": 1.0,
       "_src": "lib_shaperlogic_rotationalmeasurementmm",
       "_tgt": "lib_shaperlogic_cross",
@@ -2781,7 +2997,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L449",
+      "source_location": "L476",
       "weight": 1.0,
       "_src": "lib_shaperlogic_calculatetoolheadmodefactors",
       "_tgt": "lib_shaperlogic_cross",
@@ -2793,7 +3009,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L417",
+      "source_location": "L444",
       "weight": 1.0,
       "_src": "lib_shaperlogic_rotationalmeasurementmm",
       "_tgt": "lib_shaperlogic_dot",
@@ -2805,7 +3021,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L448",
+      "source_location": "L475",
       "weight": 1.0,
       "_src": "lib_shaperlogic_calculatetoolheadmodefactors",
       "_tgt": "lib_shaperlogic_axisvector",
@@ -2817,7 +3033,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L417",
+      "source_location": "L444",
       "weight": 1.0,
       "_src": "lib_shaperlogic_rotationalmeasurementmm",
       "_tgt": "lib_shaperlogic_rotationvector",
@@ -2829,7 +3045,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L457",
+      "source_location": "L484",
       "weight": 1.0,
       "_src": "lib_shaperlogic_calculatetoolheadmodefactors",
       "_tgt": "lib_shaperlogic_rotationalmeasurementmm",
@@ -2841,7 +3057,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L460",
+      "source_location": "L487",
       "weight": 1.0,
       "_src": "lib_shaperlogic_calculatetoolheadmodefactors",
       "_tgt": "lib_shaperlogic_distancefromactiveaxis",
@@ -2853,7 +3069,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L451",
+      "source_location": "L478",
       "weight": 1.0,
       "_src": "lib_shaperlogic_calculatetoolheadmodefactors",
       "_tgt": "lib_shaperlogic_sameoffset",
@@ -2865,7 +3081,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L501",
+      "source_location": "L537",
       "weight": 1.0,
       "_src": "lib_shaperlogic_generate_psd_curve",
       "_tgt": "lib_shaperlogic_calculatetoolheadmodefactors",
@@ -2877,7 +3093,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L516",
+      "source_location": "L553",
       "weight": 1.0,
       "_src": "lib_shaperlogic_generate_psd_curve",
       "_tgt": "lib_shaperlogic_lorentzianat",
@@ -2889,7 +3105,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L633",
+      "source_location": "L692",
       "weight": 1.0,
       "_src": "lib_shaperlogic_generate_step_responses",
       "_tgt": "lib_shaperlogic_evaluate_step",
@@ -2901,7 +3117,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L679",
+      "source_location": "L738",
       "weight": 1.0,
       "_src": "lib_shaperlogic_estimate_remaining_vibrations",
       "_tgt": "lib_shaperlogic_estimate_shaper",
@@ -2913,7 +3129,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L859",
+      "source_location": "L918",
       "weight": 1.0,
       "_src": "lib_shaperlogic_scoreshaperswithmode",
       "_tgt": "lib_shaperlogic_isscorebetter",
@@ -2925,7 +3141,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L864",
+      "source_location": "L923",
       "weight": 1.0,
       "_src": "lib_shaperlogic_scoreshaperswithmode",
       "_tgt": "lib_shaperlogic_tointernalscore",
@@ -2937,7 +3153,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L773",
+      "source_location": "L832",
       "weight": 1.0,
       "_src": "lib_shaperlogic_buildinteractiveshaperfreqs",
       "_tgt": "lib_shaperlogic_addfrequencycandidate",
@@ -2949,7 +3165,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L786",
+      "source_location": "L845",
       "weight": 1.0,
       "_src": "lib_shaperlogic_addfineshaperfreqs",
       "_tgt": "lib_shaperlogic_addfrequencycandidate",
@@ -2961,7 +3177,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L796",
+      "source_location": "L855",
       "weight": 1.0,
       "_src": "lib_shaperlogic_buildexactshaperfreqs",
       "_tgt": "lib_shaperlogic_addfrequencycandidate",
@@ -2973,7 +3189,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L843",
+      "source_location": "L902",
       "weight": 1.0,
       "_src": "lib_shaperlogic_scoreshaperswithmode",
       "_tgt": "lib_shaperlogic_buildinteractiveshaperfreqs",
@@ -2985,7 +3201,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L848",
+      "source_location": "L907",
       "weight": 1.0,
       "_src": "lib_shaperlogic_scoreshaperswithmode",
       "_tgt": "lib_shaperlogic_addfineshaperfreqs",
@@ -2997,7 +3213,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L839",
+      "source_location": "L898",
       "weight": 1.0,
       "_src": "lib_shaperlogic_scoreshaperswithmode",
       "_tgt": "lib_shaperlogic_buildexactshaperfreqs",
@@ -3009,7 +3225,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L918",
+      "source_location": "L977",
       "weight": 1.0,
       "_src": "lib_shaperlogic_scoreshapers",
       "_tgt": "lib_shaperlogic_scoreshaperswithmode",
@@ -3021,7 +3237,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
-      "source_location": "L922",
+      "source_location": "L981",
       "weight": 1.0,
       "_src": "lib_shaperlogic_scoreshapersexact",
       "_tgt": "lib_shaperlogic_scoreshaperswithmode",
@@ -3141,7 +3357,7 @@
       "relation": "imports_from",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_src": "shaper_sim_react_tests_apphelpers_test_ts",
       "_tgt": "shaper_sim_react_src_lib_statesanitizer_ts",
@@ -3261,12 +3477,24 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0,
       "_src": "shaper_sim_react_tests_apphelpers_test_ts",
       "_tgt": "tests_apphelpers_test_length",
       "source": "shaper_sim_react_tests_apphelpers_test_ts",
       "target": "tests_apphelpers_test_length",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
+      "source_location": "L145",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_tests_apphelpers_test_ts",
+      "_tgt": "tests_apphelpers_test_peakfrequency",
+      "source": "shaper_sim_react_tests_apphelpers_test_ts",
+      "target": "tests_apphelpers_test_peakfrequency",
       "confidence_score": 1.0
     },
     {
@@ -3327,6 +3555,30 @@
       "_tgt": "tests_shaperlogic_test_factoratpulley",
       "source": "shaper_sim_react_tests_shaperlogic_test_ts",
       "target": "tests_shaperlogic_test_factoratpulley",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
+      "source_location": "L579",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_tests_shaperlogic_test_ts",
+      "_tgt": "tests_shaperlogic_test_checkpeaknear",
+      "source": "shaper_sim_react_tests_shaperlogic_test_ts",
+      "target": "tests_shaperlogic_test_checkpeaknear",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
+      "source_location": "L618",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_tests_shaperlogic_test_ts",
+      "_tgt": "tests_shaperlogic_test_maxdelta",
+      "source": "shaper_sim_react_tests_shaperlogic_test_ts",
+      "target": "tests_shaperlogic_test_maxdelta",
       "confidence_score": 1.0
     }
   ],

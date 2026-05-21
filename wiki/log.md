@@ -9,8 +9,6 @@ Initialized Memory Bank + wiki + raw scaffold per global bootstrap guide (`C:\Us
 - `wiki/` — index.md, log.md, README.md, plus directory scaffold
 - `raw/` — README.md, sources/
 - `scripts/` — check-memory-bank.sh, refresh-memory-stack.sh
-- `.agents/` — rules/memory-stack.md, workflows/
-- `.codex/README.md`, `.opencode/README.md`
 - `.graphifyignore`, `.llmwikiignore`
 - `docs/MEMORY_STACK.md`
 
@@ -34,16 +32,16 @@ Removed stale references to the old external memory tool from repo/global agent 
 - Scoped cleanup scan across this repo, `.agents`, `.codex`, `.claude`, `.kimi`, and Antigravity brain state found zero remaining matching text files.
 - Process scan found zero remaining processes from the removed tool path.
 
-## [2026-05-04] opencode | GPT-5.5 orchestrator and MiMo worker roles
+## [2026-05-05] cleanup | Repo-local AI agent files
 
-Added project-local OpenCode agent roles in `.opencode/agents/`:
+Cleaned up duplicated repo-local AI-agent files while preserving the per-project memory stack:
 
-- `orchestrator-gpt55.md` — primary GPT-5.5 coordinator with task permission for `mimo`, `explore`, and `general`.
-- `mimo.md` — MiMo long-context worker using `openrouter/xiaomi/mimo-v2.5`.
+- Removed tool-specific local rules from `.agents/`, `.codex/`, `.opencode/`, `.claude/`, `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, and `.github/copilot-instructions.md`.
+- Kept Memory Bank, wiki/raw, Graphify output, memory-stack docs, and memory helper scripts in the project.
+- Added `C:\Users\Beetroot\.agents\AGENTS.md` with the global bootstrap guide location.
 
 **Verification:**
-- Role files use OpenCode's documented markdown agent format.
-- OpenCode CLI validation is blocked locally by `EEXIST: file already exists, mkdir 'C:\Users\Beetroot\.config\opencode'`.
+- `git status --short` reviewed expected cleanup diff.
 
 ## [2026-05-04] maintenance | CI/runtime and worker failure hardening
 
@@ -60,3 +58,35 @@ Applied a maintenance pass based on project recommendations:
 - `npm run test:e2e` — 6 Playwright smoke tests passed
 - `npm run build`
 - `python -m graphify update .`
+
+## [2026-05-19] implementation | CoreXY Bifurcation & Multi-Harmonic VFAs
+
+Implemented CoreXY belt tension asymmetry peak bifurcation and speed-induced multi-harmonic stepper motor VFA peaks.
+
+**Files updated:**
+- `shaperLogic.ts` — physics calculations
+- `shaper.worker.ts` — worker-to-logic parameter passing
+- `Sidebar.tsx` — tooltips with real-time frequency calculations
+- `shaperLogic.test.ts` — formula-regression suites for the new bifurcation and harmonic behavior
+
+**Verification:**
+- `npm run test` — 44 tests passed (including new suites)
+- `npm run build` — successful production bundle compilation
+- `python -m graphify update .` — successfully updated code graph (129 nodes, 182 edges)
+
+## [2026-05-19] fix | Speed forcing ramp and review cleanup
+
+Adjusted the speed-induced motor-forcing amplitudes so RPS, electrical, and VFA peaks ramp with print speed instead of appearing at full amplitude for any nonzero speed.
+
+**Files updated:**
+- `shaperLogic.ts` — motor forcing amplitude ramp
+- `shaperLogic.test.ts` — regression test for low-speed forcing remaining near zero
+- `wiki/log.md`, `memory-bank/progress.md` — review wording/stat consistency
+
+**Verification:**
+- `git diff --check`
+- `npm run lint`
+- `npm run test` — 45 tests passed
+- `npm run build`
+- `npm run test:e2e` — 6 Playwright smoke tests passed
+- `python -m graphify update .` — refreshed graph (130 nodes, 183 edges, 16 raw communities; 9 multi-node communities listed in `GRAPH_REPORT.md`)

@@ -101,6 +101,8 @@ export interface Imperfections {
 
 export interface SpeedParams {
     print_speed: number;
+    pulley_teeth?: number;
+    motor_rotor_teeth?: number;
 }
 
 // --- Shaper Generators --- //
@@ -230,7 +232,7 @@ export function get_shaper_smoothing(shaper: Shaper, accel: number = 5000, scv: 
 function _bisect(func: (val: number) => boolean): number {
     let left = 1.0;
     let right = 1.0;
-    if (!func(1e-9) || isNaN(left)) return 0.0;
+    if (!func(1e-9)) return 0.0;
 
     let iterations = 0;
     while (!func(left) && left > 1e-15 && iterations < 100) {
@@ -306,7 +308,24 @@ export function computeStepperSpeedTorque(params: StepperSpeedTorqueParams): Ste
     };
 }
 
-export function predict_resonance(mass_g: number, belt_EA: number, tension_N: number, frame_multiplier: number, belt_length_mm: number, drive_type: number = 2, motor_torque_mNm: number = 550, motor_current_pct: number = 70, motor_rotor_teeth: number = 50, pulley_teeth: number = 20, motor_inertia_g_cm2: number = 84.5, belt_density_kg_m: number = 0.0012, print_speed: number = 0, motor_voltage: number = 24, motor_rated_current: number = 2.5, motor_resistance: number = 1.2, motor_inductance: number = 1.5): { f: number, compliance: { belt: number, frame: number, motor: number } } {
+export interface ResonancePrediction {
+    f: number;
+    compliance: {
+        belt: number;
+        frame: number;
+        motor: number;
+    };
+    mass: number;
+    stiffness: {
+        belt: number;
+        frame: number;
+        motor: number;
+        total: number;
+    };
+    motorTorqueScale: number;
+}
+
+export function predict_resonance(mass_g: number, belt_EA: number, tension_N: number, frame_multiplier: number, belt_length_mm: number, drive_type: number = 2, motor_torque_mNm: number = 550, motor_current_pct: number = 70, motor_rotor_teeth: number = 50, pulley_teeth: number = 20, motor_inertia_g_cm2: number = 84.5, belt_density_kg_m: number = 0.0012, print_speed: number = 0, motor_voltage: number = 24, motor_rated_current: number = 2.5, motor_resistance: number = 1.2, motor_inductance: number = 1.5): ResonancePrediction {
     let M = mass_g / 1000.0;
     const L = belt_length_mm / 1000.0;
     
@@ -379,7 +398,15 @@ export function predict_resonance(mass_g: number, belt_EA: number, tension_N: nu
             belt: (C_belt / C_total) * 100,
             frame: (C_frame / C_total) * 100,
             motor: (C_motor / C_total) * 100
-        }
+        },
+        mass: M,
+        stiffness: {
+            belt: Kbelt,
+            frame: Kframe,
+            motor: Kmotor_total,
+            total: Keff
+        },
+        motorTorqueScale: speedTorque.factor
     };
 }
 
@@ -486,6 +513,15 @@ export function generate_psd_curve(center_freq: number, freqs: Float64Array | nu
     const base_amplitude = 1e5 * Math.pow(1.0 / (2.0 * damping_ratio), 2);
     const w = center_freq * damping_ratio;
     
+    // Split the translation peak if there is tension asymmetry (bifurcation)
+    const hasTensionDelta = belt_tension_delta > 0;
+    const delta = belt_tension_delta / 100.0;
+    const f_low = center_freq * Math.sqrt(Math.max(0, 1.0 - 0.55 * delta));
+    const f_high = center_freq * Math.sqrt(1.0 + 0.55 * delta);
+    const w_low = f_low * damping_ratio;
+    const w_high = f_high * damping_ratio;
+    const amp_split = base_amplitude * 0.5;
+
     if (!out_psd) {
         out_psd = new Float64Array(freqs.length);
     }
@@ -512,8 +548,13 @@ export function generate_psd_curve(center_freq: number, freqs: Float64Array | nu
         const f = freqs[i];
         let val = 0;
         
-        // 1. Main Peak (Translational)
-        val += lorentzianAt(f, center_freq, w, base_amplitude);
+        // 1. Main Peak (Translational / Bifurcated)
+        if (hasTensionDelta) {
+            val += lorentzianAt(f, f_low, w_low, amp_split);
+            val += lorentzianAt(f, f_high, w_high, amp_split);
+        } else {
+            val += lorentzianAt(f, center_freq, w, base_amplitude);
+        }
 
         // 2. Yaw Secondary Peak
         if (Math.abs(modeFactors.yawTorqueMm) > 0 && Math.abs(modeFactors.yawMeasurementMm) > 0) {
@@ -574,13 +615,6 @@ export function generate_psd_curve(center_freq: number, freqs: Float64Array | nu
             val += lorentzianAt(f, drag_freq, drag_w, drag_amp);
         }
 
-        if (belt_tension_delta > 0) {
-            const delta_ratio = (belt_tension_delta / 100.0) * 0.5; 
-            const peak2_freq = center_freq * (1.0 - delta_ratio);
-            const peak2_amp = base_amplitude * 0.85; 
-            const peak2_w = peak2_freq * damping_ratio * 2.0;
-            val += lorentzianAt(f, peak2_freq, peak2_w, peak2_amp);
-        }
 
         if (gantry_racking > 0 && axis === 'y') {
             const racking_freq = center_freq * 1.15;
@@ -591,10 +625,35 @@ export function generate_psd_curve(center_freq: number, freqs: Float64Array | nu
 
         if (speed && speed.print_speed > 0) {
             const v = speed.print_speed;
+            const teeth = speed.motor_rotor_teeth || 50;
+            const pulley = speed.pulley_teeth || 20;
+            const rps = v / (pulley * 2.0);
+            const speedRamp = Math.min(1.0, Math.max(0.0, v) / 200.0);
+            const unbalanceRamp = speedRamp * speedRamp;
+
+            // 1. Belt tooth meshing (pulley tooth engagement) at v / 2 Hz
             const mesh_freq = v / 2.0;
             const mesh_amp = base_amplitude * (v / 2000.0) * 0.5;
             const mesh_w = mesh_freq * damping_ratio * 3.0;
             val += lorentzianAt(f, mesh_freq, mesh_w, mesh_amp);
+
+            // 2. Motor RPS (fundamental rotational unbalance)
+            const rps_freq = rps;
+            const rps_amp = base_amplitude * 0.03 * unbalanceRamp;
+            const rps_w = Math.max(1.0, rps_freq * damping_ratio * 2.0);
+            val += lorentzianAt(f, rps_freq, rps_w, rps_amp);
+
+            // 3. VFA Step Frequency (stepping vibration: 4 * electrical freq)
+            const vfa_freq = rps * teeth * 4.0;
+            const vfa_amp = base_amplitude * 0.10 * speedRamp;
+            const vfa_w = vfa_freq * damping_ratio * 1.5;
+            val += lorentzianAt(f, vfa_freq, vfa_w, vfa_amp);
+
+            // 4. VFA Electrical Frequency (imbalance vibration: 1 * electrical freq)
+            const elec_freq = rps * teeth;
+            const elec_amp = base_amplitude * 0.06 * speedRamp;
+            const elec_w = elec_freq * damping_ratio * 1.5;
+            val += lorentzianAt(f, elec_freq, elec_w, elec_amp);
         }
         
         out_psd[i] = val;

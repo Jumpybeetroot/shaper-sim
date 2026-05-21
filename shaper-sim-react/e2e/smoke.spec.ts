@@ -29,7 +29,7 @@ test.describe('shaper-sim smoke tests', () => {
     await page.goto('/');
     // Wait for initial load
     await expect(page.locator('.shaper-detail-primary').first()).toBeVisible({ timeout: 10000 });
-    
+
     // Switch to Y axis
     await page.locator('select').filter({ hasText: 'X Axis' }).selectOption('y');
     // Should still show shaper details (Y axis)
@@ -39,7 +39,7 @@ test.describe('shaper-sim smoke tests', () => {
   test('switching PSD/step mode works', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.shaper-detail-primary').first()).toBeVisible({ timeout: 10000 });
-    
+
     // Switch to step response mode
     await page.locator('select').filter({ hasText: 'Frequency (PSD)' }).selectOption('step');
     // Chart should still be visible
@@ -49,7 +49,7 @@ test.describe('shaper-sim smoke tests', () => {
   test('reset/default flow works', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.shaper-detail-primary').first()).toBeVisible({ timeout: 10000 });
-    
+
     // Accept the confirm dialog
     page.on('dialog', dialog => dialog.accept());
     // Click reset button (it's in the sidebar — "Reset All Defaults")

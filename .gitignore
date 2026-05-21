@@ -22,7 +22,7 @@ venv/
 __pycache__/
 *.pyc
 
-# Generated memory/site outputs
+# Generated docs/site outputs
 site/
 wiki/site/
 raw/sessions/
@@ -31,6 +31,9 @@ graphify-out/cost.json
 graphify-out/manifest.json
 
 # Local agent/editor/runtime state
+.agents/
+.codex/
+.opencode/
 .claude/
 .gemini/
 .kilo/
@@ -39,6 +42,9 @@ graphify-out/manifest.json
 .continue/
 .roo/
 .mcp.json
+.cursorrules
+.windsurfrules
+CLAUDE.md
 
 # Legacy memory directory
 .memory/

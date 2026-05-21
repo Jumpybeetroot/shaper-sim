@@ -1,9 +1,11 @@
 # Progress
 
-Last updated: 2026-05-04
+Last updated: 2026-05-20
 
 ## Completed
 
+- [x] CoreXY Belt Tension Asymmetry Peak Bifurcation (splits primary resonance into low and high modes)
+- [x] Multi-Harmonic Stepper Motor Forcing (simulates rotational unbalance, belt meshing, VFA electrical and step ripple)
 - [x] Physics-based frequency prediction (mass-spring model with belt stiffness, motor magnetic stiffness, frame rigidity in series)
 - [x] Stepper motor presets (LDO, Moons, StepperOnline with datasheet-backed parameters)
 - [x] Stressed-skin frame stiffness model
@@ -21,14 +23,20 @@ Last updated: 2026-05-04
 - [x] Speed simulation (torque drop-off + GT2 belt tooth meshing at f = v/2 Hz)
 - [x] Memory stack bootstrap (Memory Bank + wiki + raw scaffold)
 - [x] Legacy external memory tool cleanup from repo/global agent state
-- [x] Project-local OpenCode roles: `orchestrator-gpt55` primary agent and `mimo` subagent
+- [x] AI-agent docs cleaned up: project memory stack kept repo-local; reusable/tool-specific agent rules moved out of repo-local files
 - [x] CI Node runtime aligned with native TypeScript test runner (`node --experimental-strip-types`) by using Node 24
 - [x] Worker calculation/message failures now surface in the UI instead of leaving recommendations stuck on `Calculating...`
 - [x] Playwright `test-results/` and `playwright-report/` artifacts ignored
+- [x] Speed-induced motor forcing ramps with print speed instead of jumping to full amplitude at any nonzero speed
+- [x] Decoupled monolithic App.tsx by extracting ChartDisplay.tsx, BreakdownPanel.tsx, and CSVOverlayLoader.tsx
+- [x] Configured rich Vanilla CSS styling and animations in index.css matching the variable-based theme
+- [x] Fixed all TypeScript compiler errors and unclosed layout tags in App.tsx and verified full E2E parity on Node 24
+- [x] Added bundled real-resonance CSV parser regression coverage (`resonances_x.csv` peak 48.5 Hz, `resonances_y.csv` peak 38.2 Hz)
+- [x] Replaced stale app-local Vite template README with project-specific commands and context links
+- [x] Removed dead `_bisect` NaN guard and lint-only `any` usage in the extracted CSV overlay component
 
 ## Remaining
 
-- [ ] Import real `resonances_x.csv` / `resonances_y.csv` for CSV parity tests with stable peak frequencies
 - [ ] Klipper output parity test: golden fixture with known input CSV + expected `shaper_calibrate.py` output
 - [ ] Re-tune secondary peak width constants (requires reference data from printers with known twist/sway/hose modes)
 
@@ -38,19 +46,17 @@ Last updated: 2026-05-04
 
 ## Last Verified
 
-- `npm run test` — passes (appHelpers.test.ts, shaperLogic.test.ts — 42 tests)
+- `npm run test` — passes (appHelpers.test.ts, shaperLogic.test.ts — 46 tests)
 - `npm run test:e2e` — passes (6 Playwright smoke tests)
 - `npm run build` — passes (TypeScript check + Vite build)
 - Deployed and accessible at https://jumpybeetroot.github.io/shaper-sim/
 - CI gate: lint → test → e2e → build before deploy
 - Safe localStorage wrappers integrated (browserStorage.ts)
-- AGENT.md checkpoint protocol replaces unsafe auto-push rule
-- OpenCode role files added under `.opencode/agents/`. OpenCode CLI validation is blocked by `EEXIST: file already exists, mkdir 'C:\Users\Beetroot\.config\opencode'`.
+- AGENT.md now explicitly forbids auto-commit/auto-push unless requested
+- Global `C:\Users\Beetroot\.agents\AGENTS.md` points to the memory-stack bootstrap guide
 - `npm run lint` — passes after maintenance hardening
-- `npm run test` — passes (42 tests)
-- `npm run test:e2e` — passes (6 Playwright smoke tests)
-- `npm run build` — passes (TypeScript check + Vite build)
-- `python -m graphify update .` — rebuilt graph (128 nodes, 181 edges, 15 communities)
+- `python -m graphify update .` — rebuilt graph (140 nodes, 193 edges, 16 communities)
+- 2026-05-20 review pass: fixed lint failure in `CSVOverlayLoader.tsx`, removed stale `ChartDisplay.tsx` hook dependency, added bundled CSV peak regression, and reran lint/test/e2e/build successfully
 
 ## Verification Limits
 

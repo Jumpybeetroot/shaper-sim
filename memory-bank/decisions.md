@@ -10,13 +10,13 @@
 
 ---
 
-## [2026-05-04] OpenCode GPT-5.5 Orchestrator + MiMo Worker
+## [2026-05-05] Agent Rules Stay Global, Memory Stack Stays Project-Local
 
-**Decision:** Add project-local OpenCode agent roles instead of reintroducing broad global delegation rules.
+**Decision:** Keep the Memory Bank + Graphify + wiki/raw files in the project, but remove repo-local tool-specific agent rules such as `.opencode/`, `.codex/`, `.agents/`, `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, and Copilot instructions.
 
-**Rationale:** The user wants this behavior as OpenCode roles. Keeping it under `.opencode/agents/` makes the orchestration explicit and selectable without changing the repo-wide agent contract for every tool.
+**Rationale:** The project needs durable local memory, while reusable workflows, bootstraps, and tool-specific behavior should be maintained globally to avoid duplicated or conflicting agent instructions.
 
-**Implementation:** Created `orchestrator-gpt55` as a primary agent using `openai/gpt-5.5`, and `mimo` as a subagent using `openrouter/xiaomi/mimo-v2.5`. The orchestrator can invoke `mimo`, `explore`, and `general` through task permissions.
+**Implementation:** `AGENTS.md` points agents to `AGENT.md`; `AGENT.md` contains project-specific gotchas and Git safety. Global `C:\Users\Beetroot\.agents\AGENTS.md` records the bootstrap guide location.
 
 ---
 
@@ -89,3 +89,28 @@
 **Rationale:** Live slider movement needs fast response (2 Hz coarse → 0.2 Hz fine pass). Exact comparison against Klipper needs exhaustive 0.2 Hz scan + Klipper's final ZV override.
 
 **Implementation:** Fast mode for interactive UI; exact mode from `Exact Klipper` button.
+
+---
+
+## [2026-05-19] CoreXY Bifurcation and Multi-Harmonic VFAs
+
+**Decision:** Implement belt tension asymmetry via peak bifurcation (mode splitting) and speed forcing via multi-harmonic stepping motor peaks.
+
+**Rationale:** CoreXY gantries under unequal belt tension split the primary translation peak into low/high modes rather than adding a secondary resonance. Stepper motor forcing (VFAs) spans belt meshing, rotational unbalance, rotor tooth electrical frequency, and step ripple.
+
+**Implementation:** Mode splitting uses square-root bifurcation formulas: $f_{\text{low/high}} = f_{\text{center}} \sqrt{1.0 \mp 0.55 \cdot \delta}$. VFA harmonics simulate 1x RPS, electrical ($f_{\text{rps}} \times \text{rotor\_teeth}$), and step ripple ($4\text{x}$ electrical). Harmonic amplitudes ramp with print speed instead of appearing at full strength for any nonzero speed. Dynamic parameters are supplied from the worker to the PSD generator.
+
+---
+
+## [2026-05-20] Monolithic App.tsx Decoupling & Modularization
+
+**Decision:** Extract UI sub-panels and plots from the monolithic `App.tsx` into standalone components: `ChartDisplay`, `BreakdownPanel`, and `CSVOverlayLoader`.
+
+**Rationale:** The main entry point `App.tsx` grew excessively complex, managing direct Chart.js instance options, dataset building, styling details, custom graph plugins, and physical data rendering inline. Moving these into self-contained components improves maintainability, separates business/physics flow from presentation, and makes the layout cleaner and more responsive.
+
+**Implementation:**
+- `ChartDisplay.tsx` contains the entire Chart.js setup, Matplotlib-style scientific exponent formatting, snapshot handling, and custom plugins.
+- `BreakdownPanel.tsx` visualises the absolute physical parameters (mass, stiffness, dynamic torque, and relative compliance chart).
+- `CSVOverlayLoader.tsx` manages drag-and-drop file inputs, visibility selectors, and opacity sliders.
+- Typed dataset inputs explicitly using `LineChartData['datasets']` to avoid TypeScript array inference conflicts.
+- Applied Vanilla CSS styles in `index.css` scoped to class names of these components.

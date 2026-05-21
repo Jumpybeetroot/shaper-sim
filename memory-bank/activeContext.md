@@ -1,26 +1,27 @@
 # Active Context
 
-Last updated: 2026-05-04
+Last updated: 2026-05-20
 
 ## Current Focus
 
-Maintenance hardening is in progress after a recommendation pass: CI runtime alignment, Playwright artifact ignores, and worker failure surfacing were added.
+Post-modularization review and hardening completed: the extracted chart/CSV components now pass lint cleanly, bundled real resonance CSVs are covered by regression tests, and the app-local README no longer contains the stock Vite template.
 
 ## Project State
 
-- All core features implemented: physics-based frequency prediction, shaper scoring, PSD/step response modes, CSV overlay, snapshots, speed simulation
+- All core features implemented: physics-based frequency prediction, shaper scoring, PSD/step response modes, CSV overlay, snapshots, speed simulation.
+- UI layer fully modularized: `App.tsx` serves as the coordinator of state; individual rendering concerns are delegated to standalone components (`Sidebar`, `ChartDisplay`, `BreakdownPanel`, `CSVOverlayLoader`).
+- High-fidelity telemetry: Breakdown data is computed by the physics logic inside `shaperLogic.ts`, carried by the worker result, and visualised in real-time.
+- Playwright end-to-end integration and native TypeScript unit tests are fully operational and passing on Node 24.
 - Deployed to GitHub Pages at https://jumpybeetroot.github.io/shaper-sim/
-- WIP branch: `wip-local-testing`
-- React 19 + Vite 8 + TypeScript 6 + Chart.js 4
-- Web Worker handles heavy computation off main thread
+- Current validation: `npm run lint`, `npm test` (46 tests), `npm run test:e2e` (6 Chromium smoke tests), and `npm run build` all pass.
 
 ## Important Blockers
 
-- OpenCode CLI commands such as `opencode --version` and `opencode models` currently fail on this machine with `EEXIST: file already exists, mkdir 'C:\Users\Beetroot\.config\opencode'`. Project-local agent markdown was created directly instead of using `opencode agent create`.
+- No current blockers.
 
 ## Next Steps
 
 1. Keep Memory Bank files updated as simulator behavior, docs, validation, or workflow state changes.
-2. Use the global bootstrap guide for future memory-stack repairs or installs.
-3. In OpenCode, switch to `orchestrator-gpt55` for GPT-5.5-led orchestration; use `@mimo` for broad read-heavy or draft-synthesis subagent work once the OpenRouter model provider is configured.
-4. Continue prioritizing real Klipper CSV/output parity fixtures before retuning secondary resonance constants.
+2. Create a Klipper output parity golden fixture by running `shaper_calibrate.py` on the same CSV inputs and asserting the simulator's exact scorer matches the expected recommendation.
+3. Re-tune secondary peak widths only after collecting reference data from printers with known twist/sway/hose/racking modes.
+4. Integrate further UI/UX improvements such as the Clean Speed Zone Optimizer.
