@@ -42,9 +42,11 @@ export function simulateCornerRinging(params: CornerSimParams): CornerSimResult 
     } = params;
 
     // Safety clamps
-    const v_scv = Math.min(v_scv_raw, V);
-    const t_dec = Math.max(0, (V - v_scv) / a);
-    const t_acc = Math.max(0, (V - v_scv) / a);
+    const V_clamped = Math.max(V, 1);
+    const a_clamped = Math.max(a, 100);
+    const v_scv = Math.min(v_scv_raw, V_clamped);
+    const t_dec = Math.max(0, (V_clamped - v_scv) / a_clamped);
+    const t_acc = Math.max(0, (V_clamped - v_scv) / a_clamped);
     const t_corner = t_cruise + t_dec;
     const t_max = t_corner + t_acc + t_settle;
 
@@ -67,10 +69,10 @@ export function simulateCornerRinging(params: CornerSimParams): CornerSimResult 
         if (tau >= 0) {
             return 0;
         } else if (tau >= -t_dec) {
-            return v_scv * tau - 0.5 * a * tau * tau;
+            return v_scv * tau - 0.5 * a_clamped * tau * tau;
         } else {
-            const x_dec_start = -v_scv * t_dec - 0.5 * a * t_dec * t_dec;
-            return x_dec_start + V * (tau + t_dec);
+            const x_dec_start = -v_scv * t_dec - 0.5 * a_clamped * t_dec * t_dec;
+            return x_dec_start + V_clamped * (tau + t_dec);
         }
     }
 
@@ -80,10 +82,10 @@ export function simulateCornerRinging(params: CornerSimParams): CornerSimResult 
         if (tau < 0) {
             return 0;
         } else if (tau < t_acc) {
-            return v_scv * tau + 0.5 * a * tau * tau;
+            return v_scv * tau + 0.5 * a_clamped * tau * tau;
         } else {
-            const y_acc_end = v_scv * t_acc + 0.5 * a * t_acc * t_acc;
-            return y_acc_end + V * (tau - t_acc);
+            const y_acc_end = v_scv * t_acc + 0.5 * a_clamped * t_acc * t_acc;
+            return y_acc_end + V_clamped * (tau - t_acc);
         }
     }
 
@@ -146,23 +148,36 @@ export function simulateCornerRinging(params: CornerSimParams): CornerSimResult 
         return [u_next, v_next];
     }
 
-    // 1. Unshaped initial conditions at t = 0
-    // X is cruising at constant velocity V
-    const x_cmd_0 = getCmdX(0);
-    const x_init = x_cmd_0 - (2.0 * dr / wn_x) * V;
-    const vx_init = V;
-    // Y is stationary
-    const y_init = 0;
-    const vy_init = 0;
+    // Steady-state lag for tracking a moving command: x_ss = x_cmd - (2ζ/ωₙ)·v_cmd
+    const commandVelocityAt = (cmdAt: (t: number) => number): number => {
+        const dt0 = 1e-5;
+        return (cmdAt(dt0) - cmdAt(0)) / dt0;
+    };
 
-    // 2. Shaped initial conditions at t = 0
-    // X command is delayed by the shaper's mean delay
+    const cmdXAt = (t: number) => getCmdX(t);
+    const cmdYAt = (t: number) => getCmdY(t);
+    const cmdXShapedAt = (t: number) => getCmdShaped(t, 'x', shaper_x);
+    const cmdYShapedAt = (t: number) => getCmdShaped(t, 'y', shaper_y);
+
+    const vx_cmd_0 = commandVelocityAt(cmdXAt);
+    const vy_cmd_0 = commandVelocityAt(cmdYAt);
+    const vx_shaped_cmd_0 = commandVelocityAt(cmdXShapedAt);
+    const vy_shaped_cmd_0 = commandVelocityAt(cmdYShapedAt);
+
+    const x_cmd_0 = getCmdX(0);
+    const x_init = x_cmd_0 - (2.0 * dr / wn_x) * vx_cmd_0;
+    const vx_init = vx_cmd_0;
+
+    const y_cmd_0 = getCmdY(0);
+    const y_init = y_cmd_0 - (2.0 * dr / wn_y) * vy_cmd_0;
+    const vy_init = vy_cmd_0;
+
     const x_cmd_shaped_0 = getCmdShaped(0, 'x', shaper_x);
-    const x_shaped_init = x_cmd_shaped_0 - (2.0 * dr / wn_x) * V;
-    const vx_shaped_init = V;
-    // Y is stationary
-    const y_shaped_init = 0;
-    const vy_shaped_init = 0;
+    const x_shaped_init = x_cmd_shaped_0 - (2.0 * dr / wn_x) * vx_shaped_cmd_0;
+    const vx_shaped_init = vx_shaped_cmd_0;
+
+    const y_shaped_init = getCmdShaped(0, 'y', shaper_y) - (2.0 * dr / wn_y) * vy_shaped_cmd_0;
+    const vy_shaped_init = vy_shaped_cmd_0;
 
     // Running the simulation
     let u_x = x_init;

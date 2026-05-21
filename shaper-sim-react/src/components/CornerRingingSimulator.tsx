@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
-import { PlayIcon, PauseIcon, MagnifyingGlassPlusIcon, InfoIcon } from '@phosphor-icons/react';
+import { MagnifyingGlassPlusIcon, InfoIcon } from '@phosphor-icons/react';
 import type { CornerSimResult } from '../lib/cornerSimulator';
-import type { CornerSimStatus } from '../lib/cornerMotion';
+import {
+  CORNER_VIEW_BOX,
+  buildCornerTracePaths,
+  computeCornerPathWindow,
+  cornerTimeAtMerge,
+  type CornerSimStatus,
+} from '../lib/cornerMotion';
 import { CornerSimPlaceholder } from './CornerSimPlaceholder';
 
 interface CornerRingingSimulatorProps {
@@ -47,105 +53,71 @@ export function CornerRingingSimulator({
 }: CornerRingingSimulatorProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const staticLayerRef = useRef<HTMLCanvasElement | null>(null);
-  const animationIndexRef = useRef(0);
-  const lastTimeRef = useRef(0);
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
 
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [vibrationZoom, setVibrationZoom] = useState(15);
+  const [showUnshaped, setShowUnshaped] = useState(true);
+  const [showShaped, setShowShaped] = useState(true);
+  const [colorByError, setColorByError] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
   const [panStart, setPanStart] = useState({ x: 0, y: 0 });
 
-  useEffect(() => {
-    animationIndexRef.current = 0;
-    lastTimeRef.current = performance.now();
-  }, [simResult, predX, predY, speed, accel, selectedShaper, vibrationZoom]);
+  const cornerMergeTime = useMemo(
+    () => cornerTimeAtMerge(speed, accel, scv),
+    [speed, accel, scv]
+  );
 
-  const exaggeratedPaths = useMemo(() => {
+  const pathWindow = useMemo(() => {
     if (!simResult) return null;
-    const len = simResult.times.length;
-    const unshapedX_exag = new Float64Array(len);
-    const unshapedY_exag = new Float64Array(len);
-    const shapedX_exag = new Float64Array(len);
-    const shapedY_exag = new Float64Array(len);
+    return computeCornerPathWindow(simResult, cornerMergeTime);
+  }, [simResult, cornerMergeTime]);
 
-    for (let i = 0; i < len; i++) {
-      const dx_u = simResult.unshapedX[i] - simResult.cmdX[i];
-      const dy_u = simResult.unshapedY[i] - simResult.cmdY[i];
-      unshapedX_exag[i] = simResult.cmdX[i] + dx_u * vibrationZoom;
-      unshapedY_exag[i] = simResult.cmdY[i] + dy_u * vibrationZoom;
-
-      const dx_s = simResult.shapedX[i] - simResult.cmdXShaped[i];
-      const dy_s = simResult.shapedY[i] - simResult.cmdYShaped[i];
-      shapedX_exag[i] = simResult.cmdXShaped[i] + dx_s * vibrationZoom;
-      shapedY_exag[i] = simResult.cmdYShaped[i] + dy_s * vibrationZoom;
-    }
-
-    return { unshapedX_exag, unshapedY_exag, shapedX_exag, shapedY_exag };
-  }, [simResult, vibrationZoom]);
-
-  const bounds = useMemo(() => {
-    if (!simResult || !exaggeratedPaths) return null;
-    const len = simResult.times.length;
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-
-    const updateBounds = (x: number, y: number) => {
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-    };
-
-    for (let i = 0; i < len; i++) {
-      updateBounds(simResult.cmdX[i], simResult.cmdY[i]);
-      updateBounds(simResult.cmdXShaped[i], simResult.cmdYShaped[i]);
-      updateBounds(exaggeratedPaths.unshapedX_exag[i], exaggeratedPaths.unshapedY_exag[i]);
-      updateBounds(exaggeratedPaths.shapedX_exag[i], exaggeratedPaths.shapedY_exag[i]);
-    }
-
-    return { minX, maxX, minY, maxY };
-  }, [simResult, exaggeratedPaths]);
+  const tracePaths = useMemo(
+    () => (simResult ? buildCornerTracePaths(simResult) : null),
+    [simResult]
+  );
 
   const metrics = useMemo(() => {
     if (!simResult) return null;
     const len = simResult.times.length;
-    let peakUnshapedDev = 0;
-    let peakShapedDev = 0;
+    const threshold = 0.01;
 
+    let cornerIdx = 0;
     for (let i = 0; i < len; i++) {
+      if (simResult.times[i] >= cornerMergeTime) {
+        cornerIdx = i;
+        break;
+      }
+    }
+
+    let peakUnshapedDev = 0;
+    let peakUnshapedAbsX = 0;
+    let peakUnshapedAbsY = 0;
+    let peakShapedDev = 0;
+    let peakShapedAbsX = 0;
+    let peakShapedAbsY = 0;
+
+    for (let i = cornerIdx; i < len; i++) {
       const dx_u = simResult.unshapedX[i] - simResult.cmdX[i];
       const dy_u = simResult.unshapedY[i] - simResult.cmdY[i];
+      peakUnshapedAbsX = Math.max(peakUnshapedAbsX, Math.abs(dx_u));
+      peakUnshapedAbsY = Math.max(peakUnshapedAbsY, Math.abs(dy_u));
       const d_u = Math.sqrt(dx_u * dx_u + dy_u * dy_u);
       if (d_u > peakUnshapedDev) peakUnshapedDev = d_u;
 
       const dx_s = simResult.shapedX[i] - simResult.cmdXShaped[i];
       const dy_s = simResult.shapedY[i] - simResult.cmdYShaped[i];
+      peakShapedAbsX = Math.max(peakShapedAbsX, Math.abs(dx_s));
+      peakShapedAbsY = Math.max(peakShapedAbsY, Math.abs(dy_s));
       const d_s = Math.sqrt(dx_s * dx_s + dy_s * dy_s);
       if (d_s > peakShapedDev) peakShapedDev = d_s;
     }
 
     let minShapedCornerDist = Infinity;
-    for (let i = 0; i < len; i++) {
+    for (let i = cornerIdx; i < len; i++) {
       const dist = Math.sqrt(simResult.shapedX[i] * simResult.shapedX[i] + simResult.shapedY[i] * simResult.shapedY[i]);
       if (dist < minShapedCornerDist) minShapedCornerDist = dist;
-    }
-
-    const v_scv = Math.min(scv, speed);
-    const t_dec = Math.max(0, (speed - v_scv) / accel);
-    const t_corner = 0.05 + t_dec;
-    const threshold = 0.01;
-
-    let cornerIdx = 0;
-    for (let i = 0; i < len; i++) {
-      if (simResult.times[i] >= t_corner) {
-        cornerIdx = i;
-        break;
-      }
     }
 
     let lastUnshapedUnsettledIdx = -1;
@@ -164,8 +136,18 @@ export function CornerRingingSimulator({
     }
     const shapedSettleDist = lastShapedUnsettledIdx === -1 ? 0 : simResult.cmdY[lastShapedUnsettledIdx];
 
-    return { peakUnshapedDev, peakShapedDev, cornerCuttingRad: minShapedCornerDist, unshapedSettleDist, shapedSettleDist };
-  }, [simResult, scv, speed, accel]);
+    return {
+      peakUnshapedDev,
+      peakUnshapedAbsX,
+      peakUnshapedAbsY,
+      peakShapedDev,
+      peakShapedAbsX,
+      peakShapedAbsY,
+      cornerCuttingRad: minShapedCornerDist,
+      unshapedSettleDist,
+      shapedSettleDist,
+    };
+  }, [simResult, cornerMergeTime]);
 
   const syncCanvasSize = useCallback(() => {
     const canvas = canvasRef.current;
@@ -201,11 +183,10 @@ export function CornerRingingSimulator({
 
   const buildProjectors = useCallback(
     (width: number, height: number) => {
-      if (!bounds) return null;
-      const { minX, maxX, minY, maxY } = bounds;
+      const { minX, maxX, minY, maxY } = CORNER_VIEW_BOX;
       const bWidth = maxX - minX || 1;
       const bHeight = maxY - minY || 1;
-      const margin = 0.15;
+      const margin = 0.12;
       const drawW = width * (1.0 - margin * 2);
       const drawH = height * (1.0 - margin * 2);
       const scale = Math.min(drawW / bWidth, drawH / bHeight);
@@ -217,11 +198,11 @@ export function CornerRingingSimulator({
         effectiveScale: scale * zoom,
       };
     },
-    [bounds, panOffset, zoom]
+    [panOffset, zoom]
   );
 
   const renderStaticLayer = useCallback(() => {
-    if (!simResult || !exaggeratedPaths || !bounds) return;
+    if (!simResult || !tracePaths) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -233,6 +214,8 @@ export function CornerRingingSimulator({
 
     const { projectX, projectY, effectiveScale } = projectors;
     const len = simResult.times.length;
+    const pathStart = pathWindow?.start ?? 0;
+    const pathEnd = pathWindow?.end ?? len - 1;
 
     if (!staticLayerRef.current) {
       staticLayerRef.current = document.createElement('canvas');
@@ -251,14 +234,14 @@ export function CornerRingingSimulator({
     const gridSpacing = 2.0;
     ctx.strokeStyle = '#1d2030';
     ctx.lineWidth = 1;
-    for (let x = Math.floor(bounds.minX / gridSpacing) * gridSpacing; x <= bounds.maxX; x += gridSpacing) {
+    for (let x = Math.floor(CORNER_VIEW_BOX.minX / gridSpacing) * gridSpacing; x <= CORNER_VIEW_BOX.maxX; x += gridSpacing) {
       const sx = projectX(x);
       ctx.beginPath();
       ctx.moveTo(sx, 0);
       ctx.lineTo(sx, height);
       ctx.stroke();
     }
-    for (let y = Math.floor(bounds.minY / gridSpacing) * gridSpacing; y <= bounds.maxY; y += gridSpacing) {
+    for (let y = Math.floor(CORNER_VIEW_BOX.minY / gridSpacing) * gridSpacing; y <= CORNER_VIEW_BOX.maxY; y += gridSpacing) {
       const sy = projectY(y);
       ctx.beginPath();
       ctx.moveTo(0, sy);
@@ -283,56 +266,120 @@ export function CornerRingingSimulator({
     ctx.setLineDash([6, 6]);
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(projectX(simResult.cmdX[0]), projectY(simResult.cmdY[0]));
-    for (let i = 1; i < len; i++) {
+    ctx.moveTo(projectX(simResult.cmdX[pathStart]), projectY(simResult.cmdY[pathStart]));
+    for (let i = pathStart + 1; i <= pathEnd; i++) {
       ctx.lineTo(projectX(simResult.cmdX[i]), projectY(simResult.cmdY[i]));
     }
     ctx.stroke();
     ctx.setLineDash([]);
 
+    if (showShaped) {
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.22)';
+      ctx.setLineDash([4, 5]);
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(projectX(simResult.cmdXShaped[pathStart]), projectY(simResult.cmdYShaped[pathStart]));
+      for (let i = pathStart + 1; i <= pathEnd; i++) {
+        ctx.lineTo(projectX(simResult.cmdXShaped[i]), projectY(simResult.cmdYShaped[i]));
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    const strokePath = (
+      xArr: Float64Array,
+      yArr: Float64Array,
+      style: {
+        color: string;
+        lineWidth: number;
+        dash?: number[];
+        haloColor?: string;
+        haloWidth?: number;
+      }
+    ) => {
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const plotPath = () => {
+        ctx.beginPath();
+        ctx.moveTo(projectX(xArr[pathStart]), projectY(yArr[pathStart]));
+        for (let i = pathStart + 1; i <= pathEnd; i++) {
+          ctx.lineTo(projectX(xArr[i]), projectY(yArr[i]));
+        }
+        ctx.stroke();
+      };
+
+      if (style.haloColor) {
+        ctx.strokeStyle = style.haloColor;
+        ctx.lineWidth = style.haloWidth ?? style.lineWidth + 4;
+        ctx.setLineDash(style.dash ?? []);
+        plotPath();
+      }
+
+      ctx.strokeStyle = style.color;
+      ctx.lineWidth = style.lineWidth;
+      ctx.setLineDash(style.dash ?? []);
+      plotPath();
+      ctx.setLineDash([]);
+    };
+
     const drawHeatmapPath = (
       xArr: Float64Array,
       yArr: Float64Array,
       cmdX: Float64Array,
-      cmdY: Float64Array,
-      faintColor: string
+      cmdY: Float64Array
     ) => {
-      ctx.strokeStyle = faintColor;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(projectX(xArr[0]), projectY(yArr[0]));
-      for (let i = 1; i < len; i++) {
-        ctx.lineTo(projectX(xArr[i]), projectY(yArr[i]));
-      }
-      ctx.stroke();
-
-      ctx.lineWidth = 2.5;
-      for (let i = 1; i < len; i++) {
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 3;
+      for (let i = pathStart + 1; i <= pathEnd; i++) {
         const dx = xArr[i] - cmdX[i];
         const dy = yArr[i] - cmdY[i];
         const dev = Math.sqrt(dx * dx + dy * dy);
         ctx.strokeStyle = getErrorColor(dev);
+        ctx.globalAlpha = 0.55;
         ctx.beginPath();
         ctx.moveTo(projectX(xArr[i - 1]), projectY(yArr[i - 1]));
         ctx.lineTo(projectX(xArr[i]), projectY(yArr[i]));
         ctx.stroke();
       }
+      ctx.globalAlpha = 1;
     };
 
-    drawHeatmapPath(
-      exaggeratedPaths.unshapedX_exag,
-      exaggeratedPaths.unshapedY_exag,
-      simResult.cmdX,
-      simResult.cmdY,
-      'rgba(255, 51, 102, 0.15)'
-    );
-    drawHeatmapPath(
-      exaggeratedPaths.shapedX_exag,
-      exaggeratedPaths.shapedY_exag,
-      simResult.cmdXShaped,
-      simResult.cmdYShaped,
-      'rgba(0, 240, 255, 0.15)'
-    );
+    if (showUnshaped) {
+      if (colorByError) {
+        drawHeatmapPath(
+          tracePaths.unshapedX,
+          tracePaths.unshapedY,
+          simResult.cmdX,
+          simResult.cmdY
+        );
+      }
+      strokePath(tracePaths.unshapedX, tracePaths.unshapedY, {
+        color: '#ff5c8a',
+        lineWidth: 3.5,
+        dash: [10, 7],
+        haloColor: 'rgba(8, 10, 18, 0.92)',
+        haloWidth: 8,
+      });
+    }
+
+    if (showShaped) {
+      if (colorByError) {
+        drawHeatmapPath(
+          tracePaths.shapedX,
+          tracePaths.shapedY,
+          simResult.cmdXShaped,
+          simResult.cmdYShaped
+        );
+      }
+      strokePath(tracePaths.shapedX, tracePaths.shapedY, {
+        color: '#00f0ff',
+        lineWidth: 4,
+        haloColor: 'rgba(8, 10, 18, 0.92)',
+        haloWidth: 8.5,
+      });
+    }
 
     let scaleBarMm = 1;
     if (effectiveScale * 10 >= 40) scaleBarMm = 10;
@@ -362,15 +409,11 @@ export function CornerRingingSimulator({
     ctx.stroke();
     ctx.fillText(`${scaleBarMm} mm`, bx + barWidthPx / 2, by - 6);
     ctx.restore();
-  }, [simResult, exaggeratedPaths, bounds, buildProjectors]);
+  }, [simResult, tracePaths, pathWindow, buildProjectors, showUnshaped, showShaped, colorByError]);
 
-  useEffect(() => {
-    renderStaticLayer();
-  }, [renderStaticLayer, canvasSize]);
-
-  const drawFrame = useCallback(() => {
+  const presentCanvas = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !simResult || !exaggeratedPaths || !bounds) return;
+    if (!canvas || simStatus !== 'ready') return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -378,11 +421,6 @@ export function CornerRingingSimulator({
     const dpr = window.devicePixelRatio || 1;
     const width = canvas.width / dpr;
     const height = canvas.height / dpr;
-    const projectors = buildProjectors(width, height);
-    if (!projectors) return;
-
-    const { projectX, projectY } = projectors;
-    const len = simResult.times.length;
 
     ctx.save();
     ctx.scale(dpr, dpr);
@@ -392,69 +430,13 @@ export function CornerRingingSimulator({
       ctx.fillStyle = '#0f111a';
       ctx.fillRect(0, 0, width, height);
     }
-
-    const currentIndex = Math.floor(animationIndexRef.current) % len;
-    const cx = projectX(simResult.cmdX[currentIndex]);
-    const cy = projectY(simResult.cmdY[currentIndex]);
-    const ux = projectX(exaggeratedPaths.unshapedX_exag[currentIndex]);
-    const uy = projectY(exaggeratedPaths.unshapedY_exag[currentIndex]);
-    const sx = projectX(exaggeratedPaths.shapedX_exag[currentIndex]);
-    const sy = projectY(exaggeratedPaths.shapedY_exag[currentIndex]);
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.0;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#ff3366';
-    ctx.lineWidth = 1.5;
-    ctx.shadowBlur = 8;
-    ctx.shadowColor = '#ff3366';
-    ctx.beginPath();
-    ctx.arc(ux, uy, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-
-    ctx.fillStyle = '#00f0ff';
-    ctx.shadowColor = '#00f0ff';
-    ctx.beginPath();
-    ctx.arc(sx, sy, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.shadowBlur = 0;
     ctx.restore();
-  }, [simResult, exaggeratedPaths, bounds, buildProjectors]);
+  }, [simStatus]);
 
   useEffect(() => {
-    if (!simResult || simStatus !== 'ready') return;
-
-    if (!isPlaying) {
-      drawFrame();
-      return;
-    }
-
-    let animationId = 0;
-    lastTimeRef.current = performance.now();
-
-    const renderLoop = () => {
-      const now = performance.now();
-      const elapsed = (now - lastTimeRef.current) / 1000;
-      lastTimeRef.current = now;
-
-      const len = simResult.times.length;
-      const deltaIndex = elapsed / 0.0005;
-      animationIndexRef.current = (animationIndexRef.current + deltaIndex) % len;
-      drawFrame();
-      animationId = requestAnimationFrame(renderLoop);
-    };
-
-    animationId = requestAnimationFrame(renderLoop);
-    return () => cancelAnimationFrame(animationId);
-  }, [simResult, simStatus, isPlaying, drawFrame, zoom, panOffset, vibrationZoom]);
+    renderStaticLayer();
+    presentCanvas();
+  }, [renderStaticLayer, presentCanvas, canvasSize]);
 
   useEffect(() => {
     if (simStatus !== 'ready') return;
@@ -527,8 +509,8 @@ export function CornerRingingSimulator({
         <MagnifyingGlassPlusIcon size={20} aria-hidden /> 2D Corner Ringing & Smoothing Simulation
       </h3>
       <p className="corner-card-desc">
-        Observe structural toolhead ringing and smoothing at a 90° corner. The ideal path is dashed. Trajectories are
-        color-coded by their deviation (vibration error) relative to their commanded coordinates.
+        Observe ringing and input-shaper smoothing at a 90° corner. Zoom and trace length stay fixed in mm when you
+        change speed. Paths are 1:1 mm. Gray = planner, faint cyan dash = shaped command, solid lines = nozzle position.
       </p>
 
       <div className="corner-sim-layout">
@@ -553,14 +535,23 @@ export function CornerRingingSimulator({
             <>
               <div className="corner-canvas-legend" aria-hidden>
                 <div className="corner-legend-row">
-                  <span className="corner-legend-dot corner-legend-dot-unshaped" />
-                  <span>{unshapedLegend}</span>
+                  <span className="corner-legend-line corner-legend-line-unshaped" />
+                  <span>{unshapedLegend} — dashed pink</span>
                 </div>
                 <div className="corner-legend-row">
-                  <span className="corner-legend-dot corner-legend-dot-shaped" />
+                  <span className="corner-legend-line corner-legend-line-shaped" />
                   <span>
-                    Shaped (X: {activeShaperNameX?.toUpperCase() || 'NONE'}, Y: {activeShaperNameY?.toUpperCase() || 'NONE'})
+                    Shaped nozzle (X: {activeShaperNameX?.toUpperCase() || 'NONE'}, Y:{' '}
+                    {activeShaperNameY?.toUpperCase() || 'NONE'}) — solid cyan
                   </span>
+                </div>
+                <div className="corner-legend-row">
+                  <span className="corner-legend-line corner-legend-line-shaped-cmd" />
+                  <span>Shaped command — faint cyan dash</span>
+                </div>
+                <div className="corner-legend-row">
+                  <span className="corner-legend-line corner-legend-line-command" />
+                  <span>Planner path — gray dash</span>
                 </div>
               </div>
 
@@ -568,18 +559,22 @@ export function CornerRingingSimulator({
                 <div className="corner-canvas-hud" aria-hidden>
                   <div className="corner-hud-title">Simulation HUD Metrics</div>
                   <div className="corner-hud-block">
-                    <div className="corner-hud-label">PEAK OVERSHOOT</div>
+                    <div className="corner-hud-label">PEAK TRACKING ERROR (after corner)</div>
                     <div className="corner-hud-metric">
                       <span>Unshaped:</span>
                       <span className="corner-hud-val-unshaped">{metrics.peakUnshapedDev.toFixed(3)} mm</span>
+                    </div>
+                    <div className="corner-hud-detail">
+                      X {metrics.peakUnshapedAbsX.toFixed(3)}, Y {metrics.peakUnshapedAbsY.toFixed(3)} vs planner
                     </div>
                     <div className="corner-hud-metric">
                       <span>Shaped:</span>
                       <span className="corner-hud-val-shaped">{metrics.peakShapedDev.toFixed(3)} mm</span>
                     </div>
+                    <div className="corner-hud-detail">X {metrics.peakShapedAbsX.toFixed(3)}, Y {metrics.peakShapedAbsY.toFixed(3)} vs shaped cmd</div>
                   </div>
                   <div className="corner-hud-block">
-                    <div className="corner-hud-label">SETTLING DISTANCE</div>
+                    <div className="corner-hud-label">X RINGING SETTLE (along wall)</div>
                     <div className="corner-hud-metric">
                       <span>Unshaped:</span>
                       <span className="corner-hud-val-warn">
@@ -615,24 +610,6 @@ export function CornerRingingSimulator({
         </div>
 
         <div className="corner-sim-controls">
-          <button
-            type="button"
-            className="corner-play-btn"
-            onClick={() => setIsPlaying(!isPlaying)}
-            aria-pressed={isPlaying}
-            aria-label={isPlaying ? 'Pause corner trace playback' : 'Play corner trace playback'}
-          >
-            {isPlaying ? (
-              <>
-                <PauseIcon size={18} weight="bold" aria-hidden /> Pause Trace
-              </>
-            ) : (
-              <>
-                <PlayIcon size={18} weight="bold" aria-hidden /> Play Trace
-              </>
-            )}
-          </button>
-
           <div className="control-group corner-control-group">
             <label htmlFor="corner-speed">
               <span>Print Speed</span>
@@ -669,27 +646,41 @@ export function CornerRingingSimulator({
             />
           </div>
 
-          <div className="control-group corner-control-group">
-            <label htmlFor="corner-vibration-zoom">
-              <span>Vibration Zoom</span>
-              <span className="corner-control-value">{vibrationZoom}x</span>
+          <div className="corner-visibility-toggles">
+            <span className="corner-visibility-label">Show paths</span>
+            <label className="corner-toggle">
+              <input
+                type="checkbox"
+                checked={showUnshaped}
+                onChange={(e) => setShowUnshaped(e.target.checked)}
+              />
+              <span className="corner-toggle-swatch corner-toggle-swatch-unshaped" aria-hidden />
+              Unshaped (dashed)
             </label>
-            <input
-              id="corner-vibration-zoom"
-              type="range"
-              min="1"
-              max="100"
-              step="1"
-              value={vibrationZoom}
-              onChange={(e) => setVibrationZoom(Number(e.target.value))}
-            />
+            <label className="corner-toggle">
+              <input
+                type="checkbox"
+                checked={showShaped}
+                onChange={(e) => setShowShaped(e.target.checked)}
+              />
+              <span className="corner-toggle-swatch corner-toggle-swatch-shaped" aria-hidden />
+              Shaped (solid)
+            </label>
+            <label className="corner-toggle">
+              <input
+                type="checkbox"
+                checked={colorByError}
+                onChange={(e) => setColorByError(e.target.checked)}
+              />
+              Color by vibration error
+            </label>
           </div>
 
           <div className="corner-info-note">
             <InfoIcon size={16} aria-hidden />
             <span>
-              Resonance frequencies: <strong>X: {predX.toFixed(1)} Hz</strong>, <strong>Y: {predY.toFixed(1)} Hz</strong>.
-              Shapers use Klipper deployment damping (ζ=0.1); the damping slider affects structural ringing only.
+              Resonance: <strong>X {predX.toFixed(1)} Hz</strong>, <strong>Y {predY.toFixed(1)} Hz</strong>.
+              Fixed zoom on the corner (same mm window at every speed). Pink and cyan are true nozzle paths (1:1 mm).
             </span>
           </div>
         </div>
