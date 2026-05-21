@@ -182,10 +182,14 @@ export function CornerRingingSimulator({
   }, []);
 
   useEffect(() => {
+    if (simStatus !== 'ready') return;
+
     syncCanvasSize();
     window.addEventListener('resize', syncCanvasSize);
     const canvas = canvasRef.current;
-    if (!canvas?.parentElement) return () => window.removeEventListener('resize', syncCanvasSize);
+    if (!canvas?.parentElement) {
+      return () => window.removeEventListener('resize', syncCanvasSize);
+    }
 
     const observer = new ResizeObserver(() => syncCanvasSize());
     observer.observe(canvas.parentElement);
@@ -193,7 +197,7 @@ export function CornerRingingSimulator({
       window.removeEventListener('resize', syncCanvasSize);
       observer.disconnect();
     };
-  }, [syncCanvasSize]);
+  }, [syncCanvasSize, simStatus]);
 
   const buildProjectors = useCallback(
     (width: number, height: number) => {
@@ -453,6 +457,8 @@ export function CornerRingingSimulator({
   }, [simResult, simStatus, isPlaying, drawFrame, zoom, panOffset, vibrationZoom]);
 
   useEffect(() => {
+    if (simStatus !== 'ready') return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -464,7 +470,7 @@ export function CornerRingingSimulator({
 
     canvas.addEventListener('wheel', handleWheelRaw, { passive: false });
     return () => canvas.removeEventListener('wheel', handleWheelRaw);
-  }, []);
+  }, [simStatus]);
 
   useEffect(() => {
     if (!isPanning) return;
