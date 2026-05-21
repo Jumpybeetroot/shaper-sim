@@ -3,12 +3,15 @@ import { Sidebar } from './components/Sidebar';
 import { ChartDisplay } from './components/ChartDisplay';
 import { DraggableOverlay } from './components/DraggableOverlay';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { BreakdownPanel } from './components/BreakdownPanel';
 import { CSVOverlayLoader } from './components/CSVOverlayLoader';
+import { CornerRingingSimulator } from './components/CornerRingingSimulator';
+import { SurfaceTexturePreview } from './components/SurfaceTexturePreview';
+import { CORNER_MOTION_DEFAULTS, runCornerSimulation } from './lib/cornerMotion';
 import { defaultState } from './types';
 import type { AppState } from './types';
 import type { CsvOverlay } from './lib/csvOverlay';
 import type { ShaperScore, ShaperScoringMode } from './lib/shaperLogic';
+import { getMotorPreset } from './lib/motorPresets';
 import { sanitizeAppState, sanitizeProfiles } from './lib/stateSanitizer';
 import { safeStorageGet, safeStorageSet } from './lib/browserStorage';
 import { Info, WarningCircle, Camera, XCircle } from '@phosphor-icons/react';
@@ -92,6 +95,17 @@ const shaperNames: Record<string, string> = {
   '2hump_ei': '2HUMP_EI',
   '3hump_ei': '3HUMP_EI'
 };
+
+const SHAPER_SELECT_OPTIONS = (
+  <>
+    <option value="recommended">Recommended Best</option>
+    <option value="zv">ZV</option>
+    <option value="mzv">MZV</option>
+    <option value="ei">EI</option>
+    <option value="2hump_ei">2HUMP_EI</option>
+    <option value="3hump_ei">3HUMP_EI</option>
+  </>
+);
 
 function formatAccelLimit(maxAccel: number): string {
   return `${(Math.round(maxAccel / 100.0) * 100.0).toLocaleString()} mm/s²`;
@@ -191,7 +205,10 @@ function App() {
   const [exactPending, setExactPending] = useState(false);
   const [nozzlePending, setNozzlePending] = useState(false);
   const [simulationError, setSimulationError] = useState<string | null>(null);
-  
+  const [workerGeneration, setWorkerGeneration] = useState(0);
+  const [cornerSpeed, setCornerSpeed] = useState<number>(CORNER_MOTION_DEFAULTS.speed);
+  const [cornerAccel, setCornerAccel] = useState<number>(CORNER_MOTION_DEFAULTS.accel);
+
   const [snapshotData, setSnapshotData] = useState<{psdX: Float64Array, psdY: Float64Array, freqs: Float64Array} | null>(null);
   const [csvOverlays, setCsvOverlays] = useState<CsvOverlay[]>([]);
 
@@ -252,6 +269,26 @@ function App() {
     setState(prev => sanitizeAppState({ ...prev, [key]: value }));
   }, []);
 
+  const applyMotorPreset = useCallback((id: string) => {
+    const preset = getMotorPreset(id);
+    setState((prev) => {
+      if (!preset) {
+        return sanitizeAppState({ ...prev, motorPreset: id });
+      }
+      return sanitizeAppState({
+        ...prev,
+        motorPreset: id,
+        motorTorque: preset.torque,
+        motorInertia: preset.inertia,
+        motorRatedCurrent: preset.ratedCurrent,
+        motorResistance: preset.resistance,
+        motorInductance: preset.inductance,
+        motorRotorTeeth: preset.rotorTeeth,
+        motorCurrent: preset.runCurrent,
+      });
+    });
+  }, []);
+
   const resetToDefault = useCallback(() => {
     if (window.confirm('Reset all simulation parameters to defaults?')) {
       setState(sanitizeAppState(defaultState));
@@ -260,27 +297,52 @@ function App() {
 
   const [workerResult, setWorkerResult] = useState<WorkerResult | null>(null);
 
+  const getSafeState = useCallback((): AppState => {
+    return sanitizeAppState(state);
+  }, [state]);
+
   const workerRef = useRef<Worker | null>(null);
   const psdRequestIdRef = useRef(0);
   const latestPsdResultIdRef = useRef(0);
   const shaperRequestIdRef = useRef(0);
   const pendingShaperMessageRef = useRef<ShaperWorkerMessage | null>(null);
+  const getSafeStateRef = useRef(getSafeState);
 
   useEffect(() => {
-    workerRef.current = new Worker(new URL('./lib/shaper.worker.ts', import.meta.url), { type: 'module' });
-    workerRef.current.onerror = (event) => {
+    getSafeStateRef.current = getSafeState;
+  });
+
+  const recoverWorker = useCallback(() => {
+    workerRef.current?.terminate();
+    workerRef.current = null;
+    pendingShaperMessageRef.current = null;
+    setExactPending(false);
+    setNozzlePending(false);
+    setWorkerGeneration((g) => g + 1);
+  }, []);
+
+  useEffect(() => {
+    const worker = new Worker(new URL('./lib/shaper.worker.ts', import.meta.url), { type: 'module' });
+    workerRef.current = worker;
+
+    const failWorker = (message: string) => {
       setExactPending(false);
       setNozzlePending(false);
       pendingShaperMessageRef.current = null;
-      setSimulationError(event.message || 'Worker failed while calculating the simulation.');
+      setSimulationError(message);
+      worker.terminate();
+      if (workerRef.current === worker) {
+        workerRef.current = null;
+      }
     };
-    workerRef.current.onmessageerror = () => {
-      setExactPending(false);
-      setNozzlePending(false);
-      pendingShaperMessageRef.current = null;
-      setSimulationError('Worker returned an unreadable simulation message.');
+
+    worker.onerror = (event) => {
+      failWorker(event.message || 'Worker failed while calculating the simulation.');
     };
-    workerRef.current.onmessage = (e: MessageEvent<WorkerMessage>) => {
+    worker.onmessageerror = () => {
+      failWorker('Worker returned an unreadable simulation message.');
+    };
+    worker.onmessage = (e: MessageEvent<WorkerMessage>) => {
       const data = e.data;
       const applyShaperMessage = (message: ShaperWorkerMessage) => {
         setExactPending(false);
@@ -349,51 +411,53 @@ function App() {
         applyShaperMessage(data);
       }
     };
-    return () => {
-      workerRef.current?.terminate();
-    };
-  }, []);
 
-  const getSafeState = useCallback((): AppState => {
-    return sanitizeAppState(state);
-  }, [state]);
+    return () => {
+      worker.terminate();
+      if (workerRef.current === worker) {
+        workerRef.current = null;
+      }
+    };
+  }, [workerGeneration]);
 
   // Instant PSD update for smooth graph interaction
   useEffect(() => {
-    if (workerRef.current) {
-      const requestId = ++psdRequestIdRef.current;
-      shaperRequestIdRef.current += 1;
-      pendingShaperMessageRef.current = null;
-      setExactPending(false);
-      setNozzlePending(false);
-      setRecommendationSource('adxl');
-      setWorkerResult(prev => prev ? {
-        ...prev,
-        scoreX: emptyScoreSet(),
-        scoreY: emptyScoreSet(),
-        scoringMode: 'interactive',
-        nozzleScoreX: undefined,
-        nozzleScoreY: undefined,
-        nozzleScoringMode: undefined
-      } : prev);
-      setSimulationError(null);
-      workerRef.current.postMessage({ type: 'PSD', requestId, state: getSafeState() });
-    }
-  }, [getSafeState]);
+    const worker = workerRef.current;
+    if (!worker) return;
+
+    const requestId = ++psdRequestIdRef.current;
+    shaperRequestIdRef.current += 1;
+    pendingShaperMessageRef.current = null;
+    setExactPending(false);
+    setNozzlePending(false);
+    setRecommendationSource('adxl');
+    setWorkerResult(prev => prev ? {
+      ...prev,
+      scoreX: emptyScoreSet(),
+      scoreY: emptyScoreSet(),
+      scoringMode: 'interactive',
+      nozzleScoreX: undefined,
+      nozzleScoreY: undefined,
+      nozzleScoringMode: undefined
+    } : prev);
+    setSimulationError(null);
+    worker.postMessage({ type: 'PSD', requestId, state: getSafeState() });
+  }, [getSafeState, workerGeneration]);
 
   // Debounced SHAPERS update for heavy math. Keep this long enough that
   // slider drags update PSD immediately without queueing repeated rescoring.
   useEffect(() => {
-    if (workerRef.current) {
-      const handler = setTimeout(() => {
-        const requestId = ++shaperRequestIdRef.current;
-        setExactPending(false);
-        setNozzlePending(false);
-        workerRef.current?.postMessage({ type: 'SHAPERS', requestId, psdRequestId: psdRequestIdRef.current, state: getSafeState(), scoringMode: 'interactive', scoreTarget: 'adxl' });
-      }, 600);
-      return () => clearTimeout(handler);
-    }
-  }, [getSafeState]);
+    if (!workerRef.current) return;
+    const handler = setTimeout(() => {
+      const worker = workerRef.current;
+      if (!worker) return;
+      const requestId = ++shaperRequestIdRef.current;
+      setExactPending(false);
+      setNozzlePending(false);
+      worker.postMessage({ type: 'SHAPERS', requestId, psdRequestId: psdRequestIdRef.current, state: getSafeState(), scoringMode: 'interactive', scoreTarget: 'adxl' });
+    }, 600);
+    return () => clearTimeout(handler);
+  }, [getSafeState, workerGeneration]);
 
   const runExactScoring = useCallback(() => {
     if (!workerRef.current) return;
@@ -419,8 +483,6 @@ function App() {
     staticPredY = predY,
     compX = { belt: 0, frame: 0, motor: 0 },
     compY = { belt: 0, frame: 0, motor: 0 },
-    breakdownX,
-    breakdownY,
     freqs = new Float64Array(0),
     psdX = new Float64Array(0),
     psdY = new Float64Array(0),
@@ -440,6 +502,41 @@ function App() {
   const activeScoreY = recommendationSource === 'nozzle' && nozzleScoreY ? nozzleScoreY : scoreY;
   const activeScoringMode = recommendationSource === 'nozzle' ? nozzleScoringMode : scoringMode;
   const hasActiveScores = !!activeScoreX.best_shaper && !!activeScoreY.best_shaper;
+
+  const cornerPredX = state.enableDynamicSpeed ? staticPredX : predX;
+  const cornerPredY = state.enableDynamicSpeed ? staticPredY : predY;
+  const cornerMotionSpeed = state.enableDynamicSpeed ? state.printSpeed : cornerSpeed;
+  const cornerMotionAccel = cornerAccel;
+
+  const cornerSimulation = useMemo(
+    () =>
+      runCornerSimulation({
+        predX: cornerPredX,
+        predY: cornerPredY,
+        dampingRatio: state.dampingRatio,
+        scv: state.scv,
+        printSpeed: cornerMotionSpeed,
+        accel: cornerMotionAccel,
+        selectedShaper,
+        activeScoreX,
+        activeScoreY,
+        workerReady: workerResult !== null && !simulationError,
+        simulationError,
+      }),
+    [
+      cornerPredX,
+      cornerPredY,
+      state.dampingRatio,
+      state.scv,
+      cornerMotionSpeed,
+      cornerMotionAccel,
+      selectedShaper,
+      activeScoreX,
+      activeScoreY,
+      workerResult,
+      simulationError,
+    ]
+  );
 
   const nozzleDiagnostics = useMemo(() => {
     if (!workerResult) return null;
@@ -518,9 +615,10 @@ function App() {
 
   return (
     <div className="app-container">
-      <Sidebar 
-        state={state} 
-        updateState={updateState} 
+      <Sidebar
+        state={state}
+        updateState={updateState}
+        applyMotorPreset={applyMotorPreset}
         resetToDefault={resetToDefault}
         profiles={Object.keys(profiles)}
         saveProfile={saveProfile}
@@ -591,17 +689,23 @@ function App() {
               </select>
             </div>
 
-            {graphMode === 'step' && (
+            <div className="toggle-group">
+              <span className="toggle-label">Shaper:</span>
+              <select className="toggle-select" value={selectedShaper} onChange={e => setSelectedShaper(e.target.value)}>
+                {SHAPER_SELECT_OPTIONS}
+              </select>
+            </div>
+
+            {simulationError && (
               <div className="toggle-group">
-                <span className="toggle-label">Shaper:</span>
-                <select className="toggle-select" value={selectedShaper} onChange={e => setSelectedShaper(e.target.value)}>
-                  <option value="recommended">Recommended Best</option>
-                  <option value="zv">ZV</option>
-                  <option value="mzv">MZV</option>
-                  <option value="ei">EI</option>
-                  <option value="2hump_ei">2HUMP_EI</option>
-                  <option value="3hump_ei">3HUMP_EI</option>
-                </select>
+                <button
+                  type="button"
+                  className="nav-btn nav-btn-clear"
+                  onClick={recoverWorker}
+                  title="Restart the simulation worker after an error"
+                >
+                  <WarningCircle weight="bold" /> Retry Simulation
+                </button>
               </div>
             )}
 
@@ -682,9 +786,39 @@ function App() {
           </DraggableOverlay>
         </ChartDisplay>
 
-        <BreakdownPanel
-          breakdown={(viewAxis === 'x' ? breakdownX : breakdownY) || null}
-          axis={viewAxis}
+        <CornerRingingSimulator
+          predX={cornerSimulation.effectivePredX}
+          predY={cornerSimulation.effectivePredY}
+          dampingRatio={state.dampingRatio}
+          scv={state.scv}
+          selectedShaper={selectedShaper}
+          activeScoreX={activeScoreX}
+          activeScoreY={activeScoreY}
+          simResult={cornerSimulation.simResult}
+          simStatus={cornerSimulation.status}
+          statusMessage={cornerSimulation.statusMessage}
+          speed={cornerMotionSpeed}
+          accel={cornerMotionAccel}
+          speedSynced={state.enableDynamicSpeed}
+          onSpeedChange={setCornerSpeed}
+          onAccelChange={setCornerAccel}
+        />
+
+        <SurfaceTexturePreview
+          state={state}
+          predX={cornerSimulation.effectivePredX}
+          predY={cornerSimulation.effectivePredY}
+          selectedShaper={selectedShaper}
+          activeScoreX={activeScoreX}
+          activeScoreY={activeScoreY}
+          simResult={cornerSimulation.simResult}
+          simStatus={cornerSimulation.status}
+          statusMessage={cornerSimulation.statusMessage}
+          speed={cornerMotionSpeed}
+          accel={cornerMotionAccel}
+          speedSynced={state.enableDynamicSpeed}
+          onSpeedChange={setCornerSpeed}
+          onAccelChange={setCornerAccel}
         />
 
         <div className="bottom-panels">

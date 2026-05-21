@@ -2,13 +2,14 @@ import React from 'react';
 import { defaultState } from '../types';
 import type { AppState } from '../types';
 import { getBeltTensionN } from '../lib/beltUtils';
-import { getMotorPreset, MOTOR_PRESET_OPTIONS } from '../lib/motorPresets';
+import { MOTOR_PRESET_OPTIONS } from '../lib/motorPresets';
 import { STATE_RANGES } from '../lib/stateSanitizer';
 import { CaretDown, FloppyDisk, Sliders, Cube, Trash, ArrowCounterClockwise, Waveform } from '@phosphor-icons/react';
 
 interface SidebarProps {
   state: AppState;
   updateState: (key: keyof AppState, value: number | boolean | string) => void;
+  applyMotorPreset: (id: string) => void;
   resetToDefault: () => void;
   profiles: string[];
   saveProfile: (name: string) => void;
@@ -62,8 +63,15 @@ const ScaleLegend: React.FC<{ rows: Array<[string, string]> }> = ({ rows }) => (
   </div>
 );
 
-export const Sidebar: React.FC<SidebarProps> = ({ 
-  state, updateState, resetToDefault, profiles, saveProfile, loadProfile, deleteProfile 
+export const Sidebar: React.FC<SidebarProps> = ({
+  state,
+  updateState,
+  applyMotorPreset,
+  resetToDefault,
+  profiles,
+  saveProfile,
+  loadProfile,
+  deleteProfile,
 }) => {
   const [selectedProfile, setSelectedProfile] = React.useState<string>('');
   const profileInputRef = React.useRef<HTMLInputElement>(null);
@@ -81,20 +89,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const updateCustomMotorNumber = (key: keyof AppState, value: number) => {
     updateState('motorPreset', 'custom');
     updateState(key, value);
-  };
-
-  const applyMotorPreset = (id: string) => {
-    updateState('motorPreset', id);
-    const preset = getMotorPreset(id);
-    if (!preset) return;
-
-    updateState('motorTorque', preset.torque);
-    updateState('motorInertia', preset.inertia);
-    updateState('motorRatedCurrent', preset.ratedCurrent);
-    updateState('motorResistance', preset.resistance);
-    updateState('motorInductance', preset.inductance);
-    updateState('motorRotorTeeth', preset.rotorTeeth);
-    updateState('motorCurrent', preset.runCurrent);
   };
 
   return (

@@ -46,6 +46,23 @@ test.describe('shaper-sim smoke tests', () => {
     await expect(page.locator('canvas').first()).toBeVisible();
   });
 
+  test('corner simulation section renders after worker completes', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.shaper-detail-primary').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText('2D Corner Ringing & Smoothing Simulation')).toBeVisible();
+    await expect(page.locator('.corner-sim-canvas')).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText('Printed Surface Texture Preview')).toBeVisible();
+  });
+
+  test('shaper selector is available in PSD mode', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.shaper-detail-primary').first()).toBeVisible({ timeout: 10000 });
+    const shaperSelect = page.locator('select.toggle-select').filter({ has: page.locator('option[value="recommended"]') });
+    await expect(shaperSelect).toBeVisible();
+    await shaperSelect.selectOption('zv');
+    await expect(shaperSelect).toHaveValue('zv');
+  });
+
   test('reset/default flow works', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.shaper-detail-primary').first()).toBeVisible({ timeout: 10000 });

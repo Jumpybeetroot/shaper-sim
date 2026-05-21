@@ -46,7 +46,7 @@ Last updated: 2026-05-20
 
 ## Last Verified
 
-- `npm run test` — passes (appHelpers.test.ts, shaperLogic.test.ts — 46 tests)
+- `npm run test` — passes (appHelpers, shaperLogic, cornerSimulator, cornerMotion — 52 tests)
 - `npm run test:e2e` — passes (6 Playwright smoke tests)
 - `npm run build` — passes (TypeScript check + Vite build)
 - Deployed and accessible at https://jumpybeetroot.github.io/shaper-sim/

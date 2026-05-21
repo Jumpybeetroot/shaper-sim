@@ -55,6 +55,27 @@ interface SimulationData {
 
 let cachedSimulation: { key: string; data: SimulationData } | null = null;
 
+const INTERACTIVE_MAX_SCORING_BINS = 1000;
+
+function subsampleScoringArrays(
+    freqs: Float64Array,
+    psd: Float64Array,
+    maxBins: number
+): { freqs: Float64Array; psd: Float64Array } {
+    if (freqs.length <= maxBins) {
+        return { freqs, psd };
+    }
+    const step = Math.ceil(freqs.length / maxBins);
+    const outLen = Math.ceil(freqs.length / step);
+    const outFreqs = new Float64Array(outLen);
+    const outPsd = new Float64Array(outLen);
+    for (let j = 0, i = 0; j < outLen; j++, i += step) {
+        outFreqs[j] = freqs[i];
+        outPsd[j] = psd[i];
+    }
+    return { freqs: outFreqs, psd: outPsd };
+}
+
 function predictAxes(state: AppState, beltDensity: number, tensionN: number, printSpeed: number) {
     const x = predict_resonance(
         state.toolheadWeight,
@@ -268,8 +289,20 @@ self.onmessage = (e: MessageEvent<WorkerRequest>) => {
         const scorer = scoringMode === 'exact' ? scoreShapersExact : scoreShapers;
         const scoreSourceX = scoreTarget === 'nozzle' ? simulation.scorePsdX_nozzle : simulation.scorePsdX_adxl;
         const scoreSourceY = scoreTarget === 'nozzle' ? simulation.scorePsdY_nozzle : simulation.scorePsdY_adxl;
-        const scoreX = scorer(scoreSourceX, simulation.freqs, simulation.safeMaxX, state.scv);
-        const scoreY = scorer(scoreSourceY, simulation.freqs, simulation.safeMaxX, state.scv);
+
+        let scoreFreqs = simulation.freqs;
+        let scorePsdX = scoreSourceX;
+        let scorePsdY = scoreSourceY;
+        if (scoringMode === 'interactive' && simulation.freqs.length > INTERACTIVE_MAX_SCORING_BINS) {
+            const xSample = subsampleScoringArrays(simulation.freqs, scoreSourceX, INTERACTIVE_MAX_SCORING_BINS);
+            const ySample = subsampleScoringArrays(simulation.freqs, scoreSourceY, INTERACTIVE_MAX_SCORING_BINS);
+            scoreFreqs = xSample.freqs;
+            scorePsdX = xSample.psd;
+            scorePsdY = ySample.psd;
+        }
+
+        const scoreX = scorer(scorePsdX, scoreFreqs, simulation.safeMaxX, state.scv);
+        const scoreY = scorer(scorePsdY, scoreFreqs, simulation.safeMaxX, state.scv);
         
         self.postMessage({
             type: 'SHAPERS',
