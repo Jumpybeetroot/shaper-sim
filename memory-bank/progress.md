@@ -81,6 +81,7 @@ Last updated: 2026-07-17
 - 2026-07-17 Graphify refresh: `python -m graphify update .` rebuilt `graph.json`, `graph.html`, and `GRAPH_REPORT.md` with 183 nodes, 248 edges, and 20 communities.
 - 2026-07-17 corner response correction: `npm test` (75 tests), `npm run lint`, `npm run build`, and `npm run test:e2e` (9 tests) pass. Default HUD semantics now distinguish geometric printed-path error from lateral response and along-track timing lag.
 - 2026-07-17 Graphify refresh after the corner-model update: 184 nodes, 253 edges, and 20 communities.
+- 2026-07-17 deployment CI fix: the surface-canvas resize assertion now polls for the asynchronous `ResizeObserver` update instead of sampling in the same viewport-resize tick. The original loop failed 2/10 times with a transient 60 px width mismatch; the fixed isolated test passed 20/20, followed by 75 unit tests, lint, build, and all 9 browser tests.
 
 ## Verification Limits
 

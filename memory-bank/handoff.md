@@ -46,3 +46,7 @@ For a new agent session, read in this order:
 - Documented unity modal participation as an explicit absolute-magnitude limitation.
 
 **Verification:** `npm test` (75), `npm run lint`, `npm run build`, and `npm run test:e2e` (9) pass. `python -m graphify update .` rebuilt 184 nodes, 253 edges, and 20 communities.
+
+## Latest CI Fix — 2026-07-17
+
+The GitHub Pages build failed in the Playwright surface-canvas resize check because the test read canvas dimensions before `ResizeObserver` completed. Production behavior was correct and converged; the test now uses `expect.poll` while retaining the 1 px tolerance. The isolated fresh-server test passed 20/20 after previously reproducing 2 failures in 10 runs.

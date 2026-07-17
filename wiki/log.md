@@ -117,3 +117,10 @@ Adjusted the speed-induced motor-forcing amplitudes so RPS, electrical, and VFA 
 - Added physical-invariant regressions for startup offset, axis symmetry, acceleration/frequency scaling, and timestep convergence.
 
 **Verification:** `npm test` (75), `npm run lint`, `npm run build`, and `npm run test:e2e` (9) pass. Graphify rebuilt 184 nodes, 253 edges, and 20 communities.
+
+## 2026-07-17 — Stabilize deployment browser check
+
+- Reproduced the failed GitHub Pages build as an intermittent surface-canvas resize assertion: 2 failures in 10 repeated runs, each with a transient 60 px width mismatch.
+- Confirmed the production `ResizeObserver` converges correctly; the test was sampling before its asynchronous callback.
+- Changed the assertion to poll for convergence while preserving the strict 1 px bitmap/CSS tolerance.
+- Verified the isolated check 20/20, then passed 75 unit tests, lint, build, and all 9 Playwright smoke tests.

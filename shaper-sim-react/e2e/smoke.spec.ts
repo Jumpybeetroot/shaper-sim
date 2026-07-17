@@ -75,16 +75,20 @@ test.describe('shaper-sim smoke tests', () => {
     await expect(canvas).toBeVisible({ timeout: 10000 });
 
     const expectCanvasToMatchCssSize = async () => {
-      const dimensions = await canvas.evaluate((element) => {
-        const rect = element.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        return {
-          widthError: Math.abs(element.width - Math.floor(rect.width * dpr)),
-          heightError: Math.abs(element.height - Math.floor(rect.height * dpr)),
-        };
-      });
-      expect(dimensions.widthError).toBeLessThanOrEqual(1);
-      expect(dimensions.heightError).toBeLessThanOrEqual(1);
+      await expect.poll(async () => {
+        const dimensions = await canvas.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          return {
+            widthError: Math.abs(element.width - Math.floor(rect.width * dpr)),
+            heightError: Math.abs(element.height - Math.floor(rect.height * dpr)),
+          };
+        });
+        return Math.max(dimensions.widthError, dimensions.heightError);
+      }, {
+        message: 'canvas backing bitmap should catch up with its rendered CSS size',
+        timeout: 5000,
+      }).toBeLessThanOrEqual(1);
     };
 
     await expectCanvasToMatchCssSize();
