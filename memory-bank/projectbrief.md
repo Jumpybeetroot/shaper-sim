@@ -6,7 +6,7 @@ Klipper Input Shaper Simulator is a physics-based resonance prediction and Input
 
 ## Current Status
 
-**Active development** — all core features implemented and deployed. Speed simulation (torque drop-off + belt meshing) was the most recent major feature addition.
+**Active development** — all core features are implemented. The latest validation pass corrected the 2D corner response model and separated geometric printed-path error from cross-track response and along-track timing lag.
 
 ## Source Of Truth
 
@@ -21,4 +21,5 @@ Klipper Input Shaper Simulator is a physics-based resonance prediction and Input
 - Shaper recommendations match Klipper's `shaper_calibrate.py` output
 - UI responds in real-time during slider interaction (Web Worker offloads computation)
 - CSV overlay enables comparison between simulated and real ADXL calibration data
+- Corner simulation preserves physical invariants and clearly distinguishes geometric print deviation from timing lag
 - Deployed and accessible at https://jumpybeetroot.github.io/shaper-sim/

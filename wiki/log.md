@@ -90,3 +90,30 @@ Adjusted the speed-induced motor-forcing amplitudes so RPS, electrical, and VFA 
 - `npm run build`
 - `npm run test:e2e` — 6 Playwright smoke tests passed
 - `python -m graphify update .` — refreshed graph (130 nodes, 183 edges, 16 raw communities; 9 multi-node communities listed in `GRAPH_REPORT.md`)
+
+## [2026-07-17] fix | Corner planner, canvas lifecycle, and bundle hardening
+
+- Corrected the multi-segment corner planner's half-angle convention to match Klipper when using a direct direction dot product.
+- Added junction regression tests plus low/default/high motion checks across the normal and zig-zag scenarios.
+- Fixed the surface preview's conditional canvas lifecycle so the backing bitmap matches its rendered size immediately and after resize.
+- Lazy-loaded the corner and surface visualization components; the main production chunk dropped from 508.84 kB to 476.90 kB.
+- Updated `VALIDATION_PLAN.md` to distinguish implemented synthetic scorer tests from the still-planned real Klipper CSV-output fixture.
+- Removed two temporary debug scripts after promoting useful coverage into the test suite.
+
+**Verification:**
+- `npm test` — 71 tests passed
+- `npm run lint`
+- `npm run build`
+- `npm run test:e2e` — 9 Chromium tests passed
+- Live browser check — surface canvas bitmap/CSS size matched at 903×180, scenario switching worked, and no console errors were reported
+- `python -m graphify update .` — refreshed generated graph surfaces (183 nodes, 248 edges, 20 communities)
+
+## 2026-07-17 — Realistic 2D corner response and reporting
+
+- Changed the corner ODE to a base-excited relative-damping model so constant-speed travel has no artificial structural lag.
+- Initialized nozzle position and velocity directly from the exact planner or shaped-command state.
+- Replaced the ambiguous HUD tracking metric with printed-path error, cross-track response, and along-track lag.
+- Based the speed/acceleration warning on geometric printed-path error and added the unity modal-participation caveat.
+- Added physical-invariant regressions for startup offset, axis symmetry, acceleration/frequency scaling, and timestep convergence.
+
+**Verification:** `npm test` (75), `npm run lint`, `npm run build`, and `npm run test:e2e` (9) pass. Graphify rebuilt 184 nodes, 253 edges, and 20 communities.

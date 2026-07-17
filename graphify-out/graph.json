@@ -243,7 +243,7 @@
       "source_file": "shaper-sim-react\\eslint.config.js",
       "source_location": "L1",
       "id": "shaper_sim_react_eslint_config_js",
-      "community": 12,
+      "community": 17,
       "norm_label": "eslint.config.js"
     },
     {
@@ -252,7 +252,7 @@
       "source_file": "shaper-sim-react\\playwright.config.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_playwright_config_ts",
-      "community": 13,
+      "community": 18,
       "norm_label": "playwright.config.ts"
     },
     {
@@ -261,7 +261,7 @@
       "source_file": "shaper-sim-react\\vite.config.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_vite_config_ts",
-      "community": 14,
+      "community": 19,
       "norm_label": "vite.config.ts"
     },
     {
@@ -270,8 +270,26 @@
       "source_file": "shaper-sim-react\\e2e\\smoke.spec.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_e2e_smoke_spec_ts",
-      "community": 15,
+      "community": 13,
       "norm_label": "smoke.spec.ts"
+    },
+    {
+      "label": "metricValue()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\e2e\\smoke.spec.ts",
+      "source_location": "L61",
+      "id": "e2e_smoke_spec_metricvalue",
+      "community": 13,
+      "norm_label": "metricvalue()"
+    },
+    {
+      "label": "expectCanvasToMatchCssSize()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\e2e\\smoke.spec.ts",
+      "source_location": "L77",
+      "id": "e2e_smoke_spec_expectcanvastomatchcsssize",
+      "community": 13,
+      "norm_label": "expectcanvastomatchcsssize()"
     },
     {
       "label": "App.tsx",
@@ -279,88 +297,97 @@
       "source_file": "shaper-sim-react\\src\\App.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_app_tsx",
-      "community": 3,
+      "community": 4,
       "norm_label": "app.tsx"
     },
     {
       "label": "emptyScoreSet()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L86",
+      "source_location": "L95",
       "id": "src_app_emptyscoreset",
-      "community": 3,
+      "community": 4,
       "norm_label": "emptyscoreset()"
     },
     {
       "label": "formatAccelLimit()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L96",
+      "source_location": "L116",
       "id": "src_app_formataccellimit",
-      "community": 3,
+      "community": 4,
       "norm_label": "formataccellimit()"
     },
     {
       "label": "renderShaperDetail()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L100",
+      "source_location": "L120",
       "id": "src_app_rendershaperdetail",
-      "community": 3,
+      "community": 4,
       "norm_label": "rendershaperdetail()"
     },
     {
       "label": "peakInfo()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L125",
+      "source_location": "L145",
       "id": "src_app_peakinfo",
-      "community": 3,
+      "community": 4,
       "norm_label": "peakinfo()"
     },
     {
       "label": "secondaryDeltaInfo()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L137",
+      "source_location": "L157",
       "id": "src_app_secondarydeltainfo",
-      "community": 3,
+      "community": 4,
       "norm_label": "secondarydeltainfo()"
     },
     {
       "label": "loadSavedState()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L165",
+      "source_location": "L185",
       "id": "src_app_loadsavedstate",
-      "community": 3,
+      "community": 4,
       "norm_label": "loadsavedstate()"
     },
     {
       "label": "loadSavedProfiles()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L175",
+      "source_location": "L195",
       "id": "src_app_loadsavedprofiles",
-      "community": 3,
+      "community": 4,
       "norm_label": "loadsavedprofiles()"
+    },
+    {
+      "label": "failWorker()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\App.tsx",
+      "source_location": "L335",
+      "id": "src_app_failworker",
+      "community": 4,
+      "norm_label": "failworker()"
     },
     {
       "label": "applyShaperMessage()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L285",
+      "source_location": "L354",
       "id": "src_app_applyshapermessage",
-      "community": 3,
+      "community": 4,
       "norm_label": "applyshapermessage()"
     },
     {
       "label": "' '()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L707",
+      "source_location": "L857",
       "id": "src_app",
-      "community": 3,
+      "community": 4,
       "norm_label": "' '()"
     },
     {
@@ -369,7 +396,7 @@
       "source_file": "shaper-sim-react\\src\\main.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_main_tsx",
-      "community": 3,
+      "community": 4,
       "norm_label": "main.tsx"
     },
     {
@@ -378,7 +405,7 @@
       "source_file": "shaper-sim-react\\src\\types.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_types_ts",
-      "community": 4,
+      "community": 7,
       "norm_label": "types.ts"
     },
     {
@@ -387,7 +414,7 @@
       "source_file": "shaper-sim-react\\src\\components\\BreakdownPanel.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_components_breakdownpanel_tsx",
-      "community": 10,
+      "community": 14,
       "norm_label": "breakdownpanel.tsx"
     },
     {
@@ -396,7 +423,7 @@
       "source_file": "shaper-sim-react\\src\\components\\BreakdownPanel.tsx",
       "source_location": "L35",
       "id": "components_breakdownpanel_fmt",
-      "community": 10,
+      "community": 14,
       "norm_label": "fmt()"
     },
     {
@@ -405,7 +432,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_components_chartdisplay_tsx",
-      "community": 8,
+      "community": 10,
       "norm_label": "chartdisplay.tsx"
     },
     {
@@ -414,7 +441,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
       "source_location": "L92",
       "id": "components_chartdisplay_hextorgba",
-      "community": 8,
+      "community": 10,
       "norm_label": "hextorgba()"
     },
     {
@@ -423,7 +450,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
       "source_location": "L100",
       "id": "components_chartdisplay_tochartpoints",
-      "community": 8,
+      "community": 10,
       "norm_label": "tochartpoints()"
     },
     {
@@ -432,8 +459,143 @@
       "source_file": "shaper-sim-react\\src\\components\\ChartDisplay.tsx",
       "source_location": "L127",
       "id": "components_chartdisplay_chartdisplay",
-      "community": 8,
+      "community": 10,
       "norm_label": "chartdisplay()"
+    },
+    {
+      "label": "CornerRingingSimulator.tsx",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L1",
+      "id": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "community": 5,
+      "norm_label": "cornerringingsimulator.tsx"
+    },
+    {
+      "label": "formatMm()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L40",
+      "id": "components_cornerringingsimulator_formatmm",
+      "community": 5,
+      "norm_label": "formatmm()"
+    },
+    {
+      "label": "formatSettleDistance()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L44",
+      "id": "components_cornerringingsimulator_formatsettledistance",
+      "community": 5,
+      "norm_label": "formatsettledistance()"
+    },
+    {
+      "label": "formatAccelLimit()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L50",
+      "id": "components_cornerringingsimulator_formataccellimit",
+      "community": 5,
+      "norm_label": "formataccellimit()"
+    },
+    {
+      "label": "activeShaperType()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L54",
+      "id": "components_cornerringingsimulator_activeshapertype",
+      "community": 5,
+      "norm_label": "activeshapertype()"
+    },
+    {
+      "label": "activeShaperScore()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L58",
+      "id": "components_cornerringingsimulator_activeshaperscore",
+      "community": 5,
+      "norm_label": "activeshaperscore()"
+    },
+    {
+      "label": "tradeoffVerdict()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L63",
+      "id": "components_cornerringingsimulator_tradeoffverdict",
+      "community": 5,
+      "norm_label": "tradeoffverdict()"
+    },
+    {
+      "label": "endPan()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L459",
+      "id": "components_cornerringingsimulator_endpan",
+      "community": 5,
+      "norm_label": "endpan()"
+    },
+    {
+      "label": "handleMouseDown()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L470",
+      "id": "components_cornerringingsimulator_handlemousedown",
+      "community": 5,
+      "norm_label": "handlemousedown()"
+    },
+    {
+      "label": "handleMouseMove()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L475",
+      "id": "components_cornerringingsimulator_handlemousemove",
+      "community": 5,
+      "norm_label": "handlemousemove()"
+    },
+    {
+      "label": "handleDoubleClick()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L480",
+      "id": "components_cornerringingsimulator_handledoubleclick",
+      "community": 5,
+      "norm_label": "handledoubleclick()"
+    },
+    {
+      "label": "handleTouchStart()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L485",
+      "id": "components_cornerringingsimulator_handletouchstart",
+      "community": 5,
+      "norm_label": "handletouchstart()"
+    },
+    {
+      "label": "handleTouchMove()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L493",
+      "id": "components_cornerringingsimulator_handletouchmove",
+      "community": 5,
+      "norm_label": "handletouchmove()"
+    },
+    {
+      "label": "CornerSimPlaceholder.tsx",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerSimPlaceholder.tsx",
+      "source_location": "L1",
+      "id": "shaper_sim_react_src_components_cornersimplaceholder_tsx",
+      "community": 15,
+      "norm_label": "cornersimplaceholder.tsx"
+    },
+    {
+      "label": "CornerSimPlaceholder()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\CornerSimPlaceholder.tsx",
+      "source_location": "L9",
+      "id": "components_cornersimplaceholder_cornersimplaceholder",
+      "community": 15,
+      "norm_label": "cornersimplaceholder()"
     },
     {
       "label": "CSVOverlayLoader.tsx",
@@ -441,7 +603,7 @@
       "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_components_csvoverlayloader_tsx",
-      "community": 7,
+      "community": 8,
       "norm_label": "csvoverlayloader.tsx"
     },
     {
@@ -450,7 +612,7 @@
       "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
       "source_location": "L25",
       "id": "components_csvoverlayloader_processfile",
-      "community": 7,
+      "community": 8,
       "norm_label": "processfile()"
     },
     {
@@ -459,7 +621,7 @@
       "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
       "source_location": "L51",
       "id": "components_csvoverlayloader_handlefilechange",
-      "community": 7,
+      "community": 8,
       "norm_label": "handlefilechange()"
     },
     {
@@ -468,7 +630,7 @@
       "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
       "source_location": "L58",
       "id": "components_csvoverlayloader_handledragover",
-      "community": 7,
+      "community": 8,
       "norm_label": "handledragover()"
     },
     {
@@ -477,7 +639,7 @@
       "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
       "source_location": "L63",
       "id": "components_csvoverlayloader_handledragleave",
-      "community": 7,
+      "community": 8,
       "norm_label": "handledragleave()"
     },
     {
@@ -486,7 +648,7 @@
       "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
       "source_location": "L67",
       "id": "components_csvoverlayloader_handledrop",
-      "community": 7,
+      "community": 8,
       "norm_label": "handledrop()"
     },
     {
@@ -495,7 +657,7 @@
       "source_file": "shaper-sim-react\\src\\components\\DraggableOverlay.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_components_draggableoverlay_tsx",
-      "community": 11,
+      "community": 16,
       "norm_label": "draggableoverlay.tsx"
     },
     {
@@ -504,7 +666,7 @@
       "source_file": "shaper-sim-react\\src\\components\\DraggableOverlay.tsx",
       "source_location": "L8",
       "id": "components_draggableoverlay_draggableoverlay",
-      "community": 11,
+      "community": 16,
       "norm_label": "draggableoverlay()"
     },
     {
@@ -513,7 +675,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ErrorBoundary.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_components_errorboundary_tsx",
-      "community": 9,
+      "community": 11,
       "norm_label": "errorboundary.tsx"
     },
     {
@@ -522,7 +684,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ErrorBoundary.tsx",
       "source_location": "L14",
       "id": "components_errorboundary_constructor",
-      "community": 9,
+      "community": 11,
       "norm_label": "constructor()"
     },
     {
@@ -531,7 +693,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ErrorBoundary.tsx",
       "source_location": "L19",
       "id": "components_errorboundary_getderivedstatefromerror",
-      "community": 9,
+      "community": 11,
       "norm_label": "getderivedstatefromerror()"
     },
     {
@@ -540,7 +702,7 @@
       "source_file": "shaper-sim-react\\src\\components\\ErrorBoundary.tsx",
       "source_location": "L23",
       "id": "components_errorboundary_componentdidcatch",
-      "community": 9,
+      "community": 11,
       "norm_label": "componentdidcatch()"
     },
     {
@@ -549,53 +711,80 @@
       "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
       "source_location": "L1",
       "id": "shaper_sim_react_src_components_sidebar_tsx",
-      "community": 6,
+      "community": 9,
       "norm_label": "sidebar.tsx"
     },
     {
       "label": "RangeControl()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "id": "components_sidebar_rangecontrol",
-      "community": 6,
+      "community": 9,
       "norm_label": "rangecontrol()"
     },
     {
       "label": "ScaleLegend()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L54",
+      "source_location": "L55",
       "id": "components_sidebar_scalelegend",
-      "community": 6,
+      "community": 9,
       "norm_label": "scalelegend()"
     },
     {
       "label": "handleChange()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L71",
+      "source_location": "L79",
       "id": "components_sidebar_handlechange",
-      "community": 6,
+      "community": 9,
       "norm_label": "handlechange()"
     },
     {
       "label": "updateCustomMotorNumber()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L81",
+      "source_location": "L89",
       "id": "components_sidebar_updatecustommotornumber",
-      "community": 6,
+      "community": 9,
       "norm_label": "updatecustommotornumber()"
     },
     {
-      "label": "applyMotorPreset()",
+      "label": "SurfaceTexturePreview.tsx",
       "file_type": "code",
-      "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L86",
-      "id": "components_sidebar_applymotorpreset",
-      "community": 6,
-      "norm_label": "applymotorpreset()"
+      "source_file": "shaper-sim-react\\src\\components\\SurfaceTexturePreview.tsx",
+      "source_location": "L1",
+      "id": "shaper_sim_react_src_components_surfacetexturepreview_tsx",
+      "community": 12,
+      "norm_label": "surfacetexturepreview.tsx"
+    },
+    {
+      "label": "endDrag()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\SurfaceTexturePreview.tsx",
+      "source_location": "L312",
+      "id": "components_surfacetexturepreview_enddrag",
+      "community": 12,
+      "norm_label": "enddrag()"
+    },
+    {
+      "label": "handleMouseMove()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\SurfaceTexturePreview.tsx",
+      "source_location": "L323",
+      "id": "components_surfacetexturepreview_handlemousemove",
+      "community": 12,
+      "norm_label": "handlemousemove()"
+    },
+    {
+      "label": "handleTouchMove()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\components\\SurfaceTexturePreview.tsx",
+      "source_location": "L330",
+      "id": "components_surfacetexturepreview_handletouchmove",
+      "community": 12,
+      "norm_label": "handletouchmove()"
     },
     {
       "label": "beltUtils.ts",
@@ -603,7 +792,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\beltUtils.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_beltutils_ts",
-      "community": 2,
+      "community": 3,
       "norm_label": "beltutils.ts"
     },
     {
@@ -612,7 +801,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\beltUtils.ts",
       "source_location": "L5",
       "id": "lib_beltutils_getbeltdensity",
-      "community": 2,
+      "community": 3,
       "norm_label": "getbeltdensity()"
     },
     {
@@ -621,7 +810,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\beltUtils.ts",
       "source_location": "L12",
       "id": "lib_beltutils_getbelttensionn",
-      "community": 2,
+      "community": 3,
       "norm_label": "getbelttensionn()"
     },
     {
@@ -630,7 +819,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\browserStorage.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_browserstorage_ts",
-      "community": 4,
+      "community": 7,
       "norm_label": "browserstorage.ts"
     },
     {
@@ -639,7 +828,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\browserStorage.ts",
       "source_location": "L7",
       "id": "lib_browserstorage_safestorageget",
-      "community": 3,
+      "community": 4,
       "norm_label": "safestorageget()"
     },
     {
@@ -648,7 +837,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\browserStorage.ts",
       "source_location": "L15",
       "id": "lib_browserstorage_safestorageset",
-      "community": 4,
+      "community": 7,
       "norm_label": "safestorageset()"
     },
     {
@@ -657,8 +846,179 @@
       "source_file": "shaper-sim-react\\src\\lib\\browserStorage.ts",
       "source_location": "L24",
       "id": "lib_browserstorage_safestorageremove",
-      "community": 4,
+      "community": 7,
       "norm_label": "safestorageremove()"
+    },
+    {
+      "label": "cornerMotion.ts",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L1",
+      "id": "shaper_sim_react_src_lib_cornermotion_ts",
+      "community": 2,
+      "norm_label": "cornermotion.ts"
+    },
+    {
+      "label": "getCornerViewBox()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L12",
+      "id": "lib_cornermotion_getcornerviewbox",
+      "community": 2,
+      "norm_label": "getcornerviewbox()"
+    },
+    {
+      "label": "isZigzagScenario()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L51",
+      "id": "lib_cornermotion_iszigzagscenario",
+      "community": 2,
+      "norm_label": "iszigzagscenario()"
+    },
+    {
+      "label": "computeCornerPathWindow()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L82",
+      "id": "lib_cornermotion_computecornerpathwindow",
+      "community": 2,
+      "norm_label": "computecornerpathwindow()"
+    },
+    {
+      "label": "buildCornerTracePaths()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L154",
+      "id": "lib_cornermotion_buildcornertracepaths",
+      "community": 2,
+      "norm_label": "buildcornertracepaths()"
+    },
+    {
+      "label": "cornerTimeAtMerge()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L171",
+      "id": "lib_cornermotion_cornertimeatmerge",
+      "community": 2,
+      "norm_label": "cornertimeatmerge()"
+    },
+    {
+      "label": "distanceToSegment()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L179",
+      "id": "lib_cornermotion_distancetosegment",
+      "community": 2,
+      "norm_label": "distancetosegment()"
+    },
+    {
+      "label": "distanceToWaypoints()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L207",
+      "id": "lib_cornermotion_distancetowaypoints",
+      "community": 2,
+      "norm_label": "distancetowaypoints()"
+    },
+    {
+      "label": "maxShaperTime()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L233",
+      "id": "lib_cornermotion_maxshapertime",
+      "community": 2,
+      "norm_label": "maxshapertime()"
+    },
+    {
+      "label": "firstIndexAtOrAfter()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L242",
+      "id": "lib_cornermotion_firstindexatorafter",
+      "community": 2,
+      "norm_label": "firstindexatorafter()"
+    },
+    {
+      "label": "computePathMetrics()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L249",
+      "id": "lib_cornermotion_computepathmetrics",
+      "community": 2,
+      "norm_label": "computepathmetrics()"
+    },
+    {
+      "label": "computeResidualMetrics()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L315",
+      "id": "lib_cornermotion_computeresidualmetrics",
+      "community": 2,
+      "norm_label": "computeresidualmetrics()"
+    },
+    {
+      "label": "finalStraightStartX()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L342",
+      "id": "lib_cornermotion_finalstraightstartx",
+      "community": 2,
+      "norm_label": "finalstraightstartx()"
+    },
+    {
+      "label": "computeCornerQualityMetrics()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L347",
+      "id": "lib_cornermotion_computecornerqualitymetrics",
+      "community": 2,
+      "norm_label": "computecornerqualitymetrics()"
+    },
+    {
+      "label": "resolveAxisShaper()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L456",
+      "id": "lib_cornermotion_resolveaxisshaper",
+      "community": 2,
+      "norm_label": "resolveaxisshaper()"
+    },
+    {
+      "label": "runCornerSimulation()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L469",
+      "id": "lib_cornermotion_runcornersimulation",
+      "community": 2,
+      "norm_label": "runcornersimulation()"
+    },
+    {
+      "label": "cornerSimulator.ts",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerSimulator.ts",
+      "source_location": "L1",
+      "id": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "community": 2,
+      "norm_label": "cornersimulator.ts"
+    },
+    {
+      "label": "getJunctionVelocityLimit()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerSimulator.ts",
+      "source_location": "L49",
+      "id": "lib_cornersimulator_getjunctionvelocitylimit",
+      "community": 2,
+      "norm_label": "getjunctionvelocitylimit()"
+    },
+    {
+      "label": "simulateCornerRinging()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerSimulator.ts",
+      "source_location": "L72",
+      "id": "lib_cornersimulator_simulatecornerringing",
+      "community": 2,
+      "norm_label": "simulatecornerringing()"
     },
     {
       "label": "csvOverlay.ts",
@@ -666,7 +1026,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\csvOverlay.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_csvoverlay_ts",
-      "community": 4,
+      "community": 7,
       "norm_label": "csvoverlay.ts"
     },
     {
@@ -675,7 +1035,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\csvOverlay.ts",
       "source_location": "L11",
       "id": "lib_csvoverlay_splitcsvline",
-      "community": 4,
+      "community": 7,
       "norm_label": "splitcsvline()"
     },
     {
@@ -684,7 +1044,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\csvOverlay.ts",
       "source_location": "L15",
       "id": "lib_csvoverlay_parseklippercsv",
-      "community": 4,
+      "community": 7,
       "norm_label": "parseklippercsv()"
     },
     {
@@ -711,34 +1071,43 @@
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_shaper_worker_ts",
-      "community": 2,
+      "community": 3,
       "norm_label": "shaper.worker.ts"
+    },
+    {
+      "label": "subsampleScoringArrays()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
+      "source_location": "L60",
+      "id": "lib_shaper_worker_subsamplescoringarrays",
+      "community": 3,
+      "norm_label": "subsamplescoringarrays()"
     },
     {
       "label": "predictAxes()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L58",
+      "source_location": "L79",
       "id": "lib_shaper_worker_predictaxes",
-      "community": 2,
+      "community": 3,
       "norm_label": "predictaxes()"
     },
     {
       "label": "computeSimulation()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L102",
+      "source_location": "L123",
       "id": "lib_shaper_worker_computesimulation",
-      "community": 2,
+      "community": 3,
       "norm_label": "computesimulation()"
     },
     {
       "label": "getSimulation()",
       "file_type": "code",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L224",
+      "source_location": "L245",
       "id": "lib_shaper_worker_getsimulation",
-      "community": 2,
+      "community": 3,
       "norm_label": "getsimulation()"
     },
     {
@@ -756,7 +1125,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
       "source_location": "L110",
       "id": "lib_shaperlogic_get_zv_shaper",
-      "community": 0,
+      "community": 2,
       "norm_label": "get_zv_shaper()"
     },
     {
@@ -837,7 +1206,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
       "source_location": "L271",
       "id": "lib_shaperlogic_computestepperspeedtorque",
-      "community": 2,
+      "community": 3,
       "norm_label": "computestepperspeedtorque()"
     },
     {
@@ -846,7 +1215,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\shaperLogic.ts",
       "source_location": "L328",
       "id": "lib_shaperlogic_predict_resonance",
-      "community": 2,
+      "community": 3,
       "norm_label": "predict_resonance()"
     },
     {
@@ -1080,7 +1449,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_src_lib_statesanitizer_ts",
-      "community": 5,
+      "community": 6,
       "norm_label": "statesanitizer.ts"
     },
     {
@@ -1089,7 +1458,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L68",
       "id": "lib_statesanitizer_isrecord",
-      "community": 5,
+      "community": 6,
       "norm_label": "isrecord()"
     },
     {
@@ -1098,7 +1467,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L72",
       "id": "lib_statesanitizer_coercefinitenumber",
-      "community": 5,
+      "community": 6,
       "norm_label": "coercefinitenumber()"
     },
     {
@@ -1107,7 +1476,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L81",
       "id": "lib_statesanitizer_clamp",
-      "community": 5,
+      "community": 6,
       "norm_label": "clamp()"
     },
     {
@@ -1116,7 +1485,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L85",
       "id": "lib_statesanitizer_nearestallowed",
-      "community": 5,
+      "community": 6,
       "norm_label": "nearestallowed()"
     },
     {
@@ -1125,7 +1494,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L92",
       "id": "lib_statesanitizer_allowedstring",
-      "community": 5,
+      "community": 6,
       "norm_label": "allowedstring()"
     },
     {
@@ -1134,7 +1503,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L96",
       "id": "lib_statesanitizer_hasmotoroverride",
-      "community": 5,
+      "community": 6,
       "norm_label": "hasmotoroverride()"
     },
     {
@@ -1143,7 +1512,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L112",
       "id": "lib_statesanitizer_sanitizenumerickey",
-      "community": 5,
+      "community": 6,
       "norm_label": "sanitizenumerickey()"
     },
     {
@@ -1152,7 +1521,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L132",
       "id": "lib_statesanitizer_sanitizeappstate",
-      "community": 5,
+      "community": 6,
       "norm_label": "sanitizeappstate()"
     },
     {
@@ -1161,7 +1530,7 @@
       "source_file": "shaper-sim-react\\src\\lib\\stateSanitizer.ts",
       "source_location": "L153",
       "id": "lib_statesanitizer_sanitizeprofiles",
-      "community": 5,
+      "community": 6,
       "norm_label": "sanitizeprofiles()"
     },
     {
@@ -1170,7 +1539,7 @@
       "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_tests_apphelpers_test_ts",
-      "community": 4,
+      "community": 7,
       "norm_label": "apphelpers.test.ts"
     },
     {
@@ -1179,7 +1548,7 @@
       "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
       "source_location": "L18",
       "id": "tests_apphelpers_test_length",
-      "community": 4,
+      "community": 7,
       "norm_label": "length()"
     },
     {
@@ -1188,8 +1557,35 @@
       "source_file": "shaper-sim-react\\tests\\appHelpers.test.ts",
       "source_location": "L145",
       "id": "tests_apphelpers_test_peakfrequency",
-      "community": 4,
+      "community": 7,
       "norm_label": "peakfrequency()"
+    },
+    {
+      "label": "cornerMotion.test.ts",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L1",
+      "id": "shaper_sim_react_tests_cornermotion_test_ts",
+      "community": 2,
+      "norm_label": "cornermotion.test.ts"
+    },
+    {
+      "label": "run()",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L440",
+      "id": "tests_cornermotion_test_run",
+      "community": 2,
+      "norm_label": "run()"
+    },
+    {
+      "label": "cornerSimulator.test.ts",
+      "file_type": "code",
+      "source_file": "shaper-sim-react\\tests\\cornerSimulator.test.ts",
+      "source_location": "L1",
+      "id": "shaper_sim_react_tests_cornersimulator_test_ts",
+      "community": 2,
+      "norm_label": "cornersimulator.test.ts"
     },
     {
       "label": "shaperLogic.test.ts",
@@ -1197,7 +1593,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L1",
       "id": "shaper_sim_react_tests_shaperlogic_test_ts",
-      "community": 2,
+      "community": 3,
       "norm_label": "shaperlogic.test.ts"
     },
     {
@@ -1206,7 +1602,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L20",
       "id": "tests_shaperlogic_test_assertclose",
-      "community": 2,
+      "community": 3,
       "norm_label": "assertclose()"
     },
     {
@@ -1215,7 +1611,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L27",
       "id": "tests_shaperlogic_test_makefreqs",
-      "community": 2,
+      "community": 3,
       "norm_label": "makefreqs()"
     },
     {
@@ -1224,7 +1620,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L34",
       "id": "tests_shaperlogic_test_lorentzian",
-      "community": 2,
+      "community": 3,
       "norm_label": "lorentzian()"
     },
     {
@@ -1233,7 +1629,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L195",
       "id": "tests_shaperlogic_test_findmaxindex",
-      "community": 2,
+      "community": 3,
       "norm_label": "findmaxindex()"
     },
     {
@@ -1242,7 +1638,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L297",
       "id": "tests_shaperlogic_test_factoratpulley",
-      "community": 2,
+      "community": 3,
       "norm_label": "factoratpulley()"
     },
     {
@@ -1251,7 +1647,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L579",
       "id": "tests_shaperlogic_test_checkpeaknear",
-      "community": 2,
+      "community": 3,
       "norm_label": "checkpeaknear()"
     },
     {
@@ -1260,7 +1656,7 @@
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L618",
       "id": "tests_shaperlogic_test_maxdelta",
-      "community": 2,
+      "community": 3,
       "norm_label": "maxdelta()"
     }
   ],
@@ -1760,8 +2156,32 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\e2e\\smoke.spec.ts",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_e2e_smoke_spec_ts",
+      "_tgt": "e2e_smoke_spec_metricvalue",
+      "source": "shaper_sim_react_e2e_smoke_spec_ts",
+      "target": "e2e_smoke_spec_metricvalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\e2e\\smoke.spec.ts",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_e2e_smoke_spec_ts",
+      "_tgt": "e2e_smoke_spec_expectcanvastomatchcsssize",
+      "source": "shaper_sim_react_e2e_smoke_spec_ts",
+      "target": "e2e_smoke_spec_expectcanvastomatchcsssize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L86",
+      "source_location": "L95",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_emptyscoreset",
@@ -1773,7 +2193,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L96",
+      "source_location": "L116",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_formataccellimit",
@@ -1785,7 +2205,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L100",
+      "source_location": "L120",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_rendershaperdetail",
@@ -1797,7 +2217,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L125",
+      "source_location": "L145",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_peakinfo",
@@ -1809,7 +2229,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L137",
+      "source_location": "L157",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_secondarydeltainfo",
@@ -1821,7 +2241,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L165",
+      "source_location": "L185",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_loadsavedstate",
@@ -1833,7 +2253,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L175",
+      "source_location": "L195",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_loadsavedprofiles",
@@ -1845,7 +2265,19 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L285",
+      "source_location": "L335",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_app_tsx",
+      "_tgt": "src_app_failworker",
+      "source": "shaper_sim_react_src_app_tsx",
+      "target": "src_app_failworker",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\App.tsx",
+      "source_location": "L354",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app_applyshapermessage",
@@ -1857,7 +2289,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\App.tsx",
-      "source_location": "L707",
+      "source_location": "L857",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_app_tsx",
       "_tgt": "src_app",
@@ -2000,6 +2432,174 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_formatmm",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_formatmm",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_formatsettledistance",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_formatsettledistance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_formataccellimit",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_formataccellimit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_activeshapertype",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_activeshapertype",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_activeshaperscore",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_activeshaperscore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_tradeoffverdict",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_tradeoffverdict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L459",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_endpan",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_endpan",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L470",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_handlemousedown",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_handlemousedown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L475",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_handlemousemove",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_handlemousemove",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L480",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_handledoubleclick",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_handledoubleclick",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L485",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_handletouchstart",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_handletouchstart",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L493",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "_tgt": "components_cornerringingsimulator_handletouchmove",
+      "source": "shaper_sim_react_src_components_cornerringingsimulator_tsx",
+      "target": "components_cornerringingsimulator_handletouchmove",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerRingingSimulator.tsx",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_src": "components_cornerringingsimulator_activeshaperscore",
+      "_tgt": "components_cornerringingsimulator_activeshapertype",
+      "source": "components_cornerringingsimulator_activeshapertype",
+      "target": "components_cornerringingsimulator_activeshaperscore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\CornerSimPlaceholder.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_cornersimplaceholder_tsx",
+      "_tgt": "components_cornersimplaceholder_cornersimplaceholder",
+      "source": "shaper_sim_react_src_components_cornersimplaceholder_tsx",
+      "target": "components_cornersimplaceholder_cornersimplaceholder",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\components\\CSVOverlayLoader.tsx",
       "source_location": "L25",
       "weight": 1.0,
@@ -2133,7 +2733,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_components_sidebar_tsx",
       "_tgt": "components_sidebar_rangecontrol",
@@ -2145,7 +2745,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_components_sidebar_tsx",
       "_tgt": "components_sidebar_scalelegend",
@@ -2157,7 +2757,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L71",
+      "source_location": "L79",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_components_sidebar_tsx",
       "_tgt": "components_sidebar_handlechange",
@@ -2169,7 +2769,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L81",
+      "source_location": "L89",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_components_sidebar_tsx",
       "_tgt": "components_sidebar_updatecustommotornumber",
@@ -2180,26 +2780,38 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L86",
+      "source_file": "shaper-sim-react\\src\\components\\SurfaceTexturePreview.tsx",
+      "source_location": "L312",
       "weight": 1.0,
-      "_src": "shaper_sim_react_src_components_sidebar_tsx",
-      "_tgt": "components_sidebar_applymotorpreset",
-      "source": "shaper_sim_react_src_components_sidebar_tsx",
-      "target": "components_sidebar_applymotorpreset",
+      "_src": "shaper_sim_react_src_components_surfacetexturepreview_tsx",
+      "_tgt": "components_surfacetexturepreview_enddrag",
+      "source": "shaper_sim_react_src_components_surfacetexturepreview_tsx",
+      "target": "components_surfacetexturepreview_enddrag",
       "confidence_score": 1.0
     },
     {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "shaper-sim-react\\src\\components\\Sidebar.tsx",
-      "source_location": "L88",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\SurfaceTexturePreview.tsx",
+      "source_location": "L323",
       "weight": 1.0,
-      "_src": "components_sidebar_applymotorpreset",
-      "_tgt": "lib_motorpresets_getmotorpreset",
-      "source": "components_sidebar_applymotorpreset",
-      "target": "lib_motorpresets_getmotorpreset"
+      "_src": "shaper_sim_react_src_components_surfacetexturepreview_tsx",
+      "_tgt": "components_surfacetexturepreview_handlemousemove",
+      "source": "shaper_sim_react_src_components_surfacetexturepreview_tsx",
+      "target": "components_surfacetexturepreview_handlemousemove",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\components\\SurfaceTexturePreview.tsx",
+      "source_location": "L330",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_components_surfacetexturepreview_tsx",
+      "_tgt": "components_surfacetexturepreview_handletouchmove",
+      "source": "shaper_sim_react_src_components_surfacetexturepreview_tsx",
+      "target": "components_surfacetexturepreview_handletouchmove",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -2322,6 +2934,450 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "shaper_sim_react_src_lib_shaperlogic_ts",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "shaper_sim_react_src_lib_shaperlogic_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_getcornerviewbox",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_getcornerviewbox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_iszigzagscenario",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_iszigzagscenario",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_computecornerpathwindow",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_computecornerpathwindow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_buildcornertracepaths",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_buildcornertracepaths",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L171",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_cornertimeatmerge",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_cornertimeatmerge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L179",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_distancetosegment",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_distancetosegment",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L207",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_distancetowaypoints",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_distancetowaypoints",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L233",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_maxshapertime",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_maxshapertime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_firstindexatorafter",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_firstindexatorafter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L249",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_computepathmetrics",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_computepathmetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L315",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_computeresidualmetrics",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_computeresidualmetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L342",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_finalstraightstartx",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_finalstraightstartx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L347",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_computecornerqualitymetrics",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_computecornerqualitymetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L456",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_resolveaxisshaper",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_resolveaxisshaper",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L469",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornermotion_ts",
+      "_tgt": "lib_cornermotion_runcornersimulation",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "lib_cornermotion_runcornersimulation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_tests_cornermotion_test_ts",
+      "_tgt": "shaper_sim_react_src_lib_cornermotion_ts",
+      "source": "shaper_sim_react_src_lib_cornermotion_ts",
+      "target": "shaper_sim_react_tests_cornermotion_test_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_computecornerpathwindow",
+      "_tgt": "lib_cornermotion_iszigzagscenario",
+      "source": "lib_cornermotion_iszigzagscenario",
+      "target": "lib_cornermotion_computecornerpathwindow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L369",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_computecornerqualitymetrics",
+      "_tgt": "lib_cornermotion_computecornerpathwindow",
+      "source": "lib_cornermotion_computecornerpathwindow",
+      "target": "lib_cornermotion_computecornerqualitymetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L453",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_cornertimeatmerge",
+      "_tgt": "tests_cornermotion_test_run",
+      "source": "lib_cornermotion_cornertimeatmerge",
+      "target": "tests_cornermotion_test_run"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L216",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_distancetowaypoints",
+      "_tgt": "lib_cornermotion_distancetosegment",
+      "source": "lib_cornermotion_distancetosegment",
+      "target": "lib_cornermotion_distancetowaypoints",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L274",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_computepathmetrics",
+      "_tgt": "lib_cornermotion_distancetowaypoints",
+      "source": "lib_cornermotion_distancetowaypoints",
+      "target": "lib_cornermotion_computepathmetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L373",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_computecornerqualitymetrics",
+      "_tgt": "lib_cornermotion_maxshapertime",
+      "source": "lib_cornermotion_maxshapertime",
+      "target": "lib_cornermotion_computecornerqualitymetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L376",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_computecornerqualitymetrics",
+      "_tgt": "lib_cornermotion_firstindexatorafter",
+      "source": "lib_cornermotion_firstindexatorafter",
+      "target": "lib_cornermotion_computecornerqualitymetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L370",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_computecornerqualitymetrics",
+      "_tgt": "lib_cornermotion_computepathmetrics",
+      "source": "lib_cornermotion_computepathmetrics",
+      "target": "lib_cornermotion_computecornerqualitymetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L374",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_computecornerqualitymetrics",
+      "_tgt": "lib_cornermotion_computeresidualmetrics",
+      "source": "lib_cornermotion_computeresidualmetrics",
+      "target": "lib_cornermotion_computecornerqualitymetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L393",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_computecornerqualitymetrics",
+      "_tgt": "lib_cornermotion_finalstraightstartx",
+      "source": "lib_cornermotion_finalstraightstartx",
+      "target": "lib_cornermotion_computecornerqualitymetrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L453",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_computecornerqualitymetrics",
+      "_tgt": "tests_cornermotion_test_run",
+      "source": "lib_cornermotion_computecornerqualitymetrics",
+      "target": "tests_cornermotion_test_run"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L527",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_runcornersimulation",
+      "_tgt": "lib_cornermotion_resolveaxisshaper",
+      "source": "lib_cornermotion_resolveaxisshaper",
+      "target": "lib_cornermotion_runcornersimulation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "shaper-sim-react\\src\\lib\\cornerMotion.ts",
+      "source_location": "L525",
+      "weight": 1.0,
+      "_src": "lib_cornermotion_runcornersimulation",
+      "_tgt": "lib_cornersimulator_simulatecornerringing",
+      "source": "lib_cornermotion_runcornersimulation",
+      "target": "lib_cornersimulator_simulatecornerringing"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerSimulator.ts",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "_tgt": "lib_cornersimulator_getjunctionvelocitylimit",
+      "source": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "target": "lib_cornersimulator_getjunctionvelocitylimit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerSimulator.ts",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "_tgt": "lib_cornersimulator_simulatecornerringing",
+      "source": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "target": "lib_cornersimulator_simulatecornerringing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_tests_cornermotion_test_ts",
+      "_tgt": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "source": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "target": "shaper_sim_react_tests_cornermotion_test_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\tests\\cornerSimulator.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_tests_cornersimulator_test_ts",
+      "_tgt": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "source": "shaper_sim_react_src_lib_cornersimulator_ts",
+      "target": "shaper_sim_react_tests_cornersimulator_test_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\cornerSimulator.ts",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_src": "lib_cornersimulator_simulatecornerringing",
+      "_tgt": "lib_cornersimulator_getjunctionvelocitylimit",
+      "source": "lib_cornersimulator_getjunctionvelocitylimit",
+      "target": "lib_cornersimulator_simulatecornerringing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L442",
+      "weight": 1.0,
+      "_src": "lib_cornersimulator_simulatecornerringing",
+      "_tgt": "tests_cornermotion_test_run",
+      "source": "lib_cornersimulator_simulatecornerringing",
+      "target": "tests_cornermotion_test_run"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\csvOverlay.ts",
@@ -2397,7 +3453,19 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L58",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_src_lib_shaper_worker_ts",
+      "_tgt": "lib_shaper_worker_subsamplescoringarrays",
+      "source": "shaper_sim_react_src_lib_shaper_worker_ts",
+      "target": "lib_shaper_worker_subsamplescoringarrays",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
+      "source_location": "L79",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaper_worker_ts",
       "_tgt": "lib_shaper_worker_predictaxes",
@@ -2409,7 +3477,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L102",
+      "source_location": "L123",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaper_worker_ts",
       "_tgt": "lib_shaper_worker_computesimulation",
@@ -2421,7 +3489,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L224",
+      "source_location": "L245",
       "weight": 1.0,
       "_src": "shaper_sim_react_src_lib_shaper_worker_ts",
       "_tgt": "lib_shaper_worker_getsimulation",
@@ -2433,7 +3501,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L106",
+      "source_location": "L127",
       "weight": 1.0,
       "_src": "lib_shaper_worker_computesimulation",
       "_tgt": "lib_shaper_worker_predictaxes",
@@ -2457,7 +3525,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\src\\lib\\shaper.worker.ts",
-      "source_location": "L230",
+      "source_location": "L251",
       "weight": 1.0,
       "_src": "lib_shaper_worker_getsimulation",
       "_tgt": "lib_shaper_worker_computesimulation",
@@ -2912,6 +3980,30 @@
     {
       "relation": "imports_from",
       "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_tests_cornermotion_test_ts",
+      "_tgt": "shaper_sim_react_src_lib_shaperlogic_ts",
+      "source": "shaper_sim_react_src_lib_shaperlogic_ts",
+      "target": "shaper_sim_react_tests_cornermotion_test_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\tests\\cornerSimulator.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_tests_cornersimulator_test_ts",
+      "_tgt": "shaper_sim_react_src_lib_shaperlogic_ts",
+      "source": "shaper_sim_react_src_lib_shaperlogic_ts",
+      "target": "shaper_sim_react_tests_cornersimulator_test_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
       "source_file": "shaper-sim-react\\tests\\shaperLogic.test.ts",
       "source_location": "L3",
       "weight": 1.0,
@@ -2920,6 +4012,18 @@
       "source": "shaper_sim_react_src_lib_shaperlogic_ts",
       "target": "shaper_sim_react_tests_shaperlogic_test_ts",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L441",
+      "weight": 1.0,
+      "_src": "lib_shaperlogic_get_zv_shaper",
+      "_tgt": "tests_cornermotion_test_run",
+      "source": "lib_shaperlogic_get_zv_shaper",
+      "target": "tests_cornermotion_test_run"
     },
     {
       "relation": "calls",
@@ -3495,6 +4599,18 @@
       "_tgt": "tests_apphelpers_test_peakfrequency",
       "source": "shaper_sim_react_tests_apphelpers_test_ts",
       "target": "tests_apphelpers_test_peakfrequency",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shaper-sim-react\\tests\\cornerMotion.test.ts",
+      "source_location": "L469",
+      "weight": 1.0,
+      "_src": "shaper_sim_react_tests_cornermotion_test_ts",
+      "_tgt": "tests_cornermotion_test_run",
+      "source": "shaper_sim_react_tests_cornermotion_test_ts",
+      "target": "tests_cornermotion_test_run",
       "confidence_score": 1.0
     },
     {

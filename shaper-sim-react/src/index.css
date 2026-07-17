@@ -1640,6 +1640,12 @@ input[type="number"]:focus, select:focus {
     border-top-color: #00f0ff;
 }
 
+.corner-toggle-swatch-shaped-cmd {
+    border-top-color: rgba(0, 240, 255, 0.55);
+    border-top-style: dashed;
+    border-top-width: 2px;
+}
+
 .corner-canvas-hud {
     top: 12px;
     right: 12px;
@@ -1648,7 +1654,7 @@ input[type="number"]:focus, select:focus {
     padding: 12px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
-    width: 185px;
+    width: 250px;
     color: #fff;
 }
 
@@ -1660,24 +1666,27 @@ input[type="number"]:focus, select:focus {
     color: #8aa1ff;
 }
 
-.corner-hud-block {
-    margin-bottom: 8px;
-}
-
-.corner-hud-block:last-child {
-    margin-bottom: 0;
-}
-
 .corner-hud-label {
     color: var(--text-secondary);
     font-size: 9px;
     letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
-.corner-hud-metric {
+.corner-hud-row {
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    margin-top: 2px;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.corner-hud-value {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
 }
 
 .corner-hud-detail {
@@ -1685,6 +1694,15 @@ input[type="number"]:focus, select:focus {
     color: rgba(200, 210, 230, 0.65);
     margin: 1px 0 5px;
     line-height: 1.35;
+}
+
+.corner-hud-verdict {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(225, 235, 255, 0.88);
+    font-size: 10px;
+    line-height: 1.35;
+    margin-top: 9px;
+    padding-top: 8px;
 }
 
 .corner-hud-val-unshaped {

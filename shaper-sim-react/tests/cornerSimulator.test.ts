@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { simulateCornerRinging } from '../src/lib/cornerSimulator.ts';
+import { getJunctionVelocityLimit, simulateCornerRinging } from '../src/lib/cornerSimulator.ts';
 import { get_zv_shaper } from '../src/lib/shaperLogic.ts';
 
 describe('simulateCornerRinging', () => {
@@ -37,6 +37,27 @@ describe('simulateCornerRinging', () => {
         assert.equal(result.unshapedY.length, len);
         assert.equal(result.shapedX.length, len);
         assert.equal(result.shapedY.length, len);
+    });
+
+    it('starts a constant-velocity approach without artificial structural lag', () => {
+        const shaper = get_zv_shaper(40.0, 0.1);
+        const result = simulateCornerRinging({
+            ...defaultParams,
+            shaper_x: shaper,
+            shaper_y: shaper,
+            dt: 0.0005,
+        });
+
+        assert.ok(
+            Math.abs(result.unshapedX[0] - result.cmdX[0]) < 1e-9,
+            `unshaped X initial offset ${result.unshapedX[0] - result.cmdX[0]}`
+        );
+        assert.ok(
+            Math.abs(result.shapedX[0] - result.cmdXShaped[0]) < 1e-9,
+            `shaped X initial offset ${result.shapedX[0] - result.cmdXShaped[0]}`
+        );
+        assert.ok(Math.abs(result.unshapedY[0] - result.cmdY[0]) < 1e-9);
+        assert.ok(Math.abs(result.shapedY[0] - result.cmdYShaped[0]) < 1e-9);
     });
 
     it('reduces residual vibrations when input shaping is active', () => {
@@ -106,5 +127,32 @@ describe('simulateCornerRinging', () => {
         assert.ok(peakUnshaped < 2.0, `unshaped peak overshoot out of range: ${peakUnshaped}`);
         assert.ok(peakShaped < peakUnshaped, 'shaped peak should stay below unshaped');
         assert.ok(peakShaped < 0.2, `shaped peak should stay small, got ${peakShaped}`);
+    });
+});
+
+describe('getJunctionVelocityLimit', () => {
+    const scv = 5;
+    const accel = 24000;
+    const diagonal = Math.SQRT1_2;
+
+    it('preserves the Klipper SCV definition at a 90 degree corner', () => {
+        assert.ok(Math.abs(getJunctionVelocityLimit([1, 0], [0, 1], scv, accel) - scv) < 1e-9);
+    });
+
+    it('allows a gentle turn to run faster than a 90 degree corner', () => {
+        const gentle = getJunctionVelocityLimit([1, 0], [diagonal, diagonal], scv, accel);
+        assert.ok(gentle > scv, `gentle junction limit ${gentle}`);
+        assert.ok(gentle > 11.2 && gentle < 11.3, `gentle junction limit ${gentle}`);
+    });
+
+    it('slows a sharp turn below the 90 degree SCV limit', () => {
+        const sharp = getJunctionVelocityLimit([1, 0], [-diagonal, diagonal], scv, accel);
+        assert.ok(sharp < scv, `sharp junction limit ${sharp}`);
+        assert.ok(sharp > 2.5 && sharp < 2.6, `sharp junction limit ${sharp}`);
+    });
+
+    it('handles straight moves and complete reversals explicitly', () => {
+        assert.equal(getJunctionVelocityLimit([1, 0], [1, 0], scv, accel), Infinity);
+        assert.equal(getJunctionVelocityLimit([1, 0], [-1, 0], scv, accel), 0);
     });
 });

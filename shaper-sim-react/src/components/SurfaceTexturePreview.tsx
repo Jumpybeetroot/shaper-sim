@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { SunIcon, PaletteIcon, InfoIcon } from '@phosphor-icons/react';
-import type { CornerSimResult } from '../lib/cornerSimulator';
+import type { CornerSimResult, CornerScenario } from '../lib/cornerSimulator';
 import type { CornerSimStatus } from '../lib/cornerMotion';
 import type { AppState } from '../types';
 import { CornerSimPlaceholder } from './CornerSimPlaceholder';
@@ -20,6 +20,7 @@ interface SurfaceTexturePreviewProps {
   speedSynced: boolean;
   onSpeedChange: (speed: number) => void;
   onAccelChange: (accel: number) => void;
+  scenario: CornerScenario;
 }
 
 interface FilamentPreset {
@@ -54,8 +55,10 @@ export function SurfaceTexturePreview({
   speedSynced,
   onSpeedChange,
   onAccelChange,
+  scenario,
 }: SurfaceTexturePreviewProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const resizeObserverRef = useRef<ResizeObserver | null>(null);
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
   const [lightAngle, setLightAngle] = useState(75);
   const [rippleScale, setRippleScale] = useState(25);
@@ -85,17 +88,26 @@ export function SurfaceTexturePreview({
     }
   }, []);
 
-  useEffect(() => {
-    syncCanvasSize();
-    window.addEventListener('resize', syncCanvasSize);
-    const canvas = canvasRef.current;
-    if (!canvas?.parentElement) return () => window.removeEventListener('resize', syncCanvasSize);
+  const setCanvasRef = useCallback((canvas: HTMLCanvasElement | null) => {
+    resizeObserverRef.current?.disconnect();
+    resizeObserverRef.current = null;
+    canvasRef.current = canvas;
+    if (!canvas) return;
 
-    const observer = new ResizeObserver(() => syncCanvasSize());
-    observer.observe(canvas.parentElement);
+    syncCanvasSize();
+    if (canvas.parentElement) {
+      const observer = new ResizeObserver(syncCanvasSize);
+      observer.observe(canvas.parentElement);
+      resizeObserverRef.current = observer;
+    }
+  }, [syncCanvasSize]);
+
+  useEffect(() => {
+    window.addEventListener('resize', syncCanvasSize);
     return () => {
       window.removeEventListener('resize', syncCanvasSize);
-      observer.disconnect();
+      resizeObserverRef.current?.disconnect();
+      resizeObserverRef.current = null;
     };
   }, [syncCanvasSize]);
 
@@ -140,9 +152,11 @@ export function SurfaceTexturePreview({
     const wallLengthMm = 20.0;
     const cmdY = simResult.cmdY;
     const unshapedX = simResult.unshapedX;
+    const unshapedY = simResult.unshapedY;
     const cmdX = simResult.cmdX;
     const cmdYShaped = simResult.cmdYShaped;
     const shapedX = simResult.shapedX;
+    const shapedY = simResult.shapedY;
     const cmdXShaped = simResult.cmdXShaped;
 
     const theta = (lightAngle * Math.PI) / 180;
@@ -155,27 +169,44 @@ export function SurfaceTexturePreview({
       vfaWavelengthMotor = (2.0 * state.pulleyTeeth) / state.motorRotorTeeth;
     }
 
-    const getSurfaceDeviation = (y: number, isShaped: boolean): number => {
-      const ringingDev = isShaped
-        ? (getRingingDeviation(cmdYShaped, shapedX, y) - getRingingDeviation(cmdYShaped, cmdXShaped, y)) * rippleScale
-        : (getRingingDeviation(cmdY, unshapedX, y) - getRingingDeviation(cmdY, cmdX, y)) * rippleScale;
+    const zigzagPath = scenario === 'moderate_zigzag' || scenario === 'zigzag';
+    const finalLegAlongX = scenario === 'y_to_x' || zigzagPath;
+    const finalLegStart = simResult.waypoints[simResult.waypoints.length - 2];
+    const finalLegStartX = finalLegStart ? finalLegStart[0] : 0;
+
+    const getSurfaceDeviation = (dist: number, isShaped: boolean): number => {
+      let ringingDev: number;
+      if (zigzagPath) {
+        const queryDist = finalLegStartX + dist;
+        ringingDev = isShaped
+          ? (getRingingDeviation(cmdXShaped, shapedY, queryDist) - getRingingDeviation(cmdXShaped, cmdYShaped, queryDist)) * rippleScale
+          : (getRingingDeviation(cmdX, unshapedY, queryDist) - getRingingDeviation(cmdX, cmdY, queryDist)) * rippleScale;
+      } else if (finalLegAlongX) {
+        ringingDev = isShaped
+          ? (getRingingDeviation(cmdXShaped, shapedY, dist) - getRingingDeviation(cmdXShaped, cmdYShaped, dist)) * rippleScale
+          : (getRingingDeviation(cmdX, unshapedY, dist) - getRingingDeviation(cmdX, cmdY, dist)) * rippleScale;
+      } else {
+        ringingDev = isShaped
+          ? (getRingingDeviation(cmdYShaped, shapedX, dist) - getRingingDeviation(cmdYShaped, cmdXShaped, dist)) * rippleScale
+          : (getRingingDeviation(cmdY, unshapedX, dist) - getRingingDeviation(cmdY, cmdX, dist)) * rippleScale;
+      }
 
       let vfaDev = 0;
       if (hasVfa) {
-        vfaDev += 0.003 * Math.sin((2 * Math.PI * y) / 2.0);
-        vfaDev += 0.005 * Math.sin((2 * Math.PI * y) / vfaWavelengthMotor);
+        vfaDev += 0.003 * Math.sin((2 * Math.PI * dist) / 2.0);
+        vfaDev += 0.005 * Math.sin((2 * Math.PI * dist) / vfaWavelengthMotor);
       }
       return ringingDev + vfaDev;
     };
 
     const getIntensity = (px: number, isShaped: boolean): number => {
       const stepMm = wallLengthMm / width;
-      const yCurrent = px * stepMm;
-      const yPrev = Math.max(0, yCurrent - 0.05);
-      const yNext = Math.min(wallLengthMm, yCurrent + 0.05);
-      const devPrev = getSurfaceDeviation(yPrev, isShaped);
-      const devNext = getSurfaceDeviation(yNext, isShaped);
-      const slope = (devNext - devPrev) / (yNext - yPrev);
+      const distCurrent = px * stepMm;
+      const distPrev = Math.max(0, distCurrent - 0.05);
+      const distNext = Math.min(wallLengthMm, distCurrent + 0.05);
+      const devPrev = getSurfaceDeviation(distPrev, isShaped);
+      const devNext = getSurfaceDeviation(distNext, isShaped);
+      const slope = (devNext - devPrev) / (distNext - distPrev);
       const dot = (sinTheta - slope * cosTheta) / Math.sqrt(1 + slope * slope);
       return 0.25 + 0.75 * Math.max(0, dot);
     };
@@ -267,6 +298,7 @@ export function SurfaceTexturePreview({
     state.pulleyTeeth,
     state.motorRotorTeeth,
     getRingingDeviation,
+    scenario,
   ]);
 
   useEffect(() => {
@@ -317,7 +349,7 @@ export function SurfaceTexturePreview({
           <CornerSimPlaceholder status={simStatus} message={statusMessage} minHeight={180} />
         ) : (
           <canvas
-            ref={canvasRef}
+            ref={setCanvasRef}
             role="img"
             aria-label="Surface texture preview with draggable before and after divider"
             onMouseDown={() => setIsDragging(true)}

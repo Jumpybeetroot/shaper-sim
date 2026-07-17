@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-05-20
+Last updated: 2026-07-17
 
 ## Completed
 
@@ -34,6 +34,18 @@ Last updated: 2026-05-20
 - [x] Added bundled real-resonance CSV parser regression coverage (`resonances_x.csv` peak 48.5 Hz, `resonances_y.csv` peak 38.2 Hz)
 - [x] Replaced stale app-local Vite template README with project-specific commands and context links
 - [x] Removed dead `_bisect` NaN guard and lint-only `any` usage in the extracted CSV overlay component
+- [x] Reset the 2D corner simulator display to practical overlays and HUD metrics: planner path, nozzle traces, optional shaped command path overlay, residual ringing, corner path error, shaper smoothing/accel limit, settle distance, and a short tradeoff verdict
+- [x] Corner simulator now builds visualized shapers from the fitted `ShaperScore.freq` for the selected/recommended shaper type, falling back to predicted resonance only when no fitted score is available
+- [x] Corrected corner HUD metric semantics so shaper time delay and travel-axis acceleration lag are not reported as printed corner error/ringing; residual ringing is now wall-normal X ripple after the shaped X command has settled, and corner path error is geometric distance to the ideal L path
+- [x] Split 2D corner metrics into geometric printed-path error, cross-track response, along-track lag, same-time following error, shaper path smoothing, and residual ringing; warnings use geometric path error rather than timing lag
+- [x] Added a moderate zig-zag / feature-path scenario between the normal 90° corner and the existing worst-case tiny-feature zig-zag stress path
+- [x] Corrected multi-segment junction half-angle math to match Klipper's negated direction-dot convention; direct tests cover straight, gentle, 90°, sharp, and reversal junctions
+- [x] Added low/default/high speed and acceleration coverage for corner metrics across normal, moderate zig-zag, and stress zig-zag scenarios
+- [x] Fixed conditional surface-canvas initialization so its backing bitmap matches CSS size immediately and after resize
+- [x] Lazy-loaded the corner and surface visualization components, reducing the main production chunk from 508.84 kB to 476.90 kB
+- [x] Removed temporary `scratch/debug_distance.ts` and `shaper-sim-react/test_ringing.ts` probes after promoting the useful cases into regression tests
+- [x] Replaced absolute-velocity corner damping with a base-excited relative-damping plant, eliminating the artificial `2ζv/ω` constant-speed offset
+- [x] Added corner-physics invariants for zero constant-speed offset, axis symmetry, acceleration/frequency scaling, and timestep convergence
 
 ## Remaining
 
@@ -43,6 +55,8 @@ Last updated: 2026-05-20
 ## Known Issues
 
 - Secondary resonance peaks (twist, sway, hose, racking) still use old `width / Q` convention; primary peak uses HWHM `w = center_freq * damping_ratio`. Porting HWHM fix requires re-tuning empirical constants. See `VALIDATION_PLAN.md`.
+- 2026-05-21 surface preview review found VFA texture amplitude is a fixed visual overlay when Speed Simulation is enabled; it does not yet reuse the speed-ramped motor forcing model from `generate_psd_curve()`.
+- 2026-05-21 surface preview review found the 20 mm wall preview clamps to the last simulated sample at low speeds because the corner simulation only runs a fixed 0.15 s settle tail.
 
 ## Last Verified
 
@@ -57,9 +71,20 @@ Last updated: 2026-05-20
 - `npm run lint` — passes after maintenance hardening
 - `python -m graphify update .` — rebuilt graph (140 nodes, 193 edges, 16 communities)
 - 2026-05-20 review pass: fixed lint failure in `CSVOverlayLoader.tsx`, removed stale `ChartDisplay.tsx` hook dependency, added bundled CSV peak regression, and reran lint/test/e2e/build successfully
+- 2026-05-21 corner/texture review: `npm test`, `npm run lint`, `npm run build`, and escalated `npm run test:e2e` pass.
+- 2026-05-21 UI cleanup: removed the filled settle-marker dots from `shaper-sim-react/src/components/CornerRingingSimulator.tsx`; `git diff --check`, `npm run lint`, and `npm run build` pass.
+- 2026-05-21 corner HUD reset and fitted shaper-frequency fix: `git diff --check`, `npm test` (59 tests), `npm run lint`, `npm run build`, and escalated `npm run test:e2e` (8 tests) pass.
+- 2026-05-21 corner metric semantics fix: `git diff --check`, `npm test` (60 tests), `npm run lint`, `npm run build`, and escalated `npm run test:e2e` (8 tests) pass.
+- 2026-05-22 zig-zag corner metric split: `git diff --check`, `npm test` (64 tests), `npm run lint`, and `npm run build` pass.
+- 2026-05-22 moderate zig-zag scenario: `git diff --check`, `npm test` (66 tests), `npm run lint`, and `npm run build` pass.
+- 2026-07-17 junction/canvas hardening: `npm test` (71 tests), `npm run lint`, `npm run build`, and `npm run test:e2e` (9 tests) pass. Live browser inspection confirmed a 903×180 surface bitmap at a 903×180 CSS size, scenario switching works, and the console has no errors.
+- 2026-07-17 Graphify refresh: `python -m graphify update .` rebuilt `graph.json`, `graph.html`, and `GRAPH_REPORT.md` with 183 nodes, 248 edges, and 20 communities.
+- 2026-07-17 corner response correction: `npm test` (75 tests), `npm run lint`, `npm run build`, and `npm run test:e2e` (9 tests) pass. Default HUD semantics now distinguish geometric printed-path error from lateral response and along-track timing lag.
+- 2026-07-17 Graphify refresh after the corner-model update: 184 nodes, 253 edges, and 20 communities.
 
 ## Verification Limits
 
 - No visual regression testing
 - Speed simulation not verified against physical measurements
 - Secondary peak widths not validated against reference data
+- Absolute corner displacement uses unity modal participation and is not calibrated against printer-specific motion or dimensional measurements

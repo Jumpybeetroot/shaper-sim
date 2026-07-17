@@ -13,6 +13,7 @@
 3. Compare simulated PSD curves against real ADXL345 calibration data
 4. Evaluate mechanical modifications (AWD conversion, toolhead upgrades, belt changes) virtually
 5. Understand speed-dependent resonance shifts for high-speed printing
+6. Compare ringing, input-shaper smoothing, and predicted geometric path deviation on representative corner and feature paths
 
 ## Key Workflows
 
@@ -22,6 +23,7 @@
 4. **Shaper selection:** Review recommended shapers with max acceleration values per axis
 5. **Nozzle diagnostics:** Run nozzle-based what-if analysis for print-quality risk assessment
 6. **Speed simulation:** Toggle speed effects to see torque drop-off and belt meshing peaks
+7. **Corner/feature simulation:** Compare planner, shaped-command, and nozzle traces while separating printed-path error from lateral response and along-track lag
 
 ## UX Expectations
 
@@ -30,6 +32,7 @@
 - Toggleable shaper legend items for focused comparison
 - Step response view showing how shapers flatten ringing
 - Responsive layout for different screen sizes
+- Metric labels distinguish geometric print deviation, lateral response, timing lag, smoothing, and residual ringing
 
 ## Operator Workflow
 

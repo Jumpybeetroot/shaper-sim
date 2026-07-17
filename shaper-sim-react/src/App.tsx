@@ -1,12 +1,11 @@
-import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { lazy, Suspense, useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { ChartDisplay } from './components/ChartDisplay';
 import { DraggableOverlay } from './components/DraggableOverlay';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { CSVOverlayLoader } from './components/CSVOverlayLoader';
-import { CornerRingingSimulator } from './components/CornerRingingSimulator';
-import { SurfaceTexturePreview } from './components/SurfaceTexturePreview';
 import { CORNER_MOTION_DEFAULTS, runCornerSimulation } from './lib/cornerMotion';
+import type { CornerScenario } from './lib/cornerSimulator';
 import { defaultState } from './types';
 import type { AppState } from './types';
 import type { CsvOverlay } from './lib/csvOverlay';
@@ -15,6 +14,13 @@ import { getMotorPreset } from './lib/motorPresets';
 import { sanitizeAppState, sanitizeProfiles } from './lib/stateSanitizer';
 import { safeStorageGet, safeStorageSet } from './lib/browserStorage';
 import { Info, WarningCircle, Camera, XCircle } from '@phosphor-icons/react';
+
+const CornerRingingSimulator = lazy(() =>
+  import('./components/CornerRingingSimulator').then((module) => ({ default: module.CornerRingingSimulator }))
+);
+const SurfaceTexturePreview = lazy(() =>
+  import('./components/SurfaceTexturePreview').then((module) => ({ default: module.SurfaceTexturePreview }))
+);
 
 type GraphMode = 'psd' | 'step';
 type ViewAxis = 'x' | 'y';
@@ -208,6 +214,7 @@ function App() {
   const [workerGeneration, setWorkerGeneration] = useState(0);
   const [cornerSpeed, setCornerSpeed] = useState<number>(CORNER_MOTION_DEFAULTS.speed);
   const [cornerAccel, setCornerAccel] = useState<number>(CORNER_MOTION_DEFAULTS.accel);
+  const [cornerScenario, setCornerScenario] = useState<CornerScenario>('x_to_y');
 
   const [snapshotData, setSnapshotData] = useState<{psdX: Float64Array, psdY: Float64Array, freqs: Float64Array} | null>(null);
   const [csvOverlays, setCsvOverlays] = useState<CsvOverlay[]>([]);
@@ -522,6 +529,7 @@ function App() {
         activeScoreY,
         workerReady: workerResult !== null && !simulationError,
         simulationError,
+        scenario: cornerScenario,
       }),
     [
       cornerPredX,
@@ -535,6 +543,7 @@ function App() {
       activeScoreY,
       workerResult,
       simulationError,
+      cornerScenario,
     ]
   );
 
@@ -786,40 +795,47 @@ function App() {
           </DraggableOverlay>
         </ChartDisplay>
 
-        <CornerRingingSimulator
-          predX={cornerSimulation.effectivePredX}
-          predY={cornerSimulation.effectivePredY}
-          dampingRatio={state.dampingRatio}
-          scv={state.scv}
-          selectedShaper={selectedShaper}
-          activeScoreX={activeScoreX}
-          activeScoreY={activeScoreY}
-          simResult={cornerSimulation.simResult}
-          simStatus={cornerSimulation.status}
-          statusMessage={cornerSimulation.statusMessage}
-          speed={cornerMotionSpeed}
-          accel={cornerMotionAccel}
-          speedSynced={state.enableDynamicSpeed}
-          onSpeedChange={setCornerSpeed}
-          onAccelChange={setCornerAccel}
-        />
+        <Suspense fallback={<div className="card simulator-loading-card">Loading motion visualizations…</div>}>
+          <CornerRingingSimulator
+            predX={cornerSimulation.effectivePredX}
+            predY={cornerSimulation.effectivePredY}
+            dampingRatio={state.dampingRatio}
+            scv={state.scv}
+            selectedShaper={selectedShaper}
+            activeScoreX={activeScoreX}
+            activeScoreY={activeScoreY}
+            shaperX={cornerSimulation.shaperX}
+            shaperY={cornerSimulation.shaperY}
+            simResult={cornerSimulation.simResult}
+            simStatus={cornerSimulation.status}
+            statusMessage={cornerSimulation.statusMessage}
+            speed={cornerMotionSpeed}
+            accel={cornerMotionAccel}
+            speedSynced={state.enableDynamicSpeed}
+            onSpeedChange={setCornerSpeed}
+            onAccelChange={setCornerAccel}
+            scenario={cornerScenario}
+            onScenarioChange={setCornerScenario}
+          />
 
-        <SurfaceTexturePreview
-          state={state}
-          predX={cornerSimulation.effectivePredX}
-          predY={cornerSimulation.effectivePredY}
-          selectedShaper={selectedShaper}
-          activeScoreX={activeScoreX}
-          activeScoreY={activeScoreY}
-          simResult={cornerSimulation.simResult}
-          simStatus={cornerSimulation.status}
-          statusMessage={cornerSimulation.statusMessage}
-          speed={cornerMotionSpeed}
-          accel={cornerMotionAccel}
-          speedSynced={state.enableDynamicSpeed}
-          onSpeedChange={setCornerSpeed}
-          onAccelChange={setCornerAccel}
-        />
+          <SurfaceTexturePreview
+            state={state}
+            predX={cornerSimulation.effectivePredX}
+            predY={cornerSimulation.effectivePredY}
+            selectedShaper={selectedShaper}
+            activeScoreX={activeScoreX}
+            activeScoreY={activeScoreY}
+            simResult={cornerSimulation.simResult}
+            simStatus={cornerSimulation.status}
+            statusMessage={cornerSimulation.statusMessage}
+            speed={cornerMotionSpeed}
+            accel={cornerMotionAccel}
+            speedSynced={state.enableDynamicSpeed}
+            onSpeedChange={setCornerSpeed}
+            onAccelChange={setCornerAccel}
+            scenario={cornerScenario}
+          />
+        </Suspense>
 
         <div className="bottom-panels">
           <div className="panel">

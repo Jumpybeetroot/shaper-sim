@@ -102,6 +102,10 @@ Toolhead offset PSD uses two effects:
 
 `best_res` and `best_shaper_obj` are typed `| null` but TypeScript cannot see through the closure that the sweep loop always populates them. They are accessed with `!` assertions after the loops. This is intentional — do not "fix" it by making the variables optional throughout.
 
+### H. Corner Plant Uses Relative Damping
+
+The 2D corner plant is base-excited: `x'' = -2ζω(x' - r') - ω²(x - r)`. Keep damping relative to command velocity. Absolute-velocity damping creates a false constant-speed lag of `2ζv/ω` and inflates same-time tracking error. The user-facing print warning must use geometric `cornerPathError`, not along-track timing lag or the full same-time following vector.
+
 ## 5. Modifying the UI
 
 - All slider/select handlers call `updateState(key, value)` which is typed `(key: keyof AppState, value: number | boolean | string) => void`

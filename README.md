@@ -23,6 +23,8 @@ Unlike calculators that use simple empirical ratios, this simulator mathematical
 - **Snapshot (ghost graphs)** — lock a baseline curve, then watch the live curve shift as you change parameters
 - **CSV import** — load Klipper-generated `calibration_data_*.csv` files and overlay the real ADXL data on the simulated PSD (normalized to the simulated peak for shape comparison)
 - **Speed simulation** — visualizes operating-speed resonance shifts from voltage-limited stepper torque drop-off plus GT2 belt tooth meshing at `f = v / 2` Hz, while keeping Klipper-compatible shaper recommendations based on standstill structural PSD.
+- **2D corner ringing and smoothing simulation** — compares the raw planner path, shaped command, and nozzle response for 90° and zig-zag paths. The base-excited structural model reports geometric printed-path error separately from cross-track response, along-track timing lag, shaper smoothing, and residual ringing.
+- **Printed surface texture preview** — visualizes the wall texture implied by the selected corner response and operating conditions.
 
 ## Running locally
 
@@ -47,7 +49,7 @@ Output goes to `shaper-sim-react/dist/`. Deployment to GitHub Pages is automatic
 
 The shaper scoring, PSD generation, and step response math are a TypeScript port of Klipper's `shaper_calibrate.py`. Predictive frequency uses $f = \frac{1}{2\pi}\sqrt{K_{total}/M_{total}}$ with belt tension $T = 4\rho L^2 f^2$, magnetic spring stiffness, and frame stiffness in series. See [PHYSICS_REFERENCE.md](PHYSICS_REFERENCE.md) for full derivations.
 
-*Always use a physical ADXL345 for final tuning. Simulated results depend on the accuracy of your input parameters.*
+*Always use a physical ADXL345 for final tuning. Simulated results depend on the accuracy of your input parameters. Absolute corner displacement assumes unity modal participation and should be treated comparatively until calibrated against measurements from the actual printer.*
 
 ## License
 

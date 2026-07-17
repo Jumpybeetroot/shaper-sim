@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { MagnifyingGlassPlusIcon, InfoIcon } from '@phosphor-icons/react';
-import type { CornerSimResult } from '../lib/cornerSimulator';
+import type { CornerSimResult, CornerScenario } from '../lib/cornerSimulator';
+import type { Shaper, ShaperScore } from '../lib/shaperLogic';
+import { get_shaper_smoothing } from '../lib/shaperLogic';
 import {
-  CORNER_VIEW_BOX,
+  getCornerViewBox,
   buildCornerTracePaths,
+  computeCornerQualityMetrics,
   computeCornerPathWindow,
   cornerTimeAtMerge,
   type CornerSimStatus,
 } from '../lib/cornerMotion';
 import { CornerSimPlaceholder } from './CornerSimPlaceholder';
+
+type ShaperScoreSet = { best_shaper: string; results: Record<string, ShaperScore> };
 
 interface CornerRingingSimulatorProps {
   predX: number;
@@ -16,8 +21,10 @@ interface CornerRingingSimulatorProps {
   dampingRatio: number;
   scv: number;
   selectedShaper: string;
-  activeScoreX: { best_shaper: string };
-  activeScoreY: { best_shaper: string };
+  activeScoreX: ShaperScoreSet;
+  activeScoreY: ShaperScoreSet;
+  shaperX: Shaper | null;
+  shaperY: Shaper | null;
   simResult: CornerSimResult | null;
   simStatus: CornerSimStatus;
   statusMessage: string;
@@ -26,13 +33,63 @@ interface CornerRingingSimulatorProps {
   speedSynced: boolean;
   onSpeedChange: (speed: number) => void;
   onAccelChange: (accel: number) => void;
+  scenario: CornerScenario;
+  onScenarioChange: (scenario: CornerScenario) => void;
 }
 
-function getErrorColor(dev: number): string {
-  if (dev < 0.01) return '#00f0ff';
-  if (dev < 0.03) return '#a0ff33';
-  if (dev < 0.08) return '#ffcc00';
-  return '#ff3366';
+function formatMm(value: number): string {
+  return `${value.toFixed(3)} mm`;
+}
+
+function formatSettleDistance(value: number): string {
+  if (value <= 0) return '0.00 mm';
+  if (value >= 5.8) return '> 6.00 mm';
+  return `${value.toFixed(2)} mm`;
+}
+
+function formatAccelLimit(value: number): string {
+  return `${Math.round(value / 100) * 100} mm/s²`;
+}
+
+function activeShaperType(selectedShaper: string, scoreSet: ShaperScoreSet): string {
+  return selectedShaper === 'recommended' ? scoreSet.best_shaper : selectedShaper;
+}
+
+function activeShaperScore(selectedShaper: string, scoreSet: ShaperScoreSet): ShaperScore | null {
+  const type = activeShaperType(selectedShaper, scoreSet);
+  return type && type !== 'none' ? scoreSet.results[type] ?? null : null;
+}
+
+function tradeoffVerdict(
+  selectedShaper: string,
+  residual: number,
+  smoothing: number | null,
+  shaperPathSmoothing: number,
+  printedPathError: number,
+  scenario: CornerScenario
+): string {
+  if (selectedShaper === 'none') {
+    return 'No shaper: fastest command path, highest ghosting risk.';
+  }
+  if (residual > 0.075) {
+    return 'High residual ringing: reduce speed/accel or revisit the shaper choice.';
+  }
+  if (printedPathError > 0.15) {
+    return 'High predicted printed-path deviation: reduce speed/accel for this path.';
+  }
+  if (scenario === 'zigzag' && shaperPathSmoothing > 0.12) {
+    return 'Low ringing, but the shaper is rounding this tight S path.';
+  }
+  if (scenario === 'moderate_zigzag' && shaperPathSmoothing > 0.12) {
+    return 'Low ringing, with visible smoothing on this feature path.';
+  }
+  if (smoothing !== null && smoothing > 0.12) {
+    return 'Smoothing-heavy tradeoff: ringing is controlled, but corners may soften.';
+  }
+  if (residual <= 0.015) {
+    return 'Good shaper tradeoff: low ringing with controlled smoothing.';
+  }
+  return 'Balanced tradeoff: some residual texture remains, but the path is controlled.';
 }
 
 export function CornerRingingSimulator({
@@ -42,6 +99,8 @@ export function CornerRingingSimulator({
   selectedShaper,
   activeScoreX,
   activeScoreY,
+  shaperX,
+  shaperY,
   simResult,
   simStatus,
   statusMessage,
@@ -50,6 +109,8 @@ export function CornerRingingSimulator({
   speedSynced,
   onSpeedChange,
   onAccelChange,
+  scenario,
+  onScenarioChange,
 }: CornerRingingSimulatorProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const staticLayerRef = useRef<HTMLCanvasElement | null>(null);
@@ -57,7 +118,7 @@ export function CornerRingingSimulator({
 
   const [showUnshaped, setShowUnshaped] = useState(true);
   const [showShaped, setShowShaped] = useState(true);
-  const [colorByError, setColorByError] = useState(false);
+  const [showShapedCommand, setShowShapedCommand] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
@@ -70,8 +131,8 @@ export function CornerRingingSimulator({
 
   const pathWindow = useMemo(() => {
     if (!simResult) return null;
-    return computeCornerPathWindow(simResult, cornerMergeTime);
-  }, [simResult, cornerMergeTime]);
+    return computeCornerPathWindow(simResult, cornerMergeTime, scenario);
+  }, [simResult, cornerMergeTime, scenario]);
 
   const tracePaths = useMemo(
     () => (simResult ? buildCornerTracePaths(simResult) : null),
@@ -80,110 +141,64 @@ export function CornerRingingSimulator({
 
   const metrics = useMemo(() => {
     if (!simResult) return null;
-    const len = simResult.times.length;
-    const threshold = 0.01;
+    return computeCornerQualityMetrics(simResult, cornerMergeTime, shaperX, shaperY, scenario);
+  }, [simResult, cornerMergeTime, shaperX, shaperY, scenario]);
 
-    let cornerIdx = 0;
-    for (let i = 0; i < len; i++) {
-      if (simResult.times[i] >= cornerMergeTime) {
-        cornerIdx = i;
-        break;
+  const canvasCleanupRef = useRef<(() => void) | null>(null);
+
+  const setCanvasRef = useCallback((canvas: HTMLCanvasElement | null) => {
+    if (canvasCleanupRef.current) {
+      canvasCleanupRef.current();
+      canvasCleanupRef.current = null;
+    }
+
+    canvasRef.current = canvas;
+
+    if (canvas) {
+      // 1. Non-passive wheel event listener for zooming
+      const handleWheelRaw = (e: WheelEvent) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.15 : 0.85;
+        setZoom((z) => Math.max(0.001, Math.min(500, z * factor)));
+      };
+      canvas.addEventListener('wheel', handleWheelRaw, { passive: false });
+
+      // 2. Initial size synchronization
+      const syncSize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(1, Math.floor(rect.width * dpr));
+        const h = Math.max(1, Math.floor(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          setCanvasSize({ width: w, height: h });
+        }
+      };
+
+      syncSize();
+
+      // 3. Resize event and ResizeObserver
+      window.addEventListener('resize', syncSize);
+      let observer: ResizeObserver | null = null;
+      if (canvas.parentElement) {
+        observer = new ResizeObserver(() => syncSize());
+        observer.observe(canvas.parentElement);
       }
-    }
 
-    let peakUnshapedDev = 0;
-    let peakUnshapedAbsX = 0;
-    let peakUnshapedAbsY = 0;
-    let peakShapedDev = 0;
-    let peakShapedAbsX = 0;
-    let peakShapedAbsY = 0;
-
-    for (let i = cornerIdx; i < len; i++) {
-      const dx_u = simResult.unshapedX[i] - simResult.cmdX[i];
-      const dy_u = simResult.unshapedY[i] - simResult.cmdY[i];
-      peakUnshapedAbsX = Math.max(peakUnshapedAbsX, Math.abs(dx_u));
-      peakUnshapedAbsY = Math.max(peakUnshapedAbsY, Math.abs(dy_u));
-      const d_u = Math.sqrt(dx_u * dx_u + dy_u * dy_u);
-      if (d_u > peakUnshapedDev) peakUnshapedDev = d_u;
-
-      const dx_s = simResult.shapedX[i] - simResult.cmdXShaped[i];
-      const dy_s = simResult.shapedY[i] - simResult.cmdYShaped[i];
-      peakShapedAbsX = Math.max(peakShapedAbsX, Math.abs(dx_s));
-      peakShapedAbsY = Math.max(peakShapedAbsY, Math.abs(dy_s));
-      const d_s = Math.sqrt(dx_s * dx_s + dy_s * dy_s);
-      if (d_s > peakShapedDev) peakShapedDev = d_s;
-    }
-
-    let minShapedCornerDist = Infinity;
-    for (let i = cornerIdx; i < len; i++) {
-      const dist = Math.sqrt(simResult.shapedX[i] * simResult.shapedX[i] + simResult.shapedY[i] * simResult.shapedY[i]);
-      if (dist < minShapedCornerDist) minShapedCornerDist = dist;
-    }
-
-    let lastUnshapedUnsettledIdx = -1;
-    for (let i = cornerIdx; i < len; i++) {
-      if (Math.abs(simResult.unshapedX[i] - simResult.cmdX[i]) > threshold) {
-        lastUnshapedUnsettledIdx = i;
-      }
-    }
-    const unshapedSettleDist = lastUnshapedUnsettledIdx === -1 ? 0 : simResult.cmdY[lastUnshapedUnsettledIdx];
-
-    let lastShapedUnsettledIdx = -1;
-    for (let i = cornerIdx; i < len; i++) {
-      if (Math.abs(simResult.shapedX[i] - simResult.cmdXShaped[i]) > threshold) {
-        lastShapedUnsettledIdx = i;
-      }
-    }
-    const shapedSettleDist = lastShapedUnsettledIdx === -1 ? 0 : simResult.cmdY[lastShapedUnsettledIdx];
-
-    return {
-      peakUnshapedDev,
-      peakUnshapedAbsX,
-      peakUnshapedAbsY,
-      peakShapedDev,
-      peakShapedAbsX,
-      peakShapedAbsY,
-      cornerCuttingRad: minShapedCornerDist,
-      unshapedSettleDist,
-      shapedSettleDist,
-    };
-  }, [simResult, cornerMergeTime]);
-
-  const syncCanvasSize = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    const w = Math.max(1, Math.floor(rect.width * dpr));
-    const h = Math.max(1, Math.floor(rect.height * dpr));
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-      setCanvasSize({ width: w, height: h });
+      canvasCleanupRef.current = () => {
+        canvas.removeEventListener('wheel', handleWheelRaw);
+        window.removeEventListener('resize', syncSize);
+        if (observer) {
+          observer.disconnect();
+        }
+      };
     }
   }, []);
 
-  useEffect(() => {
-    if (simStatus !== 'ready') return;
-
-    syncCanvasSize();
-    window.addEventListener('resize', syncCanvasSize);
-    const canvas = canvasRef.current;
-    if (!canvas?.parentElement) {
-      return () => window.removeEventListener('resize', syncCanvasSize);
-    }
-
-    const observer = new ResizeObserver(() => syncCanvasSize());
-    observer.observe(canvas.parentElement);
-    return () => {
-      window.removeEventListener('resize', syncCanvasSize);
-      observer.disconnect();
-    };
-  }, [syncCanvasSize, simStatus]);
-
   const buildProjectors = useCallback(
     (width: number, height: number) => {
-      const { minX, maxX, minY, maxY } = CORNER_VIEW_BOX;
+      const { minX, maxX, minY, maxY } = getCornerViewBox(scenario);
       const bWidth = maxX - minX || 1;
       const bHeight = maxY - minY || 1;
       const margin = 0.12;
@@ -198,7 +213,7 @@ export function CornerRingingSimulator({
         effectiveScale: scale * zoom,
       };
     },
-    [panOffset, zoom]
+    [panOffset, zoom, scenario]
   );
 
   const renderStaticLayer = useCallback(() => {
@@ -231,17 +246,56 @@ export function CornerRingingSimulator({
     ctx.fillStyle = '#0f111a';
     ctx.fillRect(0, 0, width, height);
 
-    const gridSpacing = 2.0;
+    // Calculate visible coordinate limits
+    const { minX: baseMinX, maxX: baseMaxX, minY: baseMinY, maxY: baseMaxY } = getCornerViewBox(scenario);
+    const centerX = (baseMinX + baseMaxX) / 2;
+    const centerY = (baseMinY + baseMaxY) / 2;
+
+    const xMinVisible = centerX - (width / 2 + panOffset.x) / effectiveScale;
+    const xMaxVisible = centerX + (width / 2 - panOffset.x) / effectiveScale;
+    const yMinVisible = centerY - (height / 2 - panOffset.y) / effectiveScale;
+    const yMaxVisible = centerY + (height / 2 + panOffset.y) / effectiveScale;
+
+    // Dynamically choose grid spacing (in mm) based on effectiveScale (pixels per mm)
+    // We want the grid lines to be spaced between 40 and 120 pixels apart.
+    const candidates = [10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001];
+    let gridSpacing = 0.1;
+    for (const cand of candidates) {
+      const pixels = cand * effectiveScale;
+      if (pixels >= 40 && pixels <= 120) {
+        gridSpacing = cand;
+        break;
+      }
+    }
+    // If no candidate was in the [40, 120] range, choose the one closest to 60 pixels
+    if (!gridSpacing) {
+      let bestDist = Infinity;
+      for (const cand of candidates) {
+        const pixels = cand * effectiveScale;
+        const dist = Math.abs(pixels - 60);
+        if (dist < bestDist) {
+          bestDist = dist;
+          gridSpacing = cand;
+        }
+      }
+    }
+
+    // Grid rendering
     ctx.strokeStyle = '#1d2030';
     ctx.lineWidth = 1;
-    for (let x = Math.floor(CORNER_VIEW_BOX.minX / gridSpacing) * gridSpacing; x <= CORNER_VIEW_BOX.maxX; x += gridSpacing) {
+
+    // Draw vertical grid lines
+    const startX = Math.floor(xMinVisible / gridSpacing) * gridSpacing;
+    for (let x = startX; x <= xMaxVisible; x += gridSpacing) {
       const sx = projectX(x);
       ctx.beginPath();
       ctx.moveTo(sx, 0);
       ctx.lineTo(sx, height);
       ctx.stroke();
     }
-    for (let y = Math.floor(CORNER_VIEW_BOX.minY / gridSpacing) * gridSpacing; y <= CORNER_VIEW_BOX.maxY; y += gridSpacing) {
+    // Draw horizontal grid lines
+    const startY = Math.floor(yMinVisible / gridSpacing) * gridSpacing;
+    for (let y = startY; y <= yMaxVisible; y += gridSpacing) {
       const sy = projectY(y);
       ctx.beginPath();
       ctx.moveTo(0, sy);
@@ -273,7 +327,7 @@ export function CornerRingingSimulator({
     ctx.stroke();
     ctx.setLineDash([]);
 
-    if (showShaped) {
+    if (showShaped && showShapedCommand) {
       ctx.strokeStyle = 'rgba(0, 240, 255, 0.22)';
       ctx.setLineDash([4, 5]);
       ctx.lineWidth = 1.25;
@@ -323,38 +377,7 @@ export function CornerRingingSimulator({
       ctx.setLineDash([]);
     };
 
-    const drawHeatmapPath = (
-      xArr: Float64Array,
-      yArr: Float64Array,
-      cmdX: Float64Array,
-      cmdY: Float64Array
-    ) => {
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = 3;
-      for (let i = pathStart + 1; i <= pathEnd; i++) {
-        const dx = xArr[i] - cmdX[i];
-        const dy = yArr[i] - cmdY[i];
-        const dev = Math.sqrt(dx * dx + dy * dy);
-        ctx.strokeStyle = getErrorColor(dev);
-        ctx.globalAlpha = 0.55;
-        ctx.beginPath();
-        ctx.moveTo(projectX(xArr[i - 1]), projectY(yArr[i - 1]));
-        ctx.lineTo(projectX(xArr[i]), projectY(yArr[i]));
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-    };
-
     if (showUnshaped) {
-      if (colorByError) {
-        drawHeatmapPath(
-          tracePaths.unshapedX,
-          tracePaths.unshapedY,
-          simResult.cmdX,
-          simResult.cmdY
-        );
-      }
       strokePath(tracePaths.unshapedX, tracePaths.unshapedY, {
         color: '#ff5c8a',
         lineWidth: 3.5,
@@ -365,14 +388,6 @@ export function CornerRingingSimulator({
     }
 
     if (showShaped) {
-      if (colorByError) {
-        drawHeatmapPath(
-          tracePaths.shapedX,
-          tracePaths.shapedY,
-          simResult.cmdXShaped,
-          simResult.cmdYShaped
-        );
-      }
       strokePath(tracePaths.shapedX, tracePaths.shapedY, {
         color: '#00f0ff',
         lineWidth: 4,
@@ -381,15 +396,14 @@ export function CornerRingingSimulator({
       });
     }
 
-    let scaleBarMm = 1;
-    if (effectiveScale * 10 >= 40) scaleBarMm = 10;
-    else if (effectiveScale * 5 >= 40) scaleBarMm = 5;
-    else if (effectiveScale * 2 >= 40) scaleBarMm = 2;
-    else if (effectiveScale * 1 >= 40) scaleBarMm = 1;
-    else if (effectiveScale * 0.5 >= 40) scaleBarMm = 0.5;
-    else if (effectiveScale * 0.2 >= 40) scaleBarMm = 0.2;
-    else if (effectiveScale * 0.1 >= 40) scaleBarMm = 0.1;
-    else if (effectiveScale * 0.05 >= 40) scaleBarMm = 0.05;
+    let scaleBarMm = gridSpacing;
+    for (const cand of candidates) {
+      const pixels = cand * effectiveScale;
+      if (pixels >= 40 && pixels <= 150) {
+        scaleBarMm = cand;
+        break;
+      }
+    }
 
     const barWidthPx = effectiveScale * scaleBarMm;
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
@@ -409,7 +423,7 @@ export function CornerRingingSimulator({
     ctx.stroke();
     ctx.fillText(`${scaleBarMm} mm`, bx + barWidthPx / 2, by - 6);
     ctx.restore();
-  }, [simResult, tracePaths, pathWindow, buildProjectors, showUnshaped, showShaped, colorByError]);
+  }, [simResult, tracePaths, pathWindow, buildProjectors, showUnshaped, showShaped, showShapedCommand, scenario, panOffset]);
 
   const presentCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -438,21 +452,7 @@ export function CornerRingingSimulator({
     presentCanvas();
   }, [renderStaticLayer, presentCanvas, canvasSize]);
 
-  useEffect(() => {
-    if (simStatus !== 'ready') return;
-
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const handleWheelRaw = (e: WheelEvent) => {
-      e.preventDefault();
-      const factor = e.deltaY < 0 ? 1.15 : 0.85;
-      setZoom((z) => Math.max(0.5, Math.min(30, z * factor)));
-    };
-
-    canvas.addEventListener('wheel', handleWheelRaw, { passive: false });
-    return () => canvas.removeEventListener('wheel', handleWheelRaw);
-  }, [simStatus]);
+  // Wheel and resize listeners are managed dynamically inside setCanvasRef
 
   useEffect(() => {
     if (!isPanning) return;
@@ -498,6 +498,59 @@ export function CornerRingingSimulator({
 
   const activeShaperNameX = selectedShaper === 'recommended' ? activeScoreX.best_shaper : selectedShaper;
   const activeShaperNameY = selectedShaper === 'recommended' ? activeScoreY.best_shaper : selectedShaper;
+  const selectedScoreX = activeShaperScore(selectedShaper, activeScoreX);
+  const selectedScoreY = activeShaperScore(selectedShaper, activeScoreY);
+  const limitingScore = [selectedScoreX, selectedScoreY]
+    .filter((score): score is ShaperScore => !!score)
+    .reduce<ShaperScore | null>(
+      (lowest, score) => (!lowest || score.max_accel < lowest.max_accel ? score : lowest),
+      null
+    );
+  const currentSmoothingX = useMemo(() => {
+    return shaperX ? get_shaper_smoothing(shaperX, accel, scv) : 0;
+  }, [shaperX, accel, scv]);
+
+  const currentSmoothingY = useMemo(() => {
+    return shaperY ? get_shaper_smoothing(shaperY, accel, scv) : 0;
+  }, [shaperY, accel, scv]);
+
+  const smoothingText = (shaperX || shaperY)
+    ? `X ${currentSmoothingX.toFixed(3)} / Y ${currentSmoothingY.toFixed(3)}`
+    : 'Not available';
+  const smoothingDetail = limitingScore
+    ? `Accel limit ${formatAccelLimit(limitingScore.max_accel)}`
+    : selectedShaper === 'none'
+      ? 'No shaper smoothing applied'
+      : 'Waiting for shaper scores';
+  const activeSmoothing = (shaperX || shaperY) ? Math.max(currentSmoothingX, currentSmoothingY) : null;
+  const verdict = metrics
+    ? tradeoffVerdict(
+      selectedShaper,
+      metrics.residualRinging,
+      activeSmoothing,
+      metrics.shaperPathSmoothing,
+      metrics.cornerPathError,
+      scenario
+    )
+    : '';
+  const residualDetail = scenario === 'x_to_y'
+    ? 'Final wall X ripple after shaping delay'
+    : scenario === 'y_to_x'
+      ? 'Final wall Y ripple after shaping delay'
+      : 'Final straight Y ripple after shaping delay';
+  const pathSmoothingDetail = scenario === 'zigzag'
+    ? 'Worst-case tiny-feature S path; use as a stress test'
+    : scenario === 'moderate_zigzag'
+      ? 'Moderate feature S path; shaped command vs raw path'
+      : 'Shaped command deviation from the raw L path';
+  const printedPathDetail = 'Nozzle deviation from the raw planner path (geometric)';
+  const crossTrackDetail = 'Lateral response relative to the shaped motion';
+  const alongTrackDetail = 'Timing lag along travel; not direct wall displacement';
+  const settleDetail = scenario === 'x_to_y'
+    ? 'Distance until X ringing is below 0.01 mm'
+    : scenario === 'y_to_x'
+      ? 'Distance until Y ringing is below 0.01 mm'
+      : 'Final straight distance until Y ringing is below 0.01 mm';
   const unshapedLegend =
     activeShaperNameX || activeShaperNameY
       ? `Unshaped (no shaper on X/Y)`
@@ -511,6 +564,7 @@ export function CornerRingingSimulator({
       <p className="corner-card-desc">
         Observe ringing and input-shaper smoothing at a 90° corner. Zoom and trace length stay fixed in mm when you
         change speed. Paths are 1:1 mm. Gray = planner, faint cyan dash = shaped command, solid lines = nozzle position.
+        Dynamic displacement is a unity-mode estimate; calibrate absolute values against measured printer response.
       </p>
 
       <div className="corner-sim-layout">
@@ -519,7 +573,7 @@ export function CornerRingingSimulator({
             <CornerSimPlaceholder status={simStatus} message={statusMessage} />
           ) : (
             <canvas
-              ref={canvasRef}
+              ref={setCanvasRef}
               role="img"
               aria-label="Corner ringing simulation canvas. Scroll to zoom, drag to pan, double-click to reset."
               onMouseDown={handleMouseDown}
@@ -545,10 +599,12 @@ export function CornerRingingSimulator({
                     {activeShaperNameY?.toUpperCase() || 'NONE'}) — solid cyan
                   </span>
                 </div>
-                <div className="corner-legend-row">
-                  <span className="corner-legend-line corner-legend-line-shaped-cmd" />
-                  <span>Shaped command — faint cyan dash</span>
-                </div>
+                {showShapedCommand && (
+                  <div className="corner-legend-row">
+                    <span className="corner-legend-line corner-legend-line-shaped-cmd" />
+                    <span>Shaped command — faint cyan dash</span>
+                  </div>
+                )}
                 <div className="corner-legend-row">
                   <span className="corner-legend-line corner-legend-line-command" />
                   <span>Planner path — gray dash</span>
@@ -557,48 +613,60 @@ export function CornerRingingSimulator({
 
               {metrics && (
                 <div className="corner-canvas-hud" aria-hidden>
-                  <div className="corner-hud-title">Simulation HUD Metrics</div>
-                  <div className="corner-hud-block">
-                    <div className="corner-hud-label">PEAK TRACKING ERROR (after corner)</div>
-                    <div className="corner-hud-metric">
-                      <span>Unshaped:</span>
-                      <span className="corner-hud-val-unshaped">{metrics.peakUnshapedDev.toFixed(3)} mm</span>
-                    </div>
-                    <div className="corner-hud-detail">
-                      X {metrics.peakUnshapedAbsX.toFixed(3)}, Y {metrics.peakUnshapedAbsY.toFixed(3)} vs planner
-                    </div>
-                    <div className="corner-hud-metric">
-                      <span>Shaped:</span>
-                      <span className="corner-hud-val-shaped">{metrics.peakShapedDev.toFixed(3)} mm</span>
-                    </div>
-                    <div className="corner-hud-detail">X {metrics.peakShapedAbsX.toFixed(3)}, Y {metrics.peakShapedAbsY.toFixed(3)} vs shaped cmd</div>
+                  <div className="corner-hud-title">Corner Metrics</div>
+                  <div className="corner-hud-row">
+                    <span className="corner-hud-label">Residual ringing</span>
+                    <span className="corner-hud-value corner-hud-val-shaped">{formatMm(metrics.residualRinging)}</span>
                   </div>
-                  <div className="corner-hud-block">
-                    <div className="corner-hud-label">X RINGING SETTLE (along wall)</div>
-                    <div className="corner-hud-metric">
-                      <span>Unshaped:</span>
-                      <span className="corner-hud-val-warn">
-                        {metrics.unshapedSettleDist === 0
-                          ? '0.00 mm'
-                          : metrics.unshapedSettleDist >= 19.5
-                            ? '> 20 mm'
-                            : `${metrics.unshapedSettleDist.toFixed(2)} mm`}
-                      </span>
-                    </div>
-                    <div className="corner-hud-metric">
-                      <span>Shaped:</span>
-                      <span className="corner-hud-val-good">
-                        {metrics.shapedSettleDist === 0 ? '0.00 mm' : `${metrics.shapedSettleDist.toFixed(2)} mm`}
-                      </span>
-                    </div>
+                  <div className="corner-hud-detail">{residualDetail}</div>
+
+                  <div className="corner-hud-row">
+                    <span className="corner-hud-label">Shaper path smoothing</span>
+                    <span className="corner-hud-value corner-hud-val-shaped">
+                      {formatMm(metrics.shaperPathSmoothing)}
+                    </span>
                   </div>
-                  <div className="corner-hud-block">
-                    <div className="corner-hud-label">CORNER DEVIATION</div>
-                    <div className="corner-hud-metric">
-                      <span>Corner Cut:</span>
-                      <span className="corner-hud-val-shaped">{metrics.cornerCuttingRad.toFixed(3)} mm</span>
-                    </div>
+                  <div className="corner-hud-detail">{pathSmoothingDetail}</div>
+
+                  <div className="corner-hud-row">
+                    <span className="corner-hud-label">Printed path error</span>
+                    <span className="corner-hud-value corner-hud-val-shaped">
+                      {formatMm(metrics.cornerPathError)}
+                    </span>
                   </div>
+                  <div className="corner-hud-detail">{printedPathDetail}</div>
+
+                  <div className="corner-hud-row">
+                    <span className="corner-hud-label">Cross-track response</span>
+                    <span className="corner-hud-value corner-hud-val-shaped">
+                      {formatMm(metrics.crossTrackError)}
+                    </span>
+                  </div>
+                  <div className="corner-hud-detail">{crossTrackDetail}</div>
+
+                  <div className="corner-hud-row">
+                    <span className="corner-hud-label">Along-track lag</span>
+                    <span className="corner-hud-value corner-hud-val-shaped">
+                      {formatMm(metrics.alongTrackLag)}
+                    </span>
+                  </div>
+                  <div className="corner-hud-detail">{alongTrackDetail}</div>
+
+                  <div className="corner-hud-row">
+                    <span className="corner-hud-label">Klipper smoothing</span>
+                    <span className="corner-hud-value">{smoothingText}</span>
+                  </div>
+                  <div className="corner-hud-detail">{smoothingDetail}</div>
+
+                  <div className="corner-hud-row">
+                    <span className="corner-hud-label">Settle distance</span>
+                    <span className="corner-hud-value corner-hud-val-good">
+                      {formatSettleDistance(metrics.shapedSettleDist)}
+                    </span>
+                  </div>
+                  <div className="corner-hud-detail">{settleDetail}</div>
+
+                  <div className="corner-hud-verdict">{verdict}</div>
                 </div>
               )}
 
@@ -610,6 +678,22 @@ export function CornerRingingSimulator({
         </div>
 
         <div className="corner-sim-controls">
+          <div className="control-group corner-control-group">
+            <label htmlFor="corner-scenario">
+              <span>Scenario</span>
+            </label>
+            <select
+              id="corner-scenario"
+              value={scenario}
+              onChange={(e) => onScenarioChange(e.target.value as CornerScenario)}
+            >
+              <option value="x_to_y">90° Corner (X to Y)</option>
+              <option value="y_to_x">90° Corner (Y to X)</option>
+              <option value="moderate_zigzag">Moderate Zig-zag / Feature Path</option>
+              <option value="zigzag">Worst-case Zig-zag / Tiny S-Curve</option>
+            </select>
+          </div>
+
           <div className="control-group corner-control-group">
             <label htmlFor="corner-speed">
               <span>Print Speed</span>
@@ -669,10 +753,11 @@ export function CornerRingingSimulator({
             <label className="corner-toggle">
               <input
                 type="checkbox"
-                checked={colorByError}
-                onChange={(e) => setColorByError(e.target.checked)}
+                checked={showShapedCommand}
+                onChange={(e) => setShowShapedCommand(e.target.checked)}
               />
-              Color by vibration error
+              <span className="corner-toggle-swatch corner-toggle-swatch-shaped-cmd" aria-hidden />
+              Shaped command
             </label>
           </div>
 

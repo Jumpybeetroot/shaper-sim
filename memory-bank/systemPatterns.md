@@ -8,12 +8,16 @@ shaper-sim-react/src/
   components/
     Sidebar.tsx        — sliders, selects, section controls
     ChartDisplay.tsx   — Chart.js wrapper
+    CornerRingingSimulator.tsx — interactive 2D corner/feature path visualization
+    SurfaceTexturePreview.tsx — wall-texture visualization
     DraggableOverlay.tsx — draggable overlay component
     ErrorBoundary.tsx  — error boundary
   lib/
     stateSanitizer.ts  — AppState/profile migration, validation, UI-safe ranges
     csvOverlay.ts      — Klipper CSV parser
     shaperLogic.ts     — ALL physics & math (core engine)
+    cornerSimulator.ts — path planning + base-excited structural integration
+    cornerMotion.ts    — corner trace windows, shaper resolution, and quality metrics
     shaper.worker.ts   — Web Worker: receives AppState, caches results, posts back
     motorPresets.ts    — stepper motor preset data
     beltUtils.ts       — belt-related utilities
@@ -49,6 +53,13 @@ shaper-sim-react/src/
 ### Float Array Loops
 - Always use integer index iteration: `for (let i = 0; i < N; i++) { const t = i * dt; }`
 - Never use floating-point accumulation for loop bounds
+
+### Corner Response Semantics
+- Per-axis plant: `x'' = -2ζω(x' - r') - ω²(x - r)`; damping is relative to the planner/shaped-command base
+- Constant-velocity motion must begin with zero modal offset
+- `cornerPathError` is geometric nozzle distance from the raw planner polyline and drives print-path warnings
+- `crossTrackError` is lateral to shaped-command travel; `alongTrackLag` is timing lag along travel
+- Absolute displacement assumes unity modal participation and needs printer measurements for calibration
 
 ## Naming Conventions
 

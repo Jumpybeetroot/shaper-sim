@@ -1,6 +1,6 @@
 # Validation Plan
 
-Last updated: 2026-05-04
+Last updated: 2026-07-17
 
 ## Purpose
 
@@ -32,6 +32,10 @@ Track known physics model limitations and plan for reference-data-driven validat
 - Belt mesh peak appears at v/2 Hz
 - Shaper impulse coefficients normalize to ~1.0
 - All-zero offsets produce base peak identical to base target
+- Corner response starts without constant-velocity modal offset
+- Equal-frequency X→Y and Y→X corners produce symmetric metrics
+- Corner path/cross-track response rises with acceleration and falls with resonance frequency
+- Corner metrics converge when the integration timestep is halved
 
 ### Tier 2: CSV Parity Tests (implemented for bundled references)
 
@@ -50,8 +54,8 @@ Track known physics model limitations and plan for reference-data-driven validat
 
 ### Tier 4: Browser Integration Tests (implemented)
 
-- Playwright smoke tests cover: app load, worker completion, graph rendering, axis/mode switching, reset flow
-- **Status:** 6 smoke tests passing in CI
+- Playwright smoke tests cover: app load, worker completion, graph rendering, axis/mode switching, corner/surface rendering, corrected corner metric labels and warning semantics, responsive surface-canvas sizing, shaper selection, and reset flow
+- **Status:** 9 smoke tests passing locally; CI must remain green before deployment
 
 ## Reference Data Needed
 
@@ -61,12 +65,13 @@ Track known physics model limitations and plan for reference-data-driven validat
 | `resonances_y.csv` | Bundled real ADXL run | CSV import + peak frequency validation at 38.2 Hz |
 | Klipper golden output | `shaper_calibrate.py` on same CSV | Scorer parity test |
 | Secondary peak measurements | Printers with known twist/sway/hose modes | Re-tune secondary peak constants |
+| Measured corner traces or dimensional coupons | Printer-specific motion capture or print metrology | Calibrate corner mode participation and absolute error magnitude |
 
 ## CI Gate
 
 All of these must pass before deploy:
 
 1. `npm run lint` — zero errors
-2. `npm run test` — all unit tests (including golden parity)
+2. `npm run test` — all implemented unit tests; real Klipper CSV-output golden parity remains a planned Tier 3 gate
 3. `npm run test:e2e` — all browser smoke tests
 4. `npm run build` — TypeScript check + Vite build

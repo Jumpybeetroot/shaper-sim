@@ -21,9 +21,9 @@ For a new agent session, read in this order:
 
 ## Immediate Next Action
 
-1. The refactoring and modularization of the UI components (`ChartDisplay`, `BreakdownPanel`, and `CSVOverlayLoader`) is fully complete, tested, and passing.
-2. Bundled real CSV parser coverage now verifies stable peak frequencies: X at 48.5 Hz and Y at 38.2 Hz.
-3. Next action is to create a Klipper output parity golden fixture from `shaper_calibrate_klipper.py`, then re-tune secondary peaks only with reference data from printers with known sway/twist/hose/racking modes.
+1. Move the surface texture deviation/VFA math into a tested helper and tie VFA amplitude to the same speed-ramped motor forcing model used by `generate_psd_curve()`.
+2. Make the surface preview wall length derive from the simulated Y range or extend the simulation settle window so low-speed previews do not clamp most of the wall to the final sample.
+3. Create the real Klipper CSV-output golden fixture described in `VALIDATION_PLAN.md`; the current scorer tests use synthetic PSD fixtures and do not close that parity gap.
 
 ## Critical Gotchas (from AGENT.md)
 
@@ -34,3 +34,15 @@ For a new agent session, read in this order:
 5. **Non-null assertions** — `best_res` and `best_shaper_obj` use `!` intentionally in `scoreShapers`.
 6. **Phosphor icons** — use `*Icon` suffix forms, bare names are deprecated.
 7. **Chart.js types** — use `as const` on union-typed option literals.
+8. **Junction half-angle** — this simulator uses the direct direction dot product, so Klipper's negated-dot formula becomes `sqrt(0.5 * (1 + dot))`. Gentle turns must permit more speed than 90° turns; sharp turns must permit less.
+9. **Corner damping** — use base-excited relative damping `x'' = -2ζω(x' - r') - ω²(x - r)`. Do not restore absolute-velocity damping or use along-track lag as printed-path error.
+
+## Latest Change — 2026-07-17
+
+- Replaced absolute nozzle-velocity damping with relative/base-excited damping and exact planner/shaped-command velocities.
+- Removed the artificial steady-ramp initialization offset that inflated tracking error by `2ζv/ω`.
+- Split same-time response into cross-track and along-track components while retaining geometric planner-path distance as the printed-path metric.
+- Changed the corner verdict to warn on geometric printed-path deviation, not travel timing lag.
+- Documented unity modal participation as an explicit absolute-magnitude limitation.
+
+**Verification:** `npm test` (75), `npm run lint`, `npm run build`, and `npm run test:e2e` (9) pass. `python -m graphify update .` rebuilt 184 nodes, 253 edges, and 20 communities.

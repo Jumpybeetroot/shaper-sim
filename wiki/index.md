@@ -3,17 +3,16 @@
 ## Navigation
 
 ### Concepts
-- [Input Shaper Theory](concepts/input-shaper-theory.md) — how Klipper input shapers work
-- [Resonance Physics](concepts/resonance-physics.md) — mass-spring model, belt stiffness, motor magnetic stiffness
-- [PSD Analysis](concepts/psd-analysis.md) — power spectral density curves and interpretation
+- [Physics and Math Reference](../PHYSICS_REFERENCE.md) — mass-spring, belt, damping, corner-response, PSD, and shaper math
+- [Validation Plan](../VALIDATION_PLAN.md) — implemented invariants, parity tiers, measurement gaps, and CI gates
 
 ### Entities
-- [ShaperLogic](entities/shaperlogic.md) — core physics engine module
-- [Web Worker](entities/web-worker.md) — computation isolation architecture
-- [AppState](entities/appstate.md) — application state interface and defaults
+- [System Patterns](../memory-bank/systemPatterns.md) — modules, data flow, worker protocol, and corner-response semantics
+- [Technical Context](../memory-bank/techContext.md) — runtime, dependencies, commands, tests, and deployment
 
 ### Syntheses
-- [Current State](syntheses/current-state.md) — project status and implementation overview
+- [Current State](../memory-bank/activeContext.md) — project status and current focus
+- [Progress](../memory-bank/progress.md) — completed work, verification, and remaining limitations
 
 ### Questions
 - (none yet)

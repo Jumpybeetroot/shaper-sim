@@ -75,6 +75,28 @@ The damping slider controls two separate things:
 
 This separation is intentional. Klipper's scoring is designed around the 0.1 reference regardless of your measured damping. The slider lets you visualize how a damping measurement affects your PSD and step response without altering the shaper recommendation logic.
 
+### Corner-Simulation Dynamic Response
+
+The 2D corner simulator treats the planner or shaped command $r(t)$ as the moving base of a unity-participation structural mode. For each axis, nozzle position $x(t)$ follows:
+
+$$\ddot{x} = -2\zeta\omega_n(\dot{x}-\dot{r}) - \omega_n^2(x-r)$$
+
+Equivalently, the relative deflection $e=x-r$ obeys:
+
+$$\ddot{e}+2\zeta\omega_n\dot{e}+\omega_n^2e=-\ddot{r}$$
+
+This matters because constant-velocity travel has zero modal deflection; acceleration and direction changes excite the mode. Damping must act on velocity relative to the commanded base, not on absolute nozzle velocity, or the model creates an artificial steady travel lag of $2\zeta v/\omega_n$.
+
+The HUD separates quantities with different print meanings:
+
+- **Printed path error** — maximum geometric nozzle distance from the raw planner polyline; this drives the speed/acceleration warning.
+- **Cross-track response** — instantaneous nozzle error perpendicular to the shaped-command tangent.
+- **Along-track lag** — instantaneous error parallel to travel; primarily timing lag, not direct wall displacement.
+- **Shaper path smoothing** — shaped-command distance from the raw planner path, before structural response.
+- **Residual ringing** — post-shaper wall-normal ripple after the relevant command axis has settled.
+
+Absolute dynamic displacement assumes unit modal participation. Use these values comparatively unless the simulated response has been calibrated against measurements from the actual printer.
+
 ---
 
 ## 4. Motor Physics & Magnetic Springs

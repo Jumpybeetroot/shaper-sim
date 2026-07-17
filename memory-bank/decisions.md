@@ -114,3 +114,13 @@
 - `CSVOverlayLoader.tsx` manages drag-and-drop file inputs, visibility selectors, and opacity sliders.
 - Typed dataset inputs explicitly using `LineChartData['datasets']` to avoid TypeScript array inference conflicts.
 - Applied Vanilla CSS styles in `index.css` scoped to class names of these components.
+
+---
+
+## [2026-07-17] Corner Response Uses Relative Damping and Geometric Warnings
+
+**Decision:** Model each corner axis as a base-excited structural mode, `x'' = -2ζω(x' - r') - ω²(x - r)`, and base user-facing print warnings on geometric nozzle distance from the raw planner path.
+
+**Rationale:** Absolute-velocity damping creates a false constant-speed offset of `2ζv/ω`. A full same-time response vector also mixes lateral displacement with along-path timing lag, overstating likely wall error.
+
+**Implementation:** `cornerSimulator.ts` supplies exact planner and shaped-command velocity to the relative-damping ODE. `cornerMotion.ts` reports geometric printed-path error, cross-track response, along-track lag, same-time following error, shaper smoothing, and residual ringing separately. Absolute dynamic magnitude assumes unity modal participation and is documented as comparative until calibrated against measurements.

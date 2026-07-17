@@ -32,7 +32,8 @@
 |---------|---------|
 | `npm run dev` | Start dev server at http://localhost:5173/ |
 | `npm run build` | TypeScript check + Vite production build |
-| `npm run test` | Run tests with Node.js native test runner |
+| `npm run test` | Run unit and physics-invariant tests with Node.js native test runner |
+| `npm run test:e2e` | Run Playwright Chromium smoke tests |
 | `npm run lint` | ESLint check |
 | `npm run preview` | Preview production build locally |
 
@@ -40,7 +41,8 @@
 
 - **Runner:** Node.js native test runner with `--experimental-strip-types`
 - **Location:** `shaper-sim-react/tests/`
-- **Files:** `appHelpers.test.ts`, `shaperLogic.test.ts`
+- **Files:** tests cover state/storage helpers, CSV import, shaper logic, corner planning/integration, and corner quality metrics
+- **Browser:** Playwright smoke tests in `shaper-sim-react/e2e/`
 
 ## Deployment
 
