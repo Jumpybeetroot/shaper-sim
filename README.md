@@ -51,6 +51,10 @@ The shaper scoring, PSD generation, and step response math are a TypeScript port
 
 *Always use a physical ADXL345 for final tuning. Simulated results depend on the accuracy of your input parameters. Absolute corner displacement assumes unity modal participation and should be treated comparatively until calibrated against measurements from the actual printer.*
 
+## Support
+
+If this simulator or any of my other 3D printing tools have helped you out, consider [supporting my work on Ko-fi](https://ko-fi.com/jumpybeetroot).
+
 ## License
 
 GNU GPLv3. See [LICENSE](LICENSE). Klipper's algorithms are ported under the same license.

@@ -844,6 +844,9 @@ function App() {
             <p className="license-text">
               <strong>License & Attribution:</strong> This simulator is open-source and licensed under the <a href="https://github.com/Jumpybeetroot/shaper-sim/blob/main/LICENSE" target="_blank" rel="noreferrer">GNU GPLv3 License</a>. The Input Shaper frequency response and scoring algorithms are mathematically ported directly from the source code of <a href="https://github.com/Klipper3d/klipper" target="_blank" rel="noreferrer">Klipper3d</a>.
             </p>
+            <p className="license-text">
+              <strong>Support:</strong> If you find this simulator useful, you can <a href="https://ko-fi.com/jumpybeetroot" target="_blank" rel="noreferrer">support my 3D printing projects on Ko-fi</a>.
+            </p>
           </div>
           <div className="panel">
             <h3><WarningCircle /> Predictive Mode</h3>
