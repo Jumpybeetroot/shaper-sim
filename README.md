@@ -1,5 +1,7 @@
 # Klipper Input Shaper Simulator
 
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20my%20work-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/jumpybeetroot)
+
 A physics-based resonance prediction and Input Shaper visualization tool for Klipper-based 3D printers.
 
 **Live demo:** https://jumpybeetroot.github.io/shaper-sim/
