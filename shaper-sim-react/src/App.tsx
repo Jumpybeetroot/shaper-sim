@@ -636,6 +636,16 @@ function App() {
       />
       
       <main className="main-content">
+        <div className="deprecation-banner" role="note">
+          <WarningCircle size={18} weight="bold" aria-hidden />
+          <span>
+            <strong>No longer updated:</strong> This tool has been superseded by{' '}
+            <a href="https://github.com/Jumpybeetroot/PrintSim" target="_blank" rel="noreferrer">
+              PrintSim
+            </a>
+            , a better and more complete multiphysics 3D printer simulator (full 3D FEA, modal &amp; input-shaper PSDs, ADXL calibration, time-domain ringing, and thermal physics).
+          </span>
+        </div>
         <header className="top-nav">
           <div className="top-nav-title">
             <h1>Predicted ADXL Resonance</h1>
